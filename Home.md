@@ -1,3 +1,5 @@
+this is just a template. it will change depending on what kind of setup is desired.
+
 ## nodes
 
 * client0 c220g1-031101 c220g1 ssh -p 22 nwatkins@c220g1-031101.wisc.cloudlab.us
@@ -43,3 +45,54 @@ mon_allow_pool_delete = true
 osd_class_load_list = *
 osd_class_default_list = *
 ```
+
+setup and start monitor
+
+```bash
+env/bin/ceph-deploy mon create-initial
+```
+
+what disks do we want to use on osd0
+
+```bash
+nwatkins@client0:~/cluster$ ssh osd0 lsblk
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+sda      8:0    0   1.1T  0 disk 
+├─sda1   8:1    0    16G  0 part /
+├─sda2   8:2    0     3G  0 part 
+├─sda3   8:3    0     3G  0 part [SWAP]
+└─sda4   8:4    0   1.1T  0 part 
+sdb      8:16   0   1.1T  0 disk 
+sdc      8:32   0 447.1G  0 disk 
+```
+
+we'll use sdc which is an ssd
+
+```bash
+env/bin/ceph-deploy disk zap osd0:sdc
+env/bin/ceph-deploy osd create osd0:sdc
+```
+
+setup perms
+
+```bash
+env/bin/ceph-deploy admin client0
+sudo chmod a+r /etc/ceph/ceph.client.admin.keyring
+```
+
+verify installation
+
+```bash
+nwatkins@client0:~/cluster$ ceph status
+    cluster e6f92ea1-48a6-42f7-8a29-cdf485d8bcb9
+     health HEALTH_OK
+     monmap e2: 1 mons at {client0=10.10.1.2:6789/0}
+            election epoch 4, quorum 0 client0
+        mgr active: client0 
+     osdmap e5: 1 osds: 1 up, 1 in
+            flags sortbitwise,require_jewel_osds,require_kraken_osds
+      pgmap v8: 64 pgs, 1 pools, 0 bytes data, 0 objects
+            34252 kB used, 441 GB / 441 GB avail
+                  64 active+clean
+```
+
