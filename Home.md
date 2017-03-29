@@ -5,4 +5,9 @@
 
 ## install ceph
 
-on both nodes `sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb`
+on both nodes
+
+```bash
+sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb; sudo apt-get install -f -y; \
+sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb
+```
