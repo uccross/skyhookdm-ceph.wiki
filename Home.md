@@ -25,3 +25,21 @@ env/bin/pip install ceph-deploy
 ```
 
 # setup ceph
+
+```bash
+env/bin/ceph-deploy new client0
+```
+
+edit ceph.conf to add
+
+```
+osd pool default size = 1
+osd pool default min size = 1
+osd crush chooseleaf type = 0
+osd pool default pg num = 128
+osd pool default pgp num = 128
+
+mon_allow_pool_delete = true
+osd_class_load_list = *
+osd_class_default_list = *
+```
