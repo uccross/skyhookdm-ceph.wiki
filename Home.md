@@ -73,9 +73,11 @@ env/bin/ceph-deploy disk zap osd0:sdc
 env/bin/ceph-deploy osd create osd0:sdc
 ```
 
-setup perms
+setup perms and other stuff
 
 ```bash
+ceph osd set noscrub
+ceph osd set nodeep-scrub
 env/bin/ceph-deploy admin client0
 sudo chmod a+r /etc/ceph/ceph.client.admin.keyring
 ```
