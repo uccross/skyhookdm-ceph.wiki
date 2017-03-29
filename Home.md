@@ -98,3 +98,8 @@ nwatkins@client0:~/cluster$ ceph status
                   64 active+clean
 ```
 
+# loading data
+
+```bash
+rados-store-glob.sh tpc nrows1Bnobjs10K/*.bin
+```
