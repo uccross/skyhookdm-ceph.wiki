@@ -10,7 +10,7 @@ this is just a template. it will change depending on what kind of setup is desir
 on all nodes install ceph
 
 ```bash
-sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb; sudo apt-get install -f -y; \
+sudo apt-get update; sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb; sudo apt-get install -f -y; \
 sudo dpkg -i /proj/skyhook-PG0/cephbits/*.deb
 ```
 
