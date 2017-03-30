@@ -75,10 +75,10 @@ env/bin/ceph-deploy osd create osd0:sdc
 setup perms and other stuff
 
 ```bash
-ceph osd set noscrub
-ceph osd set nodeep-scrub
 env/bin/ceph-deploy admin client0
 sudo chmod a+r /etc/ceph/ceph.client.admin.keyring
+ceph osd set noscrub
+ceph osd set nodeep-scrub
 ```
 
 verify installation
@@ -100,5 +100,7 @@ nwatkins@client0:~/cluster$ ceph status
 # loading data
 
 ```bash
+ceph osd pool create tpc 256 256 replicated
+ceph osd pool set tpc size 1
 rados-store-glob.sh tpc nrows1Bnobjs10K/*.bin
 ```
