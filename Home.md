@@ -46,6 +46,8 @@ osd pool default pgp num = 128
 mon_allow_pool_delete = true
 osd_class_load_list = *
 osd_class_default_list = *
+
+objecter_inflight_op_bytes = 1073741824
 ```
 
 setup and start monitor
