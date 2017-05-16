@@ -129,4 +129,5 @@ ceph status
 ceph osd tree
 ceph osd utilization
 ceph osd perf
+rados df
 ```
