@@ -111,7 +111,7 @@ rados-store-glob.sh tpc nrows1Bnobjs10K/*.bin
 bin/run-query --query d --build-index --num-objs 10000 --pool tpc --wthreads 24 --qdepth 24
 ```
 
-# restarting ceph cluster ( [docs] )(http://docs.ceph.com/docs/master/rados/operations/operating/#running-ceph-with-systemd)
+# restarting ceph cluster ( [docs](http://docs.ceph.com/docs/master/rados/operations/operating/#running-ceph-with-systemd) )
 
 ```
 # view status of ceph services on each machine 
