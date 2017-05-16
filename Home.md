@@ -124,8 +124,9 @@ ps -ef | grep ceph
 # on each admin machine:
 sudo systemctl start/stop/restart ceph-mon.target
 
-#verify all ok
+# verify all ok
 ceph status
+ceph osd tree
 ceph osd utilization
 ceph osd perf
 ```
