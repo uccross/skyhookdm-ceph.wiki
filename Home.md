@@ -102,16 +102,16 @@ nwatkins@client0:~/cluster$ ceph status
                   64 active+clean
 ```
 
-# loading data
+# loading data  ( [ceph pg-calc](http://ceph.com/pgcalc/) )
 
 ```bash
-ceph osd pool create tpc 256 256 replicated
+ceph osd pool create tpc 256 256 replicated # see pg-calc for values
 ceph osd pool set tpc size 1
 rados-store-glob.sh tpc nrows1Bnobjs10K/*.bin
 bin/run-query --query d --build-index --num-objs 10000 --pool tpc --wthreads 24 --qdepth 24
 ```
 
-# restarting ceph cluster [docs](http://docs.ceph.com/docs/master/rados/operations/operating/#running-ceph-with-systemd)
+# restarting ceph cluster ( [docs] )(http://docs.ceph.com/docs/master/rados/operations/operating/#running-ceph-with-systemd)
 
 ```
 # view status of ceph services on each machine 
