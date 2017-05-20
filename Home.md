@@ -105,9 +105,17 @@ nwatkins@client0:~/cluster$ ceph status
 ## loading data  ( [ceph pg-calc](http://ceph.com/pgcalc/) )
 
 ```bash
+# create pools
 ceph osd pool create tpc 256 256 replicated # see pg-calc for values
 ceph osd pool set tpc size 1
+
+# store data
 rados-store-glob.sh tpc nrows1Bnobjs10K/*.bin
+
+# if you have too many obj names for arg list to rados-store-glob (e.g., 80K objs)
+find /mnt/sdc/nrows1Bnobjs80K/ -name 'nobjs80K-obj*' -exec rados-store-glob.sh tpc  /dev/null {} +
+
+# execute query
 bin/run-query --query d --build-index --num-objs 10000 --pool tpc --wthreads 24 --qdepth 24
 ```
 
