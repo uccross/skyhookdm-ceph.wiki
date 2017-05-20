@@ -112,7 +112,7 @@ ceph osd pool set tpc size 1
 # store data
 rados-store-glob.sh tpc nrows1Bnobjs10K/*.bin
 
-# if you have too many obj names for arg list to rados-store-glob (e.g., 80K objs)
+# if too many objs in arg list for rados-store-glob (e.g., 80K objs)
 find /mnt/sdc/nrows1Bnobjs80K/ -name 'nobjs80K-obj*' -exec rados-store-glob.sh tpc  /dev/null {} +
 
 # execute query
