@@ -129,6 +129,6 @@ ceph status
 ceph osd tree
 ceph osd utilization
 ceph osd perf
-ceph pg dump --format plain summary
+ceph pg dump summary --format plain
 rados df
 ```
