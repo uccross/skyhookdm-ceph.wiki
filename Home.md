@@ -47,7 +47,9 @@ mon_allow_pool_delete = true
 osd_class_load_list = *
 osd_class_default_list = *
 
-objecter_inflight_op_bytes = 1073741824
+objecter_inflight_op_bytes = 2147483648
+
+enable experimental unrecoverable data corrupting features = *
 ```
 
 setup and start monitor
@@ -138,4 +140,88 @@ ceph osd utilization
 ceph osd perf
 ceph pg dump summary --format plain
 rados df
+```
+
+# repart notes
+
+```bash
+nwatkins@client0:~/cluster$ skyhook-repart --num-objs 10 --obj-size 4 --pool rbd --row-size 192 --generate --nthreads 10
+row-size: 192
+obj-size: 4194432
+num-objs: 10
+rows/obj: 21846
+seq-start: 0
+seq-end: 10
+
+nwatkins@client0:~/cluster$ rados -p rbd ls
+src.5
+src.3
+src.4
+src.6
+src.1
+src.7
+src.9
+src.8
+src.2
+src.0
+
+nwatkins@client0:~/cluster$ rados -p rbd stat src.0
+rbd/src.0 mtime 2017-06-01 17:15:18.000000, size 4194432
+
+nwatkins@client0:~/cluster$ rados -p rbd ls
+src.5
+src.3
+src.5.1496355396.1
+src.8.1496355396.0
+src.1.1496355396.1
+src.5.1496355396.0
+src.4
+src.7.1496355396.1
+src.9.1496355396.1
+src.6
+src.1
+src.0.1496355396.0
+src.8.1496355396.1
+src.7
+src.9
+src.8
+src.1.1496355396.0
+src.7.1496355396.0
+src.0.1496355396.1
+src.2
+src.9.1496355396.0
+src.0
+src.6.1496355396.0
+src.3.1496355396.1
+src.6.1496355396.1
+src.3.1496355396.0
+src.2.1496355396.0
+src.4.1496355396.1
+src.4.1496355396.0
+src.2.1496355396.1
+
+nwatkins@client0:~/cluster$ rados -p rbd stat src.2.1496355396.1
+rbd/src.2.1496355396.1 mtime 2017-06-01 17:16:37.000000, size 2097216
+
+nwatkins@client0:~/cluster$ skyhook-repart --num-objs 10 --obj-size 4 --pool rbd --row-size 192 --split --nthreads 10 --seq-start 5 --seq-end 10
+row-size: 192
+obj-size: 4194432
+num-objs: 10
+rows/obj: 21846
+seq-start: 5
+seq-end: 10
+
+nwatkins@client0:~/cluster$ rados -p rbd ls | grep src.5\.
+src.5.1496355396.1
+src.5.1496355396.0
+src.5.1496355467.1
+src.5.1496355467.0
+nwatkins@client0:~/cluster$ rados -p rbd ls | grep src.6\.
+src.6.1496355467.0
+src.6.1496355467.1
+src.6.1496355396.0
+src.6.1496355396.1
+nwatkins@client0:~/cluster$ rados -p rbd ls | grep src.2\.
+src.2.1496355396.0
+src.2.1496355396.1
 ```
