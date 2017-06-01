@@ -75,6 +75,8 @@ we'll use sdc which is an ssd
 ```bash
 env/bin/ceph-deploy disk zap osd0:sdc
 env/bin/ceph-deploy osd create osd0:sdc
+
+OR create --bluestore
 ```
 
 setup perms and other stuff
