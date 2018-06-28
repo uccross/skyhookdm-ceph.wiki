@@ -22,3 +22,4 @@ SkyhookDB's development is based on
 * Ceph's extensible object classes ("cls") interface which enables developers to write custom extensions to Ceph's object methods. 
 
 ![skyhookdb-development](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-development.png)
+
