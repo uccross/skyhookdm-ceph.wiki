@@ -9,7 +9,7 @@ SkyhookDB's architecture includes 3 layers:
 ***
 ## SkyhookDB design
 
-SkyhookDB's design is based on partitioning database table data and storing each partition into a Ceph object and the partition's metadata stored in the local RocksDB instance on the Ceph server that stores the object.  The diagram below indicates the partitioning and data placement.  Replication is transparently provided by Ceph and not shown here.
+SkyhookDB's design is based on partitioning database table data and storing each partition into a Ceph object and the partition's metadata stored in the local RocksDB instance on the Ceph server that stores the object.  The diagram below indicates data partitioning and placement.  Replication is transparently provided by Ceph and not shown here.
 
 ![skyhookdb-design](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-design.png)
 
