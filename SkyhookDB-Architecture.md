@@ -23,3 +23,5 @@ SkyhookDB's development is based on
 
 ![skyhookdb-development](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-development.png)
 
+![skyhookdb-development](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-development.png)
+
