@@ -13,8 +13,6 @@ SkyhookDB's design is based on partitioning database table data and storing each
 
 ![skyhookdb-design](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-design.png)
 
-
-![skyhookdb development](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-development.png)
 ***
 ## SkyhookDB development
 
