@@ -14,6 +14,7 @@ SkyhookDB's design is based on partitioning database table data and storing each
 ![skyhookdb-design](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-design.png)
 
 
+![skyhookdb development](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-development.png)
 ***
 ## SkyhookDB development
 
@@ -21,4 +22,3 @@ SkyhookDB's development is based on
 * PostgreSQL's mature external table interface ("foreign data wrapper") which enables read/write and limited pushdown processing to the external source.
 * Ceph's extensible object classes ("cls") interface which enables developers to write custom extensions to Ceph's object methods. 
 
-![skyhookdb-development](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-development.png)
