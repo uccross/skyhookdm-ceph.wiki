@@ -1,1 +1,1 @@
-SkyhookDB is designed as an elastic database for the cloud.  It is based upon the PostgreSQL database and Ceph storage system.
+SkyhookDB is designed as an elastic database for the cloud.  It is based upon the PostgreSQL database and Ceph storage system.  This project is supported by the [Center for Research on Open Source Software](https://cross.ucsc.edu) at the [University of California, Santa Cruz](https://www.ucsc.edu/index.html).
