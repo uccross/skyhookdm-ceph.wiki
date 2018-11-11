@@ -1,0 +1,23 @@
+# Skyhook Architecture
+
+Skyhook's architecture includes 3 layers: 
+1. Database application layer (PostgreSQL)
+1. External table interface layer (PostgreSQL's foreign data wrapper)
+1. Storage layer (Ceph with programmable storage functions)
+
+
+***
+## Skyhook design
+
+Skyhook's design is based on partitioning database table data and storing each partition into a Ceph object and the partition's metadata stored in the local RocksDB instance on the Ceph server that stores the object.  The diagram below indicates data partitioning and placement.  Replication is transparently provided by Ceph and not shown here.
+
+![skyhook-design](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-design.png)
+
+***
+## Skyhook development
+
+Skyhook's development is based on 
+* PostgreSQL's mature external table interface ("foreign data wrapper") which enables read/write and limited pushdown processing to the external source.
+* Ceph's extensible object classes ("cls") interface which enables developers to write custom extensions to Ceph's object methods. 
+
+![skyhook dev](https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdb-dev.png)
