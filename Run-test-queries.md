@@ -1,4 +1,28 @@
+`git clone https://github.com/uccross/skyhook-ceph.git`
+
+`cd skyhook-ceph`
+
+`git branch -a`
+
+`git checkout skyhook-luminous`
+
+`# verify branch`
+
+`git branch -a`
+
+`git submodule update --init --recursive`
+
+`time ./install_deps.sh;`
+
+`time ./do_cmake.sh;`
+
 `cd build;`
+
+`# BUILD ceph with skyhook methods`
+
+`cd build;`
+
+`# to compile tabular changes only`
 
 `make -j12 cls_tabular`
 
