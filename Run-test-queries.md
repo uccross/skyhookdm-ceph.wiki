@@ -12,9 +12,9 @@
 
 `git submodule update --init --recursive`
 
-`time ./install_deps.sh;`
+`sudo ./install_deps.sh;`
 
-`time ./do_cmake.sh;`
+`./do_cmake.sh;`
 
 `cd build;`
 
