@@ -21,9 +21,7 @@ CREATE POOL for FLATBUF
 
 `bin/rados mkpool tpchflatbuf`
 
-`# GET AND STORE THE Flatbuf DATA into Ceph objects`
-
-`# NOTE: oid1 contains 5 rows and oid 6 contains 9 rows`
+Get and store test data into Ceph objects.  NOTE: oid1 contains 5 rows and oid 6 contains 9 rows.
 
 `wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhookdb.testdb.lineitem.oid.1`
 
@@ -31,14 +29,12 @@ CREATE POOL for FLATBUF
 
 `yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhookdb.testdb.lineitem.oid.*`
 
-`# CHECK DATA OBJECTS, should see tpchflatbuf pool with 2 objects stored`
+CHECK DATA OBJECTS, should see tpchflatbuf pool with 2 objects stored.
 
 `bin/rados df `
 
 ***
-Run some queries, with and without CLS execution (CLS=partial query processing done by each Ceph storage server, else client retrieves all object data from storage servers and processes queries entirely)
-
-TEST QUERY "FLATBUF" without and with CLS
+Run some queries, with and without CLS execution (CLS=partial query processing done by each Ceph storage server, else client retrieves all object data from storage servers and processes queries entirely).  NOTE: Use --quiet flag to suppress rows output to screen, only summary counts are reported.
 
 SELECT 14/14 rows (all rows via select *, via fastpath)
 
@@ -70,7 +66,7 @@ COMPUTE AGGREGATE: sum
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;linenumber,sum,0;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;linenumber,sum,0;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" --quiet --use-cls`
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;linenumber,sum,0;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" --use-cls`
 
 ***
 
