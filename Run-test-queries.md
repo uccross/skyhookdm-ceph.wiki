@@ -72,7 +72,7 @@ COMPUTE AGGREGATE: sum
 
 ***
 
-CREATE INDEXES, first on RID then on (linenumber,orderkey).  Indexes can current have up to 4 integer cols, and must contain all primary key cols (here=linenumber,orderkey).  NOTE: RID index does not require col names, simply use _RID_INDEX_ for cols arg.
+CREATE INDEXES, first on RIDs then on (linenumber,orderkey).  Indexes can current have up to 4 integer cols, BUT must contain all primary key cols (here=linenumber,orderkey).  NOTE: RID index does not require col names, simply use `_RID_INDEX_` for cols arg.
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls `
 
