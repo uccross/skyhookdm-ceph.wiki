@@ -1,7 +1,4 @@
-Directions to start a virtual cluster, add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. 
-
-
-Create a storage pool within your cluster and add some test data (2 objects with Skyhook flatbuf layout).
+Directions to start a virtual cluster, add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. First create a storage pool within your cluster and add some test data (2 objects with Skyhook flatbuf layout).
 
 CREATE POOL for FLATBUF
 
