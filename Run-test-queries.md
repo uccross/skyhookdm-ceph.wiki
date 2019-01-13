@@ -1,3 +1,6 @@
+Directions to clone and build and run several test queries (select, project, aggregate, build/use index).  
+Tested on clean Ubuntu 14.04 install, should only need to install cmake then follow the below.
+
 `git clone https://github.com/uccross/skyhook-ceph.git`
 
 `cd skyhook-ceph`
