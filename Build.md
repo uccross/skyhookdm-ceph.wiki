@@ -22,10 +22,14 @@ Checkout and verify branch we are on before submodule update.
 
 `cd build;`
 
-BUILD our CLS_TABULAR changes only (during dev)
+BUILD our CLS_TABULAR changes only (during dev/testing)
 
 `make cls_tabular;`
 
 BUILD Ceph with Skyhook
 
 `make;  # NOTE: add -jN to compile with N cores`
+
+***
+START a Ceph virtual cluster, for dev/testing.
+
