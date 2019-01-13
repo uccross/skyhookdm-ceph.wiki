@@ -12,7 +12,7 @@
 
 `git submodule update --init --recursive`
 
-`sudo ./install_deps.sh;`
+`sudo ./install-deps.sh;`
 
 `./do_cmake.sh;`
 
@@ -24,9 +24,9 @@
 
 `# to compile tabular changes only`
 
-`make -j12 cls_tabular`
+`make cls_tabular;`
 
-`make -j12;`
+`make;    # NOTE: add -jN to compile with N cores`
 
 `../src/stop.sh;`
 
