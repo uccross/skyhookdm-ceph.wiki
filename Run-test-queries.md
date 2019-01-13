@@ -1,36 +1,10 @@
-Directions to clone and build and run several test queries: select, project, aggregate, build/use index. Tested on clean install of 64-bit Ubuntu 14.04 with cmake added (current versions: gcc 4.8.4 and cmake 2.8.12.2).  NOTE: requires at least 30GB disk space to build, takes about 25 minutes on recent 12 core machine.
+Directions to start a virtual cluster, add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. 
 
-`sudo apt-get update; sudo apt-get install cmake`
 
-`git clone https://github.com/uccross/skyhook-ceph.git`
+***
+Start virtual Ceph cluster for testing/development if needed:
 
-`cd skyhook-ceph`
-
-`git branch -a`
-
-`git checkout skyhook-luminous`
-
-`# verify branch`
-
-`git branch -a`
-
-`git submodule update --init --recursive`
-
-`sudo ./install-deps.sh;`
-
-`./do_cmake.sh;`
-
-`cd build;`
-
-`# BUILD ceph with skyhook methods`
-
-`cd build;`
-
-`# to compile tabular changes only`
-
-`make cls_tabular;`
-
-`make;    # NOTE: add -jN to compile with N cores`
+`cd build`
 
 `../src/stop.sh;`
 
@@ -41,9 +15,9 @@ Directions to clone and build and run several test queries: select, project, agg
 `../src/vstart.sh -d -n -x;`
 
 ***
+Create a storage pool within your cluster and add some test data (2 objects with Skyhook flatbuf layout).
 
-
-`# CREATE POOL for FLATBUF `
+CREATE POOL for FLATBUF
 
 `bin/rados mkpool tpchflatbuf`
 
@@ -62,28 +36,29 @@ Directions to clone and build and run several test queries: select, project, agg
 `bin/rados df `
 
 ***
+Run some queries, with and without CLS execution (CLS=partial query processing done by each Ceph storage server, else client retrieves all object data from storage servers and processes queries entirely)
 
-`# TEST QUERY "FLATBUF" without and with CLS`
+TEST QUERY "FLATBUF" without and with CLS
 
-`# SELECT 14/14 rows (select *, via fastpath)`
+SELECT 14/14 rows (all rows via select *, via fastpath)
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem"`
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem" --use-cls`
 
-`# SELECT 0/14 rows `
+SELECT 0/14 rows
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,gt,1.01;comment,like,hello|hallo;" --project-cols orderkey,linenumber,tax,comment --table-name "lineitem" `
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,gt,1.01;comment,like,hello|hallo;" --project-cols orderkey,linenumber,tax,comment --table-name "lineitem" --use-cls`
 
-`# SELECT 3/14 rows `
+SELECT 3/14 rows
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" --use-cls`
 
-`# SELECT 12/14 rows `
+SELECT 12/14 rows
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
@@ -91,7 +66,7 @@ Directions to clone and build and run several test queries: select, project, agg
 
 ***
 
-`# COMPUTE AGG: sum `
+COMPUTE AGGREGATE: sum
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;linenumber,sum,0;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
@@ -99,7 +74,7 @@ Directions to clone and build and run several test queries: select, project, agg
 
 ***
 
-`# Create indexes, first on RID then on (linenumber,orderkey) `
+Create indexes, first on RID then on (linenumber,orderkey).  Indexes can current have up to 4 integer cols, and must contain all primary key cols (here=linenumber,orderkey).  NOTE: RID index does not require col names, simply use _RID_INDEX_ for cols arg.
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls `
 
@@ -107,14 +82,17 @@ Directions to clone and build and run several test queries: select, project, agg
 
 ***
 
-`# view keys/vals in rocksdb `
+View keys/vals in omap (rocksdb).
 
 `bin/rados -p tpchflatbuf listomapkeys obj.0 `
 
+`bin/rados -p tpchflatbuf listomapkeys obj.1 `
+
 `bin/rados -p tpchflatbuf listomapvals obj.0`
 
+`bin/rados -p tpchflatbuf listomapvals obj.1`
 ***
 
-`# view osd logs for cls messages`
+View osd logs for cls messages
 
 `grep "<cls>" ./out/osd.0.log`
