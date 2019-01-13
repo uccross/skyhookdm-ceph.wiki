@@ -1,6 +1,11 @@
 Directions to start a virtual cluster, add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. First create a storage pool within your cluster and add some test data (2 objects with Skyhook flatbuf layout).
 
+
+***
+
 CREATE POOL for FLATBUF
+
+`cd build`
 
 `bin/rados mkpool tpchflatbuf`
 
@@ -20,6 +25,8 @@ CHECK DATA OBJECTS, should see tpchflatbuf pool with 2 objects stored.
 
 ***
 Run some queries, with and without CLS execution (CLS=partial query processing done by each Ceph storage server, else client retrieves all object data from storage servers and processes queries entirely).  NOTE: Use --quiet flag to suppress rows output to screen, only summary counts are reported.  Examples use TPC-H LINEITEM table.
+
+`cd build`
 
 SELECT 14/14 rows (all rows via select *, via fastpath), project all cols.
 
