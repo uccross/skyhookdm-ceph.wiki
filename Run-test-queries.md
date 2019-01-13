@@ -1,20 +1,6 @@
 Directions to start a virtual cluster, add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. 
 
 
-***
-Start virtual Ceph cluster for testing/development if needed:
-
-`cd build`
-
-`../src/stop.sh;`
-
-`make vstart;`
-
-`../src/stop.sh;`
-
-`../src/vstart.sh -d -n -x;`
-
-***
 Create a storage pool within your cluster and add some test data (2 objects with Skyhook flatbuf layout).
 
 CREATE POOL for FLATBUF
