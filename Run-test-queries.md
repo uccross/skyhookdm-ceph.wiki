@@ -1,5 +1,6 @@
-Directions to clone and build and run several test queries (select, project, aggregate, build/use index).  
-Tested on clean Ubuntu 14.04 install, should only need to install cmake then follow the below.
+Directions to clone and build and run several test queries: select, project, aggregate, build/use index. Tested on clean install of 64-bit Ubuntu 14.04 with cmake added (current versions: gcc 4.8.4 and cmake 2.8.12.2).  NOTE: requires at least 30GB disk space to build, takes about 25 minutes on recent 12 core machine.
+
+`sudo apt-get update; sudo apt-get install cmake`
 
 `git clone https://github.com/uccross/skyhook-ceph.git`
 
