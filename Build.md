@@ -8,13 +8,11 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 `cd skyhook-ceph`
 
-`git branch -a`
+Checkout and verify branch we are on before submodule update.
 
 `git checkout skyhook-luminous`
 
-`# verify branch`
-
-`git banch -a`
+`git branch -a`
 
 `git submodule update --init --recursive`
 
@@ -24,14 +22,10 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 `cd build;`
 
-`# BUILD ceph with skyhook methods`
-
-`cd build;`
-
-`# to compile tabular changes only`
+BUILD our CLS_TABULAR changes only (during dev)
 
 `make cls_tabular;`
 
-`make;`    
+BUILD Ceph with Skyhook
 
-`# NOTE: add -jN to compile with N cores`
+`make;  # NOTE: add -jN to compile with N cores`
