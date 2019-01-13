@@ -101,3 +101,5 @@ View keys/vals in omap (rocksdb).
 View osd logs for cls messages
 
 `grep "<cls>" ./out/osd.0.log`
+
+`grep "<cls>" ./out/osd.1.log`
