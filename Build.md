@@ -24,11 +24,11 @@ Checkout and verify branch we are on before submodule update.
 
 `./do_cmake.sh;`
 
-`cd build;`
-
 ***
 
 BUILD our CLS_TABULAR changes only (during dev/testing)
+
+`cd build;`
 
 `make cls_tabular;`
 
@@ -38,8 +38,6 @@ BUILD Ceph with Skyhook
 
 ***
 START a virtual Ceph cluster for testing/development if needed.
-
-`cd build`
 
 `../src/stop.sh;`
 
