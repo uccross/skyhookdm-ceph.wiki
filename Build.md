@@ -37,9 +37,11 @@ BUILD Ceph with Skyhook
 `make;  # NOTE: add -jN to compile with N cores`
 
 ***
-START a virtual Ceph cluster for testing/development if needed.
+STOP a previously running virtual cluster (if needed)
 
 `../src/stop.sh;`
+
+START a virtual Ceph cluster for testing/development if needed.
 
 `make vstart;`
 
