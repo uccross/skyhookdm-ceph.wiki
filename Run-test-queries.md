@@ -56,9 +56,9 @@ SELECT 12/14 rows, PROJECT 5 cols.
 
 COMPUTE AGGREGATE: sum
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;linenumber,sum,0;" --table-name "lineitem" `
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" `
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;linenumber,sum,0;" --table-name "lineitem" --use-cls`
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" --use-cls`
 
 ***
 
