@@ -95,35 +95,42 @@ View osd logs for cls messages
 ***
 
 Index read SUCCESS for key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"`
 
 Index read FAIL for key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:0   0000000000000000000-00000000000000000071
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls
 
-Index-preds "linenumber,eq,3;orderkey,eq,67"
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls`
 
-Index-preds "linenumber,eq,6;orderkey,eq,67"
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls
+Index-preds = linenumber,eq,3;orderkey,eq,67"
 
-Index-preds "linenumber,eq,6;orderkey,eq,67" && select-preds "orderkey,eq,67"  1/14 rows
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,67"
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls`
 
-# --select-preds "orderkey,eq,68"  0/14 rows
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,68"
+Index-preds = "linenumber,eq,6;orderkey,eq,67"
 
-# --select-preds "orderkey,eq,68"  0/14 rows ASSERT ERR SkyIndexUnsupportedOpType only eq preds currently supported.
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,67"
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls`
+
+Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds "orderkey,eq,67"  1/14 rows
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,67"`
+
+Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds = "orderkey,eq,68"  0/14 rows
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,68"`
+
+Index-preds = "linenumber,eq,6;orderkey,geq,67"  ASSERT ERR SkyIndexUnsupportedOpType only equality preds currently supported.
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls --select-preds "orderkey,eq,67"`
 
 
-# --select-preds "tax,geq,0.05"  WITH INDEX preds returns 1 rows  (without applying the index pred first, 9/14 rows match)
+Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds "tax,geq,0.05"  
+# --select-preds "tax,geq,0.05"  WITH INDEX 1/14 rows  (without applying the index pred first, 9/14 rows match)
 bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,geq,0.05"
 
-# --select-preds "tax,geq,0.05"  WITH INDEX preds returns
+Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds = "tax,gt,0.07"  
 bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,gt,0.07"
 
-# --select-preds "linenumber,gt,3"
+Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds = "linenumber,gt,3" 
 bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "linenumber,gt,3"
-
 
 
