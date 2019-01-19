@@ -124,11 +124,14 @@ INDEX READ Index-preds = "linenumber,eq,6;orderkey,geq,67"  ASSERT ERR SkyIndexU
 
 
 INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds "tax,geq,0.05"  WITH INDEX 1/14 rows  (without applying the index pred first, 9/14 rows match)
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,geq,0.05"
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,geq,0.05"`
 
 INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds = "tax,gt,0.07"  
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,gt,0.07"
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,gt,0.07"`
 
 INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds = "linenumber,gt,3" 
-bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "linenumber,gt,3"
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "linenumber,gt,3"`
 
