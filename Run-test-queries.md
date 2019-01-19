@@ -72,9 +72,6 @@ CREATE INDEXES, first on RIDs then on (linenumber,orderkey).  Indexes can curren
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls`
 
-
-
-
 ***
 
 View keys/vals in omap (rocksdb).
@@ -86,10 +83,47 @@ View keys/vals in omap (rocksdb).
 `bin/rados -p tpchflatbuf listomapvals obj.0`
 
 `bin/rados -p tpchflatbuf listomapvals obj.1`
-***
+
 
 View osd logs for cls messages
 
 `grep "<cls>" ./out/osd.0.log`
 
 `grep "<cls>" ./out/osd.1.log`
+
+
+***
+
+Index read SUCCESS for key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"
+
+Index read FAIL for key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:0   0000000000000000000-00000000000000000071
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls
+
+Index-preds "linenumber,eq,3;orderkey,eq,67"
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls
+
+Index-preds "linenumber,eq,6;orderkey,eq,67"
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls
+
+Index-preds "linenumber,eq,6;orderkey,eq,67" && select-preds "orderkey,eq,67"  1/14 rows
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,67"
+
+# --select-preds "orderkey,eq,68"  0/14 rows
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,68"
+
+# --select-preds "orderkey,eq,68"  0/14 rows ASSERT ERR SkyIndexUnsupportedOpType only eq preds currently supported.
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,67"
+
+
+# --select-preds "tax,geq,0.05"  WITH INDEX preds returns 1 rows  (without applying the index pred first, 9/14 rows match)
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,geq,0.05"
+
+# --select-preds "tax,geq,0.05"  WITH INDEX preds returns
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,gt,0.07"
+
+# --select-preds "linenumber,gt,3"
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "linenumber,gt,3"
+
+
+
