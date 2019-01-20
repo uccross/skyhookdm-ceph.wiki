@@ -9,100 +9,104 @@ CREATE POOL for FLATBUF
 
 `bin/rados mkpool tpchflatbuf`
 
-Get test data.  NOTE: oid1 contains 5 rows and oid 6 contains 9 rows.
+***
+
+GET TEST DATA.  NOTE: _oid1 contains 5 rows and oid 6 contains 9 rows, each obj id has been pre-formatted as Skyhook flatbuffer._
 
 `wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhookdb.testdb.lineitem.oid.1`
 
 `wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhookdb.testdb.lineitem.oid.6`
 
-Store test data into Ceph objects. Setting the path is only needed when using a virtual dev cluster from the current build dir.
+***
+
+STORE TEST DATA into Ceph objects. Setting the PATH variable is only needed when using a virtual dev cluster from the current build dir.
 
 `yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhookdb.testdb.lineitem.oid.*`
 
-CHECK DATA OBJECTS, should see tpchflatbuf pool with 2 objects stored.
+***
+
+VERIFY DATA OBJECTS LOADED, should see tpchflatbuf pool with 2 objects stored.
 
 `bin/rados df `
 
 ***
-Run some queries, with and without CLS execution (CLS=partial query processing done by each Ceph storage server, else client retrieves all object data from storage servers and processes queries entirely).  NOTE: Use --quiet flag to suppress rows output to screen, only summary counts are reported.  Examples use TPC-H LINEITEM table.
+EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to be done by each Ceph storage server (using Ceph's object class mechanism) before returning data to client, else client retrieves all object data from storage servers and processes queries entirely.  Examples use TPC-H LINEITEM table.  OPTIONAL FLAGS:
 
-`cd build`
+`--quiet` suppress rows output to screen, only summary counts are reported
 
-SELECT 14/14 rows (all rows via select *, via fastpath), project all cols.
+`--use-cls` partial execution on the storage servers using Skyhook object classes
+
+***
+
+QUERY: `SELECT * FROM T` : 14/14 rows (all rows via select *, via fastpath)
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem"`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem" --use-cls`
+QUERY: `SELECT * FROM T WHERE orderkey<5 AND linenumber>5 AND tax>=1.01 AND comment LIKE %h[ae]llo%`: 0/14 rows
 
-SELECT 0/14 rows
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,geq,1.01;comment,like,hello|hallo;" --table-name "lineitem" `
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,gt,1.01;comment,like,hello|hallo;" --table-name "lineitem" `
-
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,gt,1.01;comment,like,hello|hallo;" --table-name "lineitem" --use-cls`
-
-SELECT 3/14 rows, PROJECT 5 cols.
+QUERY: `SELECT orderykey,linenumber,tax,comment,returnflag FROM T WHERE orderkey>=5 AND comment LIKE%[esy]ly%`: 3/14 rows
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" --use-cls`
-
-SELECT 12/14 rows, PROJECT 5 cols.
+QUERY: `SELECT orderkey,linenumber,tax,comment,returnflag WHERE orderkey>=5`: 12/14 rows
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" --use-cls`
-
 ***
 
-COMPUTE AGGREGATE: sum
+QUERY: `SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from each object, containing the sum (note:sum starting from 0)
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" `
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" --use-cls`
 
 ***
 
-CREATE INDEXES, first on RIDs then on (linenumber,orderkey).  Indexes can current have up to 4 integer cols, BUT must contain all primary key cols (here=linenumber,orderkey).  NOTE: RID index does not require col names, simply use `_RID_INDEX_` for cols arg.
+CREATE INDEXES. Indexes may have up to 4 integer cols, but (currently) must contain all primary key cols to enforce uniqueness (key cols=linenumber,orderkey).  Creating the index on RIDs does not require col names, simply specify `_RID_INDEX_` for cols arg.  NOTE: `--use-cls` flag is necessary to create object-local indexes on each storage server.
+
+CREATE INDEX on RIDs
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls `
 
+CREATE INDEX on linenumber,orderkey
+
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols linenumber,orderkey --use-cls`
 
+CREATE INDEX on orderkey,linenumber
+
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,linenumber --use-cls`
+
+CREATE INDEX on orderkey,partkey,suppkey,linenumber
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls`
 
 ***
 
-View keys/vals in omap (rocksdb).
+VIEW the keys/vals in omap (RocksDB).  (to see keys on both test objects, use obj.0 or obj.1)
 
 `bin/rados -p tpchflatbuf listomapkeys obj.0 `
 
-`bin/rados -p tpchflatbuf listomapkeys obj.1 `
-
 `bin/rados -p tpchflatbuf listomapvals obj.0`
 
-`bin/rados -p tpchflatbuf listomapvals obj.1`
 
-
-View osd logs for cls messages
+VIEW each osd's log for cls messages (if compiled with debug code).  NOTE: Use osd.0, 1, or 2 since there are 3 osds in a virtual test cluster.
 
 `grep "<cls>" ./out/osd.0.log`
 
-`grep "<cls>" ./out/osd.1.log`
-
-
 ***
 
-INDEX READ SUCCESS for key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
+INDEX QUERIES.  If index exists, will first pushdown index preds to index, then apply selection preds to rows returned by index.
+
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 1/14 rows, omap key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"`
 
-INDEX READ FAIL for key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:0   0000000000000000000-00000000000000000071
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 0/14 rows, omap key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000000-00000000000000000071
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls`
 
-INDEX READ Index-preds = linenumber,eq,3;orderkey,eq,67"
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 0/14 rows, omap key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls`
 
