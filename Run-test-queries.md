@@ -40,26 +40,25 @@ EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to b
 
 QUERY: `SELECT * FROM T` : 14/14 rows (all rows via select *, via fastpath)
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem"`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem"`
 
 QUERY: `SELECT * FROM T WHERE orderkey<5 AND linenumber>5 AND tax>=1.01 AND comment LIKE %h[ae]llo%`: 0/14 rows
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,geq,1.01;comment,like,hello|hallo;" --table-name "lineitem" `
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,geq,1.01;comment,like,hello|hallo;" --table-name "lineitem" `
 
 QUERY: `SELECT orderykey,linenumber,tax,comment,returnflag FROM T WHERE orderkey>=5 AND comment LIKE%[esy]ly%`: 3/14 rows
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
 QUERY: `SELECT orderkey,linenumber,tax,comment,returnflag WHERE orderkey>=5`: 12/14 rows
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
 
 ***
 
-QUERY
-`SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from each object, containing the sum (note:sum starting from 0)
+QUERY: `SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from each object, containing the sum (note:sum starting from 0)
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" `
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" `
 
 
 ***
@@ -68,32 +67,32 @@ CREATE INDEXES. Indexes may have up to 4 integer cols, but (currently) must cont
 
 CREATE INDEX on RIDs
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls `
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls `
 
 CREATE INDEX on linenumber,orderkey
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols linenumber,orderkey --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols linenumber,orderkey --use-cls`
 
 CREATE INDEX on orderkey,linenumber
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,linenumber --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,linenumber --use-cls`
 
 CREATE INDEX on orderkey,partkey,suppkey,linenumber
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls`
 
 ***
 
 VIEW the keys/vals in omap (RocksDB).  (to see keys on both test objects, use obj.0 or obj.1)
 
-`bin/rados -p tpchflatbuf listomapkeys obj.0 `
+* `bin/rados -p tpchflatbuf listomapkeys obj.0 `
 
-`bin/rados -p tpchflatbuf listomapvals obj.0`
+* `bin/rados -p tpchflatbuf listomapvals obj.0`
 
 
 VIEW each osd's log for cls messages (if compiled with debug code).  NOTE: Use osd.0, 1, or 2 since there are 3 osds in a virtual test cluster.
 
-`grep "<cls>" ./out/osd.0.log`
+* `grep "<cls>" ./out/osd.0.log`
 
 ***
 
@@ -101,33 +100,30 @@ INDEX QUERIES.  If index exists, will first pushdown index preds to index, then 
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 1/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"`
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=0 AND orderkey=71`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000000-00000000000000000071`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls`
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=3 AND orderkey=67`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls`
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67`: 1/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --use-cls`
 
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67 AND tax>=0.05`: 1/14 rows (9/14 rows match the tax predicate), omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select-preds "tax>0.05" --use-cls
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select-preds "tax>0.05" --use-cls
 
-TEST ASSERT
-QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey>=67`: EXPECT ASSERT ERR SkyIndexUnsupportedOpType due to >= since only equality preds currently supported.
+QUERY: TEST ASSERT `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey>=67`: EXPECT ASSERT ERR SkyIndexUnsupportedOpType due to >= since only equality preds currently supported.
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls 
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls 
 
-TEST SELECT PREDS post INDEX
+QUERY: TEST SELECT PREDS post INDEX `SELECT linenumber,orderkey,extendedprice FROM T WHERE (linenumber=6 AND orderkey=67) AND linenumber>3`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
-QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE (linenumber=6 AND orderkey=67) AND linenumber>3`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
-
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "linenumber,gt,3"`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "linenumber,gt,3"`
 
