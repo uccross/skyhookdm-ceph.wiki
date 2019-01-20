@@ -56,7 +56,8 @@ QUERY: `SELECT orderkey,linenumber,tax,comment,returnflag WHERE orderkey>=5`: 12
 
 ***
 
-QUERY: `SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from each object, containing the sum (note:sum starting from 0)
+QUERY
+`SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from each object, containing the sum (note:sum starting from 0)
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" `
 
@@ -98,36 +99,32 @@ VIEW each osd's log for cls messages (if compiled with debug code).  NOTE: Use o
 
 INDEX QUERIES.  If index exists, will first pushdown index preds to index, then apply selection preds to rows returned by index.
 
-QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 1/14 rows, omap key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 1/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071`
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project-cols "linenumber,orderkey,extendedprice"`
 
-QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 0/14 rows, omap key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000000-00000000000000000071
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=0 AND orderkey=71`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000000-00000000000000000071`
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls`
 
-QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 0/14 rows, omap key:   IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=3 AND orderkey=67`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067`
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls`
 
-INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67"
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67`: 1/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls`
-
-INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds "orderkey,eq,67"  1/14 rows
-
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,67"`
-
-INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds = "orderkey,eq,68"  0/14 rows
-
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "orderkey,eq,68"`
-
-INDEX READ Index-preds = "linenumber,eq,6;orderkey,geq,67"  ASSERT ERR SkyIndexUnsupportedOpType only equality preds currently supported.
-
-`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls --select-preds "orderkey,eq,67"`
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --use-cls`
 
 
-INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds "tax,geq,0.05"  WITH INDEX 1/14 rows  (without applying the index pred first, 9/14 rows match)
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67 AND tax>=0.05`: 1/14 rows (9/14 rows match the tax predicate), omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select-preds "tax>0.05" --use-cls
+
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey>=67`: EXPECT ASSERT ERR SkyIndexUnsupportedOpType due to >= since only equality preds currently supported.
+
+`bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls 
+
+INDEX READ Index-preds = "linenumber,eq,6;orderkey,eq,67" && select-preds "tax,geq,0.05"  WITH INDEX 1/14 rows  
 
 `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --use-cls --select-preds "tax,geq,0.05"`
 
