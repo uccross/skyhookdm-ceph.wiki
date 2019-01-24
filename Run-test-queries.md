@@ -117,7 +117,7 @@ QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND o
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67 AND tax>=0.05`: 1/14 rows (9/14 rows match the tax predicate), omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
-* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select-preds "tax>0.05" --use-cls`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select-preds "tax,gt,0.05" --use-cls`
 
 QUERY: TEST ASSERT `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey>=67`: EXPECT ASSERT ERR SkyIndexUnsupportedOpType due to >= since only equality preds currently supported.
 
