@@ -106,7 +106,7 @@ QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=0 AND o
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls`
 
-QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=3 AND orderkey=67`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067`
+QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=3 AND orderkey=67`: 1/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067`
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls`
 
