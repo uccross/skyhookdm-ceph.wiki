@@ -38,6 +38,8 @@ EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to b
 
 ***
 
+SELECT/PROJECT QUERIES.
+
 QUERY: `SELECT * FROM T` : 14/14 rows (all rows via select *, via fastpath)
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem"`
@@ -56,6 +58,8 @@ QUERY: `SELECT orderkey,linenumber,tax,comment,returnflag WHERE orderkey>=5`: 12
 
 ***
 
+BASIC AGGREGATION QUERIES.  Supports min/max/sum/count with multiple predicates
+
 QUERY: `SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from each object, containing the sum (note:sum starting from 0)
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" `
@@ -63,23 +67,47 @@ QUERY: `SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from ea
 
 ***
 
-CREATE INDEXES. Indexes may have up to 4 integer cols, but (currently) must contain all primary key cols to enforce uniqueness (key cols=linenumber,orderkey).  Creating the index on RIDs does not require col names, simply specify `_RID_INDEX_` for cols arg.  NOTE: `--use-cls` flag is necessary to create object-local indexes on each storage server.
+INDEX CREATION. Regular (primary/secondary) indexes may have up to 4 integer cols, may be unique cols or not (primary key cols in lineitem table=linenumber,orderkey).  RID indexes do not require col names, simply specify `_RID_INDEX_` for cols arg. TXT indexes are single column of type string/varchar, and may optionally specify delims and stopwords.  NOTE: `--use-cls` flag is necessary to create object-local indexes on each storage server.
 
-CREATE INDEX on RIDs
+CREATE INDEX on RIDs (unique)
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls `
 
-CREATE INDEX on linenumber,orderkey
+CREATE INDEX on linenumber (non-unique)
+
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols linenumber --use-cls`
+
+CREATE INDEX on linenumber,orderkey (unique)
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols linenumber,orderkey --use-cls`
 
-CREATE INDEX on orderkey,linenumber
+CREATE INDEX on orderkey,linenumber (unique)
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,linenumber --use-cls`
 
-CREATE INDEX on orderkey,partkey,suppkey,linenumber
+CREATE INDEX on orderkey,partkey,suppkey,linenumber (unique)
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls`
+
+CREATE INDEX on orderkey,partkey,suppkey (non-unique)
+
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey --use-cls`
+
+CREATE TXT INDEX on comment (non-unique)
+
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols comment --use-cls`
+
+CREATE TXT INDEX on comment, ignore stopwords (non-unique)
+
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --use-cls`
+
+CREATE TXT INDEX on comment, ignore stopwords, use char 'i' as text delim  (non-unique)
+
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --index-delims "i" --use-cls`
+
+CREATE TXT INDEX on comment, ignore stopwords, use chars 'aeiou' as text delim  (non-unique)
+
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --index-delims "aeiou" --use-cls`
 
 ***
 
@@ -126,4 +154,3 @@ QUERY: TEST ASSERT `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenu
 QUERY: TEST SELECT PREDS post INDEX `SELECT linenumber,orderkey,extendedprice FROM T WHERE (linenumber=6 AND orderkey=67) AND linenumber>3`: 0/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --select-preds "linenumber,gt,3" --use-cls`
-
