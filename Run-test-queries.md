@@ -67,7 +67,7 @@ QUERY: `SELECT SUM(tax) FROM T WHERE orderkey>=5`:  returns 1 result row from ea
 
 ***
 
-INDEX CREATION. Regular (primary/secondary) indexes may have up to 4 integer cols, may be unique cols or not (primary key cols in lineitem table=linenumber,orderkey).  RID indexes do not require col names, simply specify `_RID_INDEX_` for cols arg. TXT indexes are single column of type string/varchar, and may optionally specify delims and stopwords.  NOTE: `--use-cls` flag is necessary to create object-local indexes on each storage server.
+[INDEX CREATION](#index-creation). Regular (primary/secondary) indexes may have up to 4 integer cols, may be unique cols or not (primary key cols in lineitem table=linenumber,orderkey).  RID indexes do not require col names, simply specify `_RID_INDEX_` for cols arg. TXT indexes are single column of type string/varchar, and may optionally specify delims and stopwords.  NOTE: `--use-cls` flag is necessary to create object-local indexes on each storage server.
 
 CREATE INDEX on RIDs (unique)
 
@@ -124,7 +124,7 @@ VIEW each osd's log for cls messages (if compiled with debug code).  NOTE: Use o
 
 ***
 
-INDEX QUERIES.  If index exists, will first pushdown index preds to index, then apply selection preds to rows returned by index.
+[INDEX QUERIES](#index-queries).  If index exists, will first pushdown index preds to index, then apply selection preds to rows returned by index.
 
 QUERY: `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71`: 1/14 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071`
 
