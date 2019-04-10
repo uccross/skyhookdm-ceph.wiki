@@ -11,10 +11,11 @@ Skyhook development and testing can be done on your own machine (linux/ubuntu), 
     4. Virtual Box tools->import the ova file, using the default settings.  You can verify the VM settings via settings button->system.  
     5. Start/run the VM: user=dev pass=skyhookdev, please change to custom password after you login.
     6. `cd ~/repos/skyhook-ceph/build`
-    7. `make`
-    8. Stop/start a virtual Ceph cluster, this should always be done from the build dir.
+    7.  `git pull` # to get the latest code
+    8. `make`
+    9. Stop/start a virtual Ceph cluster, this should always be done from the build dir.
         * `make vstart; ../src/stop.sh; ../src/vstart.sh -d -n -x;`
-    9. Now you can [[Run test queries]], and stop the virtual cluster when done.
+    10. Now you can [[Run test queries]], and stop the virtual cluster when done.
 1. Docker instructions
     1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
     2.  On your host machine, create this dir path (or any path you like) `mkdir -p /home/<you>/repos/docker1`  the source files will be stored here on your host machine but visible for compile within the container.
@@ -22,11 +23,12 @@ Skyhook development and testing can be done on your own machine (linux/ubuntu), 
         * `docker run -ti -v /home/<you>/repos/docker1:/home/dev/repos/docker1 jlefevre/skyhookdev:latest`
     4. `su dev` (pass=skyhookdev, please change to custom password)
     5. `cd ~/repos/docker1/skyhook-ceph/build`
-    6. `make`
-    7. Stop/start a virtual Ceph cluster, this should always be done from the build dir.
+    6.  `git pull` # to get the latest code
+    7. `make`
+    8. Stop/start a virtual Ceph cluster, this should always be done from the build dir.
         * `make vstart; ../src/stop.sh; ../src/vstart.sh -d -n -x;`
-    8. Now you can [[Run test queries]], and stop the virtual cluster when done.
-    9. Some useful docker commands
+    9. Now you can [[Run test queries]], and stop the virtual cluster when done.
+    10. Some useful docker commands
         * detach from running container `crtl-p ctrl-q`
         * show the running containers `docker ps -a`
         * attach to running container `docker attach <container id>`
