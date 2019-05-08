@@ -211,3 +211,56 @@ env/bin/ceph-deploy mon create-initial ;
 ```
 # Experiments Notes
 //
+
+# USEFUL COMMANDS
+LIST FILESYSTEMS
+`$ ceph fs ls`
+
+SHOW CLUSTER STATUS
+`$ ceph  -s`
+
+SHOW CLUSTER HEALTH
+`$ ceph health detail`
+
+SUMMARIZE MONITOR STATUS
+`$ ceph mon stat`
+
+REPORT MONITOR STATUS
+`$ ceph mon_status`
+
+SHOW MDS STATUS
+`$ ceph mds stat`
+
+LIST ALL POOLS IN THE CLUSTER
+`$ ceph osd lspools`
+
+DELETE A POOL
+`$ ceph osd pool delete tpchflatbuf --yes-i-really-really-mean-it`
+
+GET POOL VALUES
+```
+$ ceph osd pool get tpchflatbuf size
+$ ceph osd pool get tpchflatbuf min_size
+$ ceph osd pool get tpchflatbuf pg_num
+$ ceph osd pool get tpchflatbuf pgp_num
+$ ceph osd pool get tpchflatbuf crush_rule
+$ ceph osd pool get tpchflatbuf hit_set_type
+$ ceph osd pool get tpchflatbuf hit_set_count
+$ ceph osd pool get tpchflatbuf hit_set_period
+$ ceph osd pool get tpchflatbuf hit_set_fpp
+$ ceph osd pool get tpchflatbuf cache_target_dirty_ratio
+$ ceph osd pool get tpchflatbuf cache_target_dirty_high_ratio
+$ ceph osd pool get tpchflatbuf target_max_bytes
+$ ceph osd pool get tpchflatbuf target_max_objects
+$ ceph osd pool get tpchflatbuf cache_min_flush_age
+$ ceph osd pool get tpchflatbuf cache_min_evict_age
+$ ceph osd pool get tpchflatbuf fast_read
+$ ceph osd pool get tpchflatbuf scrub_min_interval
+$ ceph osd pool get tpchflatbuf scrub_max_interval
+$ ceph osd pool get tpchflatbuf deep_scrub_interval
+$ ceph osd pool get tpchflatbuf allow_ec_overwrites
+$ ceph osd pool get tpchflatbuf recovery_priority
+$ ceph osd pool get tpchflatbuf recovery_op_priority
+```
+CREATE A NEW FILESYSTEM
+`$ ceph fs new cephfs_kat cephfs_metadata_a cephfs_data_a`
