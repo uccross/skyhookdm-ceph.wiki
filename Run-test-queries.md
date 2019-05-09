@@ -21,6 +21,7 @@ done;`
 --->
 
 `for in in {1..2}; do
+    rm -rf skyhook.test.lineitem.oid.$i
     wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.test.lineitem.oid.$i
 done;`
 ***
