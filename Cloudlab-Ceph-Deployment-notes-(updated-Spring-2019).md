@@ -187,9 +187,19 @@ tmpfs                                    16G     0   16G   0% /run/user/20001
 done
 kat@osd0:~$ 
 ```
-10. Build the *.deb files for your skyhook-ceph branch.
-11. scp the directory to the shared directory on cloudlab.
-12. Install and run `ceph-deploy` (VERSION 1.5.37!!!) on `client0` only:
+10. Build the *.deb files for your skyhook-ceph branch. Make sure all the dependcies are insalled/up-to-date first. Do this in a `tmux` session or something 'cause this is gonna take awhile.
+```
+minion@rackform4:~/projects/skyhookdb-ceph$ sudo apt-get install debhelper
+minion@rackform4:~/projects/skyhookdb-ceph$ sudo apt-get install autotools-dev autoconf automake cdbs gcc g++ git libboost-dev libedit-dev libssl-dev libtool libfcgi libfcgi-dev libfuse-dev linux-kernel-headers libcrypto++-dev libcrypto++ libexpat1-dev
+minion@rackform4:~/projects/skyhookdb-ceph$ sudo dpkg-buildpackage -j 16
+minion@rackform4:~/projects/skyhookdb-ceph$ sudo dpkg-buildpackage
+```
+11. scp the directory to the shared directory on cloudlab. Tarring is recommended.
+12. Log into each machine in the cluster and install the *.deb files:
+```
+some command
+```
+13. Install and run `ceph-deploy` (VERSION 1.5.37!!!) on `client0` only:
 ```
 sudo apt-get install -y python-virtualenv ;
 mkdir cluster ;
@@ -199,13 +209,13 @@ env/bin/pip install ceph-deploy==1.5.37 ;
 env/bin/ceph-deploy new client0 ;
 env/bin/ceph-deploy mon create-initial ;
 ```
-13. On `client0`, copy `nodes.txt` and `zap-sdc.sh` into `~/cluster/`.
-14. Edit `~/cluster/nodes.txt` to remove the `client0` label.
-15. Run `sh zap-sdc.sh` to reformat the `/dev/sdc` disk for the OSD bits.
+14. On `client0`, copy `nodes.txt` and `zap-sdc.sh` into `~/cluster/`.
+15. Edit `~/cluster/nodes.txt` to remove the `client0` label.
+16. Run `sh zap-sdc.sh` to reformat the `/dev/sdc` disk for the OSD bits.
 ```
 // zap-sdc.sh output
 ```
-16. Use `ceph -s` to check and see if everything looks good.
+17. Use `ceph -s` to check and see if everything looks good.
 ```
 // ceph -s output
 ```
