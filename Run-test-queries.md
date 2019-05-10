@@ -14,7 +14,7 @@ CREATE POOL for FLATBUF
 GET TEST DATA.  NOTE: _oid1 contains 2 rows and oid 2 contains 2 rows, each obj id has been pre-formatted as Skyhook flatbuffer._
 
 <!---
-`for in in {1,6}; do
+`for i in {1,6}; do
     rm -rf skyhookdb.testdb.lineitem.oid.$i;
     wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhookdb.testdb.lineitem.oid.$i;
 done;`
