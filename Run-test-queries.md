@@ -20,7 +20,7 @@ GET TEST DATA.  NOTE: _oid1 contains 2 rows and oid 2 contains 2 rows, each obj 
 done;`
 --->
 
-`for in in {1..2}; do
+`for i in {1..2}; do
     rm -rf skyhook.test.lineitem.oid.$i
     wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.test.lineitem.oid.$i
 done;`
