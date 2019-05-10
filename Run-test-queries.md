@@ -21,11 +21,10 @@ done;`
 --->
 
 `for i in {1..2}; do
-    rm -rf skyhook.test.lineitem.oid.$i
-
-    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.test.lineitem.oid.$i
-
-done;`
+    rm -rf skyhook.test.lineitem.oid.$i;
+    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.test.lineitem.oid.$i;
+done;
+`
 ***
 
 STORE TEST DATA into Ceph objects. Setting the PATH variable is only needed when using a virtual dev cluster from the current build dir.
