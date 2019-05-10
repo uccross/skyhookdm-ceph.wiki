@@ -3,11 +3,12 @@
 2. Boot an instance with a chosen profile using the cloudlab interface.
 3. On the `client0` node, copy the following files from `/proj/skyhook-PG0/projscripts/` :
 ```
-cluster_setup_copy_ssh_keys.sh  
-cluster_setup_mount_sda4.sh  
-cluster_setup_install_ceph.sh   
-nodes.txt      
-zap-sdc.sh
+cp /proj/skyhook-PG0/projscripts/cluster_setup_copy_ssh_keys.sh  . ;
+cp /proj/skyhook-PG0/projscripts/cluster_setup_mount_sda4.sh  . ;
+cp /proj/skyhook-PG0/projscripts/cluster_setup_install_ceph.sh   . ;
+cp /proj/skyhook-PG0/projscripts/zap-sdc.sh . ;
+echo client0 >> nodes.txt ;
+echo osd0 >> nodes.txt ;
 ```
 4. Change the hostname and HOSTNAME on each machine in the cluster to match the expected value and convention. E.G. on a 1-OSD cluster:
 ```
