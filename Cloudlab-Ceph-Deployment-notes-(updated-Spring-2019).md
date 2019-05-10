@@ -67,7 +67,7 @@ id_rsa                                                                          
 known_hosts                                                                       100% 1768     1.7KB/s   00:00    
 kat@client0:~$ 
 ```
-9. On each machine, copy each of `/proj/skyhook-PG0/projscripts/format-sda4.sh` and `/proj/skyhook-PG0/projscripts/format-sdc.sh` to ~ and format the ~1T SSD and the ~500GB HDD, which are `/dev/sda4` and `/dev/sdc`, respectively, in this case. Use the sda4 space to untar the tpc data file(s) for experiments. Use the `sdc` space to host OSD bits on the osd nodes. Note formatting `sdc` on the client and `sda4` on the osds are accordingly optional.
+9. On client0, copy each of `/proj/skyhook-PG0/projscripts/format-sda4.sh` and `/proj/skyhook-PG0/projscripts/format-sdc.sh` to ~. On the osds, copy `/proj/skyhook-PG0/projscripts/format-sda4.sh` to ~. Format the ~500GB SSD (sda4) and ~1T HDD (sdc), which are `/dev/sda4` and `/dev/sdc`, respectively, in this case. Use the sdc space to untar the tpc data file(s) for experiments.
 ```
 kat@client0:~$ sh format-sda4.sh 
 mke2fs 1.42.13 (17-May-2015)
