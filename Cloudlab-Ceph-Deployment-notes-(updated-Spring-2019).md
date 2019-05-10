@@ -187,20 +187,20 @@ tmpfs                                    16G     0   16G   0% /run/user/20001
 done
 kat@osd0:~$ 
 ```
-10. Build the *.deb files for your skyhook-ceph branch. Make sure all the dependcies are insalled/up-to-date first. Do this in a `tmux` session or something 'cause this is gonna take awhile.
+10. Build the *.deb files for your skyhook-ceph branch. Make sure all the dependencies are installed/up-to-date first. Do this in a `tmux` session or something 'cause this is gonna take awhile.
 ```
 minion@rackform4:~/projects/skyhookdb-ceph$ sudo apt-get install debhelper
 minion@rackform4:~/projects/skyhookdb-ceph$ sudo apt-get install autotools-dev autoconf automake cdbs gcc g++ git libboost-dev libedit-dev libssl-dev libtool libfcgi libfcgi-dev libfuse-dev linux-kernel-headers libcrypto++-dev libcrypto++ libexpat1-dev
-minion@rackform4:~/projects/skyhookdb-ceph$ sudo dpkg-buildpackage -j 16
-minion@rackform4:~/projects/skyhookdb-ceph$ sudo dpkg-buildpackage
+minion@rackform4:~/projects/skyhookdb-ceph$ sudo dpkg-buildpackage -uc -us -b -j4
 ```
 11. scp the directory to the shared directory on cloudlab. Tarring is recommended.
 12. Log into each machine in the cluster and install the *.deb files:
 ```
-some command
+sudo apt-get update; sudo dpkg -i /proj/skyhook-PG0/kat_stuff/kat-cephbits/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/kat_stuff/kat-cephbits/*.deb
 ```
 13. Install and run `ceph-deploy` (VERSION 1.5.37!!!) on `client0` only:
 ```
+sudo apt-get -f install ;
 sudo apt-get install -y python-virtualenv ;
 mkdir cluster ;
 cd cluster ;
