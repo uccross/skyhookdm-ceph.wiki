@@ -45,8 +45,8 @@ minion@rackform4:~/projects$
 ```
 3. Transfer the deb files to somewhere in the cloudlab directory. Multiple methods are possible. Tarring is recommended. Also, be sure to use a `tmux` session; this is also gonna take awhile.
 ```
-$ mkdir kattest_mycephfs
-$ cp *.deb kattest_mycephfs/
-$ tar -czvf kat-cephbits.tar.gz kat-cephbits/
-$ scp kat-cephbits.tar.gz kat@c220g2-011102.wisc.cloudlab.us:/proj/skyhook-PG0/cephbits/
+minion@rackform4:~/projects$ mkdir kattest_mycephfs
+minion@rackform4:~/projects$ cp *.deb kattest_mycephfs/
+minion@rackform4:~/projects$ tar -czvf kat-cephbits.tar.gz kat-cephbits/
+minion@rackform4:~/projects$ scp kat-cephbits.tar.gz kat@c220g2-011102.wisc.cloudlab.us:/proj/skyhook-PG0/cephbits/
 ```
