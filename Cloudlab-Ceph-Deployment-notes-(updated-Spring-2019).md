@@ -4,8 +4,6 @@
 3. On the `client0` node, copy the following files from `/proj/skyhook-PG0/projscripts/` :
 ```
 cp /proj/skyhook-PG0/projscripts/cluster_setup_copy_ssh_keys.sh  . ;
-cp /proj/skyhook-PG0/projscripts/cluster_setup_mount_sda4.sh  . ;
-cp /proj/skyhook-PG0/projscripts/cluster_setup_install_ceph.sh   . ;
 cp /proj/skyhook-PG0/projscripts/zap-sdc.sh . ;
 echo client0 >> nodes.txt ;
 echo osd0 >> nodes.txt ;
