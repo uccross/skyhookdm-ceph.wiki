@@ -84,11 +84,15 @@ env/bin/ceph-deploy mon create-initial ;
 ```
 12. On `client0`, copy `nodes.txt` and `zap-sdc.sh` into `~/cluster/`.
 13. Edit `~/cluster/nodes.txt` to remove the `client0` label.
-14. Run `sh zap-sdc.sh` to reformat the `/dev/sdc` disk for the OSD bits.
+14. In `~/cluster`, run `sh zap-sdc.sh` to reformat the `/dev/sdc` disk for the OSD bits.
+15. Set up permissions and stuff.
 ```
-// zap-sdc.sh output
+env/bin/ceph-deploy admin client0 ;
+sudo chmod a+r /etc/ceph/ceph.client.admin.keyring ;
+ceph osd set noscrub ;
+ceph osd set nodeep-scrub ;
 ```
-15. Use `ceph -s` to check and see if everything looks good.
+16. Use `ceph -s` to check and see if everything looks good.
 ```
 // ceph -s output
 ```
