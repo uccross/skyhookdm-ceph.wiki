@@ -108,6 +108,10 @@ kat@client0:~/cluster$ ceph status
                  164 active+clean
 kat@client0:~/cluster$  
 ```
+17. Clone the Skyhook repo into `~`.
+```
+
+```
 # Experiments Notes
 //
 
