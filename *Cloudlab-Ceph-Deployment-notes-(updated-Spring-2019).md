@@ -108,10 +108,25 @@ kat@client0:~/cluster$ ceph status
                  164 active+clean
 kat@client0:~/cluster$  
 ```
-17. Clone the Skyhook repo into `~`.
+17. On client0, clone the Skyhook repo into `~`, install dependencies, and build the relevant `progly/` driver(s).
+```
+kat@client0:~$ git clone https://github.com/uccross/skyhook-ceph.git
+kat@client0:~$ cd skyhook-ceph
+kat@client0:~$ ./install-deps.sh
+kat@client0:~$ ./do_cmake.sh
+kat@client0:~$ cd build
+kat@client0:~$ make run-query
+```
+18. Check if `run-query` works. From `build/`:
+```
+rados mkpool tpchflatbuf ;
+cp /proj/skyhook-PG0/kat_stuff/skyhookdb.testdb.lineitem.oid.* . ;
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf  skyhookdb.testdb.lineitem.oid.* ;
+bin/rados df ; # should see tpchflatbuf pool with the 2 above objects
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" ;
+# ^these should spit up lots of non-error-like strings to stdout
 ```
 
-```
 # Experiments Notes
 //
 
