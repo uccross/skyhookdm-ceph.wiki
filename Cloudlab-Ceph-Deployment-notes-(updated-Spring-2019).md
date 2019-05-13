@@ -94,7 +94,27 @@ ceph osd set nodeep-scrub ;
 ```
 16. Use `ceph -s` to check and see if everything looks good.
 ```
-// ceph -s output
+kat@client0:~$ ceph -s
+    cluster d8b45fbc-0bc9-4d44-a312-0bbbcc7f0f4c
+     health HEALTH_ERR
+            64 pgs are stuck inactive for more than 300 seconds
+            64 pgs degraded
+            64 pgs stuck degraded
+            64 pgs stuck inactive
+            64 pgs stuck unclean
+            64 pgs stuck undersized
+            64 pgs undersized
+            noscrub,nodeep-scrub flag(s) set
+     monmap e2: 1 mons at {client0=10.10.1.2:6789/0}
+            election epoch 4, quorum 0 client0
+        mgr active: client0 
+     osdmap e8: 1 osds: 1 up, 1 in
+            flags noscrub,nodeep-scrub
+      pgmap v13: 64 pgs, 1 pools, 0 bytes data, 0 objects
+            107 MB used, 441 GB / 441 GB avail
+            100.000% pgs inactive
+                  64 undersized+degraded+peered
+kat@client0:~$ 
 ```
 # Experiments Notes
 //
