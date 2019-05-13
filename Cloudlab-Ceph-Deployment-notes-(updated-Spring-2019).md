@@ -69,19 +69,11 @@ known_hosts                                                                     
 kat@client0:~$ 
 ```
 9. On client0, copy each of `/proj/skyhook-PG0/projscripts/format-sda4.sh` and `/proj/skyhook-PG0/projscripts/format-sdc.sh` to ~. On the osds, copy `/proj/skyhook-PG0/projscripts/format-sda4.sh` to ~. Format the ~500GB SSD (sda4) and ~1T HDD (sdc), which are `/dev/sda4` and `/dev/sdc`, respectively, in this case. Use the sdc space to untar the tpc data file(s) for experiments.
-
-10. Build the *.deb files for your skyhook-ceph branch. Make sure all the dependencies are installed/up-to-date first. Do this in a `tmux` session or something 'cause this is gonna take awhile.
-```
-minion@rackform4:~/projects/skyhookdb-ceph$ sudo apt-get install debhelper
-minion@rackform4:~/projects/skyhookdb-ceph$ sudo apt-get install autotools-dev autoconf automake cdbs gcc g++ git libboost-dev libedit-dev libssl-dev libtool libfcgi libfcgi-dev libfuse-dev linux-kernel-headers libcrypto++-dev libcrypto++ libexpat1-dev
-minion@rackform4:~/projects/skyhookdb-ceph$ sudo dpkg-buildpackage -uc -us -b -j4
-```
-11. scp the directory to the shared directory on cloudlab. Tarring is recommended.
-12. Log into each machine in the cluster and install the *.deb files:
+10. Log into each machine in the cluster and install the *.deb files. For instructions on generated deb files for a particular branch/commit of Skyhook, see [this page]( https://github.com/uccross/skyhook-ceph/wiki/Building-Deb-Files-for-Cloudlab-Installs-(updated-Spring-2019) ).
 ```
 sudo apt-get update; sudo dpkg -i /proj/skyhook-PG0/kat_stuff/kat-cephbits/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/kat_stuff/kat-cephbits/*.deb
 ```
-13. Install and run `ceph-deploy` (VERSION 1.5.37!!!) on `client0` only:
+11. Install and run `ceph-deploy` (VERSION 1.5.37!!!) on `client0` only:
 ```
 sudo apt-get -f install ;
 sudo apt-get install -y python-virtualenv ;
@@ -92,13 +84,13 @@ env/bin/pip install ceph-deploy==1.5.37 ;
 env/bin/ceph-deploy new client0 ;
 env/bin/ceph-deploy mon create-initial ;
 ```
-14. On `client0`, copy `nodes.txt` and `zap-sdc.sh` into `~/cluster/`.
-15. Edit `~/cluster/nodes.txt` to remove the `client0` label.
-16. Run `sh zap-sdc.sh` to reformat the `/dev/sdc` disk for the OSD bits.
+12. On `client0`, copy `nodes.txt` and `zap-sdc.sh` into `~/cluster/`.
+13. Edit `~/cluster/nodes.txt` to remove the `client0` label.
+14. Run `sh zap-sdc.sh` to reformat the `/dev/sdc` disk for the OSD bits.
 ```
 // zap-sdc.sh output
 ```
-17. Use `ceph -s` to check and see if everything looks good.
+15. Use `ceph -s` to check and see if everything looks good.
 ```
 // ceph -s output
 ```
