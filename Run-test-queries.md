@@ -5,9 +5,9 @@ Directions to start a virtual cluster, add small test data, and run several test
 
 CREATE POOL for FLATBUF
 
-`cd build`
+`cd build;`
 
-`bin/rados mkpool tpchflatbuf`
+`bin/rados mkpool tpchflatbuf;`
 
 ***
 
@@ -30,15 +30,15 @@ done;
 STORE TEST DATA into Ceph objects. Setting the PATH variable is only needed when using a virtual dev cluster from the current build dir.
 
 <!---
-`yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhookdb.testdb.lineitem.oid.*
+`yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhookdb.testdb.lineitem.oid.*;
 --->
-`yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhook.test.lineitem.oid.*`
+`yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhook.test.lineitem.oid.*;`
 
 ***
 
 VERIFY DATA OBJECTS LOADED, should see tpchflatbuf pool with 2 objects stored.
 
-`bin/rados df `
+`bin/rados df; `
 
 ***
 EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to be done by each Ceph storage server (using Ceph's object class mechanism) before returning data to client, else client retrieves all object data from storage servers and processes queries entirely.  Examples use TPC-H LINEITEM table.  OPTIONAL FLAGS:
