@@ -2,23 +2,23 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 ***
 
-`sudo apt-get update`
+`sudo apt-get update;`
 
-`sudo apt-get install cmake`
+`sudo apt-get install cmake;`
 
-`git clone https://github.com/uccross/skyhook-ceph.git`
+`git clone https://github.com/uccross/skyhook-ceph.git;`
 
-`cd skyhook-ceph`
+`cd skyhook-ceph;`
 
 ***
 
 Checkout and verify branch we are on before submodule update.
 
-`git checkout skyhook-luminous`
+`git checkout skyhook-luminous;`
 
-`git branch -a`
+`git branch -a;`
 
-`git submodule update --init --recursive`
+`git submodule update --init --recursive;`
 
 `sudo ./install-deps.sh;`
 
