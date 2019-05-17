@@ -52,5 +52,5 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 ***
 `#` This will show a cluster status url at the end such as:
 
-` dashboard urls: http://abc.123.xy.z:41000/`
+`# dashboard urls: http://abc.123.xy.z:41000/`
 
