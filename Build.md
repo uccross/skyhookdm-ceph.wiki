@@ -43,7 +43,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 `#` START a virtual Ceph cluster for testing/development if needed.
 
-`make vstart;`
+`make -j12 vstart;`
 
 `../src/stop.sh;`
 
