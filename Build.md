@@ -12,7 +12,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 ***
 
-Checkout and verify branch we are on before submodule update.
+`#` Checkout and verify branch we are on before submodule update.
 
 `git checkout skyhook-luminous;`
 
@@ -26,22 +26,22 @@ Checkout and verify branch we are on before submodule update.
 
 ***
 
-BUILD our CLS_TABULAR changes only (during dev/testing)
+`#` BUILD our CLS_TABULAR changes only (during dev/testing)
 
 `cd build;`
 
 `make cls_tabular;`
 
-BUILD Ceph with Skyhook
+`#` BUILD Ceph with Skyhook
 
-`make;  # NOTE: add -jN to compile with N cores`
+`make -j12;  # NOTE: add -jN to compile with N cores`
 
 ***
-STOP a previously running virtual cluster (if needed)
+`#` STOP a previously running virtual cluster (if needed)
 
 `../src/stop.sh;`
 
-START a virtual Ceph cluster for testing/development if needed.
+`#` START a virtual Ceph cluster for testing/development if needed.
 
 `make vstart;`
 
