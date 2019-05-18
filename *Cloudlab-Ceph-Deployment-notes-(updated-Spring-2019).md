@@ -69,7 +69,8 @@ kat@client0:~$
 9. On client0, copy each of `/proj/skyhook-PG0/projscripts/format-sda4.sh` and `/proj/skyhook-PG0/projscripts/format-sdc.sh` to ~. On the osds, copy `/proj/skyhook-PG0/projscripts/format-sda4.sh` to ~. Format the ~500GB SSD (sda4) and ~1T HDD (sdc), which are `/dev/sda4` and `/dev/sdc`, respectively, in this case. Use the sdc space to untar the tpc data file(s) for experiments.
 10. Log into each machine in the cluster and install the *.deb files. For instructions on generated deb files for a particular branch/commit of Skyhook, see [this page]( https://github.com/uccross/skyhook-ceph/wiki/Building-Deb-Files-for-Cloudlab-Installs-(updated-Spring-2019) ).
 ```
-sudo apt-get update; sudo dpkg -i /proj/skyhook-PG0/kat_stuff/kat-cephbits/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/kat_stuff/kat-cephbits/*.deb
+sudo su - ; # execute the deb install as root
+apt-get update ; apt-get -f install ;apt-get update; dpkg -i /mnt/sda4/kat_skyhook1227_ub14_g5/*.deb; apt-get install -f -y; dpkg -i /mnt/sda4/kat_skyhook1227_ub14_g5/*.deb ;
 ```
 11. Install and run `ceph-deploy` (VERSION 1.5.37!!!) on `client0` only:
 ```
