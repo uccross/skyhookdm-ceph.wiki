@@ -82,7 +82,6 @@ cd cluster ;
 virtualenv env ;
 env/bin/pip install ceph-deploy==1.5.37 ;
 env/bin/ceph-deploy new client0 ;
-env/bin/ceph-deploy install client0 osd0 ;
 env/bin/ceph-deploy mon create-initial ;
 ```
 12. On `client0`, copy `nodes.txt` and `zap-sdc.sh` into `~/cluster/`.
