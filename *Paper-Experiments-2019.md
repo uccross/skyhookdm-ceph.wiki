@@ -2,7 +2,12 @@
 SET UP CEPH ON INSTANCE NODES<br>
 ======================================================<br>
 1. Spin up an instance on CloudLab. This example uses a 2-node `client0`-`osd0` configuration.
-2. Become root on all nodes immediately `sudo su -`
+2. Become root on all nodes immediately with `sudo su -` and install `tmux` and `vim`
+```
+apt-get update ;
+apt-get install tmux ;
+apt-get install vim ;
+```
 3. Change hostnames on all nodes to avoid networking confusion.
 ```
 hostname client0 ;
