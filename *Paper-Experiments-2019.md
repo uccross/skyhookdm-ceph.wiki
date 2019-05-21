@@ -31,11 +31,11 @@ sh cluster_setup_copy_ssh_keys.sh ;
 ```
 7. On all nodes, make sure `sda4` is the 500GB SSD (check with `lsblk`) and run `format-sda4.sh`. If `sda4` is not the 500GB SSD, replace the string 'sda4' in the `format-sda4.sh` script with the appropriate identifier.
 ```
-sh format-sda4.sh ;
+sh format-sda4.sh ; # pass in username e.g. 'sh format-sda4.sh kat ;'
 ```
 8. On `client0`, also reformat the 1TB HDD, which is `sdb` in the case of `c220g5` nodes.
 ```
-sh format-sdb.sh ;
+sh format-sdb.sh ;  # pass in username e.g. 'sh format-sdb.sh kat ;'
 ```
 9. Install some version of Ceph. Here's the line for installing from deb files saved in the shared dir. Change the path to something appropriate. This will take awhile--may want to use `tmux` (but would need to install it first).
 ```
