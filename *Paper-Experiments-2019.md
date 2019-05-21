@@ -12,7 +12,7 @@ HOSTNAME=client0 ;
 ```
 cp /proj/skyhook-PG0/projscripts/format-sd* . ;
 cp /proj/skyhook-PG0/projscripts/cluster_setup_copy_ssh_keys.sh  . ;
-cp /proj/skyhook-PG0/projscripts/zap-sdc.sh . ;
+cp /proj/skyhook-PG0/projscripts/zap-sd* . ;
 echo client0 >> nodes.txt ;
 echo osd0 >> nodes.txt ;
 ```
