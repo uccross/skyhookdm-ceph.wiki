@@ -110,13 +110,13 @@ SET UP STORED DATA FOR PAPER EXPERIMENTS : OBJ V FILE READS<br>
 ```
 ceph osd pool create paper_experiments_pool 64 64 replicated ;
 ceph osd pool set paper_experiments_pool size 1 ;
-rados -p paper_experiments_pool put objvfile_1mb <PATH>/kat_stuff/dataset_obj_v_file_1mb.txt ;
-rados -p paper_experiments_pool put objvfile_10mb <PATH>/kat_stuff/dataset_obj_v_file_10mb.txt ;
-rados -p paper_experiments_pool put objvfile_100mb <PATH>/kat_stuff/dataset_obj_v_file_100mb.txt ;
+rados -p paper_experiments_pool put objvfile_1mb /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_1mb.txt ;
+rados -p paper_experiments_pool put objvfile_10mb /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_10mb.txt ;
+rados -p paper_experiments_pool put objvfile_100mb /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt ;
 ```
 23. Also copy the data files to `/mnt/katfs`.
 ```
-cp <PATH>/kat_stuff/dataset_obj_v_file_1mb.txt /mnt/katfs ;
-cp <PATH>/kat_stuff/dataset_obj_v_file_10mb.txt /mnt/katfs ;
-cp <PATH>/kat_stuff/dataset_obj_v_file_100mb.txt /mnt/katfs ;
+cp /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_1mb.txt /mnt/katfs ;
+cp /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_10mb.txt /mnt/katfs ;
+cp /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt /mnt/katfs ;
 ```
