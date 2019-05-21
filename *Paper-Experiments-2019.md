@@ -7,6 +7,7 @@ SET UP CEPH ON INSTANCE NODES<br>
 apt-get update ;
 apt-get install tmux ;
 apt-get install vim ;
+apt-get install sysstat ;
 ```
 3. Change hostnames on all nodes to avoid networking confusion.
 ```
