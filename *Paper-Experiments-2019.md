@@ -98,8 +98,8 @@ cd /mnt/sda4 ;
 git clone https://github.com/uccross/skyhook-ceph.git ;
 cd skyhook-ceph ;
 git checkout skyhook-transforms ;
-./install-deps.sh
-./do_cmake.sh
+./install-deps.sh ;
+./do_cmake.sh ;
 cd build ;
 make -j 34 ;
 ```
