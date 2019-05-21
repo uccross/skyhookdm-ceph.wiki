@@ -99,9 +99,14 @@ cd build ;
 make -j 34 ;
 ```
 ======================================================<br>
-SET UP STORED DATA FOR PAPER EXPERIMENTS<br>
+SET UP STORED DATA FOR PAPER EXPERIMENTS : OBJ V FILE READS<br>
 ======================================================<br>
 22. Make the pool and store the data.
 ```
-
+ceph osd pool create paper_experiments_pool 64 64 replicated ;
+ceph osd pool set paper_experiments_pool size 1 ;
+rados -p paper_experiments_pool put objvfile_1mb /home/minion/projects/skyhookdb-ceph/src/progly/kat_stuff/dataset_obj_v_file_1mb.txt ;
+rados -p paper_experiments_pool put objvfile_10mb /home/minion/projects/skyhookdb-ceph/src/progly/kat_stuff/dataset_obj_v_file_10mb.txt ;
+rados -p paper_experiments_pool put objvfile_100mb /home/minion/projects/skyhookdb-ceph/src/progly/kat_stuff/dataset_obj_v_file_100mb.txt ;
 ```
+23. Also copy the 
