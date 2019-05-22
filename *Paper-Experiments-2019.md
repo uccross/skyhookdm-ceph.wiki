@@ -26,22 +26,31 @@ echo osd0 >> nodes.txt ;
 ```
 cp /proj/skyhook-PG0/projscripts/format-sd* . ;
 ```
-6. Copy your PRIVATE Cloudlab ssh key from your login machine (e.g. your laptop) to a new ~/.ssh/id_rsa on each node of your Cloudlab instance.
+6. Copy your PRIVATE Cloudlab ssh key from your login machine (e.g. your laptop) to a new ~/.ssh/id_rsa on each node of your Cloudlab instance and change permissions to 0600.
+```
+chmod 0600 .ssh/id_rsa ;
+```
 7. On `client0`, configure the cluster ssh.
 ```
 sh cluster_setup_copy_ssh_keys.sh ;
 ```
-8. On all nodes, make sure `sda4` is the 500GB SSD (check with `lsblk`) and run `format-sda4.sh`. If `sda4` is not the 500GB SSD, replace the string 'sda4' in the `format-sda4.sh` script with the appropriate identifier.
+8. On `client0` ONLY, make sure `sda4` is the 500GB SSD (check with `lsblk`) and run `format-sda4.sh`. If `sda4` is not the 500GB SSD, replace the string 'sda4' in the `format-sda4.sh` script with the appropriate identifier.
 ```
 sh format-sda4.sh ; # pass in username e.g. 'sh format-sda4.sh kat ;'
 ```
-9. On `client0`, also reformat the 1TB HDD, which is `sdb` in the case of `c220g5` nodes.
+9. On all nodes, also reformat the 1TB HDD, which is `sdb` in the case of `c220g5` nodes.
 ```
 sh format-sdb.sh ;  # pass in username e.g. 'sh format-sdb.sh kat ;'
 ```
-10. Install some version of Ceph. Here's the line for installing from deb files saved in the shared dir. Change the path to something appropriate. This will take awhile--may want to use `tmux` (but would need to install it first).
+Also, on ALL OSD NODES reformat the SSD as the device owned by the OSD code (DO NOT MOUNT!!!!).
 ```
+sudo mkfs -t ext4 /dev/sda4 ;
+```
+10. Install some version of Ceph on each node in the instance. Here's the line for installing from deb files saved in the shared dir. Change the path to something appropriate. This will take awhile--may want to use `tmux` (but would need to install it first). Be ROOT during this process only. RECOMMENDATION: do this in a `tmux` session.
+```
+sudo su - ;
 apt-get update ; apt-get -f install ;  apt-get update; sudo dpkg -i /proj/skyhook-PG0/cephbits/kat_skyhook1227_ub14_g5/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/cephbits/kat_skyhook1227_ub14_g5/*.deb ;
+exit ; # exit root back to normal user
 ```
 11. Install ceph-deploy (VERSION `1.5.37`!!!!) on `client0` <u>only</u> and run initial setup commands.
 ```
@@ -54,7 +63,7 @@ env/bin/pip install ceph-deploy==1.5.37 ;
 env/bin/ceph-deploy new client0 ;
 env/bin/ceph-deploy mon create-initial ;
 ```
-12. On `client0`, copy `nodes.txt` and `zap-sdb.sh` into `~/cluster`.
+12. On `client0`, copy `nodes.txt` and `zap-sda4.sh` into `~/cluster`.
 13. On `client0` in `~/cluster`, remove 'client0' from `nodes.txt`. 
 14. On `client0` in `~/cluster`, run the `zap-sdb.sh` script to reformat the 1TB HDDs on the osd nodes. 
 ```
