@@ -8,6 +8,7 @@ sudo apt-get update ;
 sudo apt-get install tmux ;
 sudo apt-get install vim ;
 sudo apt-get install sysstat ;
+sudo apt-get install systemd ;
 ```
 3. Change hostnames on all nodes to avoid networking confusion.
 ```
