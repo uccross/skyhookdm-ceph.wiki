@@ -2,7 +2,7 @@
 ======================================================<br>
 SET UP CEPH ON INSTANCE NODES<br>
 ======================================================<br>
-1. Spin up an instance on CloudLab. This example uses a 2-node `client0`-`osd0` configuration.
+1. Spin up an instance on CloudLab. This example uses a 2-node `client0`-`osd0` configuration.  SSH to each machine, the below instructions assume cd into your home directory and as user yourself.
 2. Install packages:
 ```
 sudo apt-get update ;
@@ -24,48 +24,95 @@ HOSTNAME=osd0 ;
 4. On `client0`, copy these files from the shared and get a `nodes.txt` file with the node labels in a list.
 ```
 cp /proj/skyhook-PG0/projscripts/format-sd* . ;
+cp /proj/skyhook-PG0/projscripts/mount-sd* . ;
 cp /proj/skyhook-PG0/projscripts/cluster_setup_copy_ssh_keys.sh  . ;
 cp /proj/skyhook-PG0/projscripts/zap-sd* . ;
 echo client0 >> nodes.txt ;
 echo osd0 >> nodes.txt ;
 ```
-5. On each osd, copy only the format scripts. 
+5. On each osd, copy only the format scripts and mount scripts. 
 ```
-cp /proj/skyhook-PG0/projscripts/format-sd* . ;
+cp /proj/skyhook-PG0/projscripts/format-sdX.sh . ; cp /proj/skyhook-PG0/projscripts/mount-sdX.sh . ;
 ```
-6. On `client0`, configure the cluster ssh. Assumes there is a local file ~/.ssh/id_rsa that is the private key for your user's ssh access to cloudlab machines.  Afterward, please confirm by 'ssh client0', 'ssh osd0' etc, works fine without password prompt or known hosts prompt.
+6. On `client0` - configure the cluster ssh. Assumes there is a local file ~/.ssh/id_rsa with permissions 0600 that is the private key for your user's ssh access to cloudlab machines.  Afterward, please confirm by 'ssh client0', 'ssh osd0' etc, works fine without password prompt or known hosts prompt.
 ```
 sh cluster_setup_copy_ssh_keys.sh ;
 ```
-7. On `client0`, make sure `sda4` is the 500GB SSD (check with `lsblk`) and run `format-sda4.sh`. If `sda4` is not the 500GB SSD, replace the string 'sda4' in the `format-sda4.sh` script with the appropriate identifier.
+7. On OSD nodes ONLY - Prepare appropriate disk for Ceph storage (NOT on the client node).  We prefer to use each machine's SSD, so identify that device using `lsblk`, note SSD's size is ~450GB on Cloudlab Wisconsin machines (c220/240-g1/2/5 hardware).  Else use any disk that is not already partitioned into slices, we should only use full raw devices.
+```
+sh format-sdaX.sh sdX; # where sdX represents the device (e.g., `sdc`) that you chose after examining `lsblk`
+```
+<!---
+On `client0`, make sure `sda4` is the 500GB SSD (check with `lsblk`) and run `format-sda4.sh`. If `sda4` is not the 500GB SSD, replace the string 'sda4' in the `format-sda4.sh` script with the appropriate identifier.
 ```
 sh format-sda4.sh ; # pass in username e.g. 'sh format-sda4.sh kat ;'
 ```
-8. On all nodes, reformat the 1TB HDD, which is `sdb` in the case of `c220g5` nodes.
+--->
+
+8. On all nodes - Optional: Prepare appropriate local storage (large disk space) as needed (to store raw test data, dstat logs, etc.).  This should NOT be the same disk as used above for Ceph OSD storage.
+```
+sh format-sdaX.sh sdY; sh mount-sdaX.sh sdY; # where sdX is a DIFFERENT dev than the one used above by Ceph OSD storage.
+```
+
+<!---
+On all nodes, reformat the 1TB HDD, which is `sdb` in the case of `c220g5` nodes.
 ```
 sh format-sdb.sh ;  # pass in username e.g. 'sh format-sdb.sh kat ;'
 ```
-9. Install some version of Ceph. Here's the line for installing from deb files saved in the shared dir. Change the path to something appropriate. This will take awhile--may want to use `tmux` (but would need to install it first).
+--->
+
+<!--- jeff notes (temp) on each machine:
+git clone https://github.com/uccross/skyhook-ceph.git;
+sudo apt-get update;
+sudo apt-get -f install; to fix any broken packages
+cd skyhook-ceph
+sudo ./install_deps.sh
+--->
+
+9. On all nodes - Install some version of Ceph. Here's the line for installing from deb files saved in the shared dir. Change the path to something appropriate. This will take awhile--may want to use `tmux` (but would need to install it first).
 ```
 apt-get update ; apt-get -f install ;  apt-get update; sudo dpkg -i /proj/skyhook-PG0/cephbits/kat_skyhook1227_ub14_g5/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/cephbits/kat_skyhook1227_ub14_g5/*.deb ;
 ```
-10. Install ceph-deploy (VERSION `1.5.37`!!!!) on `client0` <u>only</u> and run initial setup commands.
+
+10. On client0 ONLY - Install ceph-deploy (VERSION `1.5.37`, `1.5.39`, or `2.0.0 (different zap syntax)`!!!!) on `client0` <u>only</u> and run initial setup commands.
 ```
 sudo apt-get -f install ;
 sudo apt-get install -y python-virtualenv ;
 mkdir cluster ;
 cd cluster ;
 virtualenv env ;
-env/bin/pip install ceph-deploy==1.5.37 ;
+env/bin/pip install ceph-deploy==1.5.37 ;  # or 1.5.39 or 1.5.39 or 2.0.0
 env/bin/ceph-deploy new client0 ;
+```
+<!--- env/bin/ceph-deploy mon create-initial ;--->
+
+11. On client0 - Append the below to the local ceph.conf file.
+```
+osd pool default size = 1
+osd pool default min size = 1
+osd crush chooseleaf type = 0
+osd pool default pg num = 128
+osd pool default pgp num = 128
+mon_allow_pool_delete = true
+osd_class_load_list = *
+osd_class_default_list = *
+objecter_inflight_op_bytes = 2147483648
+enable experimental unrecoverable data corrupting features = *
+```
+
+12. On `client0`  - setup the monitor (the below assumes we are in the cluster dir)
+``` 
 env/bin/ceph-deploy mon create-initial ;
 ```
-11. On `client0`, copy `nodes.txt` and `zap-sdb.sh` into `~/cluster`.
-12. On `client0` in `~/cluster`, remove 'client0' from `nodes.txt`. 
-13. On `client0` in `~/cluster`, run the `zap-sdb.sh` script to reformat the 1TB HDDs on the osd nodes. 
+
+13. On `client0` - run the zap script on the osds listed in nodes.txt.
+14. copy `nodes.txt` and `zap-sdX.sh` into `~/cluster`.
+15. Remove 'client0' from `nodes.txt`. <b><u>really important!!</u></b>
+16. Run the `zap-sdX.sh` script to reformat the appropriate Ceph OSD disks on all osd nodes. 
 ```
-sh zap-sdb.sh ;
+sh zap-sdX.sh sdX; # where sdX is the dev from earlier step for Ceph OSD storage, NOT the optional step.
 ```
+
 14. More setup stuff.
 ```
 env/bin/ceph-deploy admin client0 ;
@@ -73,6 +120,12 @@ sudo chmod a+r /etc/ceph/ceph.client.admin.keyring ;
 ceph osd set noscrub ;
 ceph osd set nodeep-scrub ;
 ```
+
+15. Verify installation
+```
+ceph status
+```
+
 -------------------------------------------------------------------------------------------------------------------
 # Deployment Notes
 1. Examine the various profiles for the Skyhook project on `cloud.us`. <br>The instructions below should work for the `crossdb-[integer]osds` profiles.
