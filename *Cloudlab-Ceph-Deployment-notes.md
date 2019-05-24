@@ -33,7 +33,7 @@ echo osd0 >> nodes.txt ;
 ```
 cp /proj/skyhook-PG0/projscripts/format-sd* . ;
 ```
-6. On `client0`, configure the cluster ssh.
+6. On `client0`, configure the cluster ssh. Assumes there is a local file ~/.ssh/id_rsa that is the private key for your user's ssh access to cloudlab machines.
 ```
 sh cluster_setup_copy_ssh_keys.sh ;
 ```
