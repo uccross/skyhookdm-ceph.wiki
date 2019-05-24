@@ -14,12 +14,12 @@ sudo apt-get install sysstat ;
 On `client0` :
 ```
 sudo hostname client0 ;
-sudo HOSTNAME=client0 ;
+HOSTNAME=client0 ;
 ```
 On `osd0` :
 ```
 sudo hostname osd0 ;
-sudo HOSTNAME=osd0 ;
+HOSTNAME=osd0 ;
 ```
 4. On `client0`, copy these files from the shared and get a `nodes.txt` file with the node labels in a list.
 ```
