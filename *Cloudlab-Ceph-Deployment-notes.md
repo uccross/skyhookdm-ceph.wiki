@@ -16,7 +16,7 @@ On `client0` :
 sudo hostname client0 ;
 HOSTNAME=client0 ;
 ```
-On `osd0` :
+On `osd0` (and all other osds):
 ```
 sudo hostname osd0 ;
 HOSTNAME=osd0 ;
