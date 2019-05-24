@@ -40,7 +40,7 @@ sh cluster_setup_copy_ssh_keys.sh ;
 ```
 7. On OSD nodes ONLY - Prepare appropriate disk for Ceph storage (NOT on the client node).  We prefer to use each machine's SSD, so identify that device using `lsblk`, note SSD's size is ~450GB on Cloudlab Wisconsin machines (c220/240-g1/2/5 hardware).  Else use any disk that is not already partitioned into slices, we should only use full raw devices.
 ```
-sh format-sdaX.sh sdX; # where sdX represents the device (e.g., `sdc`) that you chose after examining `lsblk`
+sh format-sdX.sh sdX; # where sdX represents the device (e.g., `sdc`) that you chose after examining `lsblk`
 ```
 <!---
 On `client0`, make sure `sda4` is the 500GB SSD (check with `lsblk`) and run `format-sda4.sh`. If `sda4` is not the 500GB SSD, replace the string 'sda4' in the `format-sda4.sh` script with the appropriate identifier.
@@ -51,7 +51,7 @@ sh format-sda4.sh ; # pass in username e.g. 'sh format-sda4.sh kat ;'
 
 8. On all nodes - Optional: Prepare appropriate local storage (large disk space) as needed (to store raw test data, dstat logs, etc.).  This should NOT be the same disk as used above for Ceph OSD storage.
 ```
-sh format-sdaX.sh sdY; sh mount-sdaX.sh sdY; # where sdX is a DIFFERENT dev than the one used above by Ceph OSD storage.
+sh format-sdX.sh sdY; sh mount-sdX.sh sdY; # where sdX is a DIFFERENT dev than the one used above by Ceph OSD storage.
 ```
 
 <!---
