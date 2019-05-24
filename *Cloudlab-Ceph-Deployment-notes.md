@@ -74,7 +74,7 @@ sudo ./install_deps.sh
 apt-get update ; apt-get -f install ;  apt-get update; sudo dpkg -i /proj/skyhook-PG0/cephbits/kat_skyhook1227_ub14_g5/*.deb; sudo apt-get install -f -y; sudo dpkg -i /proj/skyhook-PG0/cephbits/kat_skyhook1227_ub14_g5/*.deb ;
 ```
 
-10. On client0 ONLY - Install ceph-deploy (VERSION `1.5.37`, `1.5.39`, or `2.0.0 (different zap syntax)`!!!!) on `client0` <u>only</u> and run initial setup commands.
+10. On `client0` ONLY - Install ceph-deploy (VERSION `1.5.37`, `1.5.39`, or `2.0.0 (different zap syntax)`!!!!) on `client0` <u>only</u> and run initial setup commands.
 ```
 sudo apt-get -f install ;
 sudo apt-get install -y python-virtualenv ;
@@ -86,7 +86,7 @@ env/bin/ceph-deploy new client0 ;
 ```
 <!--- env/bin/ceph-deploy mon create-initial ;--->
 
-11. On client0 - Append the below to the local ceph.conf file.
+11. On `client0` - Append the below to the local ceph.conf file.
 ```
 osd pool default size = 1
 osd pool default min size = 1
