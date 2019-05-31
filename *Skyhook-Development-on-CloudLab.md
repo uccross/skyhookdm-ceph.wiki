@@ -23,7 +23,7 @@ e.g.
 10.10.1.2       client0
 10.10.1.1       osd0
 ```
-4. On `client0`, copy these files from the shared directory.
+5. On `client0`, copy these files from the shared directory.
 ```
 cp /proj/skyhook-PG0/projscripts/format-sda4.sh . ;
 cp /proj/skyhook-PG0/projscripts/cluster_setup_copy_ssh_keys.sh  . ;
@@ -54,7 +54,7 @@ tmux new -s mybuild
 make -j 34
 detach from the build session CONTROL-B D
 ```
-12. Spin up the virtual cluster.
+11. Spin up the virtual cluster.
 ```
 ../src/stop.sh ;
 make vstart ;
@@ -70,7 +70,7 @@ bin/rados df  # should see tpchflatbuf pool with the 2 above objects ;
 bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" ;
 bin/ceph -s ;
 ```
-13. Check if it worked.
+12. Check if it worked.
 ```
 kat@client0:/mnt/sda4/skyhook-ceph/build$ bin/rados df
 2019-05-30 19:00:43.605199 7faf60894e40 -1 WARNING: all dangerous and experimental features are enabled.
