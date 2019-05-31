@@ -16,7 +16,7 @@ On osd0:
 sudo hostname osd0 ;
 HOSTNAME=osd0 ;
 ```
-4. Edit `/etc/hosts` on each node to clean up addresses.
+4. Edit `/etc/hosts` on each node to clean up addresses `sudo vi /etc/hosts`<br>
 e.g.
 ```
 127.0.0.1       localhost
