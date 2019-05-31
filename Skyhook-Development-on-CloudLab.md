@@ -71,6 +71,20 @@ bin/ceph -s ;
 ```
 13. Check if it worked.
 ```
+kat@client0:/mnt/sda4/skyhook-ceph/build$ bin/rados df
+2019-05-30 19:00:43.605199 7faf60894e40 -1 WARNING: all dangerous and experimental features are enabled.
+2019-05-30 19:00:43.605505 7faf60894e40 -1 WARNING: all dangerous and experimental features are enabled.
+2019-05-30 19:00:43.607205 7faf60894e40 -1 WARNING: all dangerous and experimental features are enabled.
+POOL_NAME         USED OBJECTS CLONES COPIES MISSING_ON_PRIMARY UNFOUND DEGRADED RD_OPS RD   WR_OPS WR
+cephfs_data_a        0       0      0      0                  0       0        0      0    0      0    0
+cephfs_metadata_a 2246      21      0     63                  0       0        0      0    0     44 8192
+tpchflatbuf       5632       2      0      6                  0       0        0      2 6144      2 6144
+
+total_objects    23
+total_used       152G
+total_avail      1102G
+total_space      1254G
+kat@client0:/mnt/sda4/skyhook-ceph/build$
 kat@client0:/mnt/sda4/skyhook-ceph/build$ bin/ceph -s
 *** DEVELOPER MODE: setting PATH, PYTHONPATH and LD_LIBRARY_PATH ***
 2019-05-30 18:59:18.000220 7ff4c384e700 -1 WARNING: all dangerous and experimental features are enabled.
