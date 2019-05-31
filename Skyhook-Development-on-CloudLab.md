@@ -52,6 +52,7 @@ sudo ./install-deps.sh ;
 cd build/ ;
 tmux new -s mybuild
 make -j 34
+detach from the build session CONTROL-B D
 ```
 12. Spin up the virtual cluster.
 ```
