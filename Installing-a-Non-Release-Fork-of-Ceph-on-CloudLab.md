@@ -1,3 +1,5 @@
+The following instructions illustrate the steps for installing a non-release fork of Ceph (such as Skyhook) on a CloudLab instance. The examples use a 1osd image (skyhook-ub18bio-g5-1osd`).
+
 0. Spin up a CloudLab Ubuntu 18 instance.
 1. On all nodes (from `~`):
 ```
