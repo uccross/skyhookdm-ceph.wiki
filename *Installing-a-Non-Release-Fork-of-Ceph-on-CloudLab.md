@@ -334,7 +334,7 @@ kat@client0:~/cluster$ ceph -s
 
 kat@client0:~/cluster$
 ```
-33. Build your fork drivers.
+33. Build your fork drivers and test.
 ```
 cd /mnt/sda4 ;
 cd skyhook-ceph ;
