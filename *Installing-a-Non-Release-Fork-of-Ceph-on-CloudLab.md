@@ -142,18 +142,7 @@ librgw2_12.2.7-1_amd64.deb
 kat@osd0:/proj/skyhook-PG0/cephbits/katbits-ub18$ sh search.sh ceph-osd
 $1 is NOT empty
 using search string 'ceph-osd'
-checking in ceph-base-dbg_12.2.7-1_amd64.deb:
-checking in ceph-base_12.2.7-1_amd64.deb:
-checking in ceph-common-dbg_12.2.7-1_amd64.deb:
-checking in ceph-common_12.2.7-1_amd64.deb:
-checking in ceph-fuse-dbg_12.2.7-1_amd64.deb:
-checking in ceph-fuse_12.2.7-1_amd64.deb:
-checking in ceph-mds-dbg_12.2.7-1_amd64.deb:
-checking in ceph-mds_12.2.7-1_amd64.deb:
-checking in ceph-mgr-dbg_12.2.7-1_amd64.deb:
-checking in ceph-mgr_12.2.7-1_amd64.deb:
-checking in ceph-mon-dbg_12.2.7-1_amd64.deb:
-checking in ceph-mon_12.2.7-1_amd64.deb:
+<entries removed for clarity>
 checking in ceph-osd-dbg_12.2.7-1_amd64.deb:
 drwxr-xr-x root/root         0 2018-07-16 11:00 ./usr/share/doc/ceph-osd-dbg/
 -rw-r--r-- root/root      2696 2018-07-16 11:00 ./usr/share/doc/ceph-osd-dbg/changelog.Debian.gz
@@ -228,14 +217,8 @@ dpkg-deb -x ../ceph-osd_12.2.7-1_amd64.deb . ;
 cd <path to your deb files>/ ;
 mkdir temp_tabular ;
 cd temp_tabular ;
-dpkg-deb -x ../ceph-base_12.2.7-1_amd64.deb . ;
-```
-//18. Overwrite the existing `ceph-osd` on ALL NODES.
-//e.g. on client0
-//```
-//cd /usr/bin ;
-//sudo cp /proj/skyhook-PG0/cephbits/katbits-ub18/temp_cephosd/usr/bin/ceph-osd . ;
-//```
+dpkg-deb -x ../ceph-base_12.2.7-1_amd64.deb . ;```
+
 19. Copy over the libcls file on ALL NODES (`libcls_tabular.so.1.0.0` file ONLY!)
 ```
 cd /usr/lib/x86_64-linux-gnu/rados-classes/ ;
@@ -273,28 +256,7 @@ osd_class_default_list = *
 objecter_inflight_op_bytes = 2147483648
 enable experimental unrecoverable data corrupting features = *
 ```
-//23. Change `mon_hosts` to include all osd addresses.
-//example:
-//```
-//[global]
-//fsid = 0b80ccb9-78f0-422b-a10a-d1d902897542
-//mon_initial_members = client0
-//mon_host = 10.10.1.2, 10.10.1.1
-//auth_cluster_required = cephx
-//auth_service_required = cephx
-//auth_client_required = cephx
-//
-//osd pool default size = 1
-//osd pool default min size = 1
-//osd crush chooseleaf type = 0
-//osd pool default pg num = 128
-//osd pool default pgp num = 128
-//mon_allow_pool_delete = true
-//osd_class_load_list = *
-//osd_class_default_list = *
-//objecter_inflight_op_bytes = 2147483648
-//enable experimental unrecoverable data corrupting features = *
-//```
+
 24. Spin up a new monitor.
 ```
 # from client0:~/cluster
@@ -371,4 +333,18 @@ kat@client0:~/cluster$ ceph -s
     client:   16.4MiB/s wr, 0op/s rd, 4op/s wr
 
 kat@client0:~/cluster$
+```
+33. Build your fork drivers.
+```
+cd /mnt/sda4 ;
+cd skyhook-ceph ;
+./install-deps.sh ;
+./do_cmake.sh ;
+cd build ;
+make run-query ;
+rados mkpool tpchflatbuf ;
+ceph osd pool set tpchflatbuf size 1 ;
+cp /proj/skyhook-PG0/kat_stuff/skyhookdb.testdb.lineitem.oid* . ;
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf  skyhookdb.testdb.lineitem.oid.* ;
+bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "orderkey,lt,5;linenumber,gt,5;tax,leq,1.01;"  --project-cols orderkey,linenumber,tax,comment ;
 ```
