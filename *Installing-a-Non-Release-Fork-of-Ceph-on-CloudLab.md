@@ -176,51 +176,7 @@ drwxr-xr-x root/root         0 2018-07-16 11:00 ./usr/share/doc/ceph-osd/
 checking in ceph-resource-agents_12.2.7-1_amd64.deb:
 checking in ceph-test-dbg_12.2.7-1_amd64.deb:
 checking in ceph-test_12.2.7-1_amd64.deb:
-checking in ceph_12.2.7-1_amd64.deb:
-checking in libcephfs-dev_12.2.7-1_amd64.deb:
-checking in libcephfs-java_12.2.7-1_all.deb:
-checking in libcephfs-jni_12.2.7-1_amd64.deb:
-checking in libcephfs2-dbg_12.2.7-1_amd64.deb:
-checking in libcephfs2_12.2.7-1_amd64.deb:
-checking in librados-dev_12.2.7-1_amd64.deb:
-checking in librados2-dbg_12.2.7-1_amd64.deb:
-checking in librados2_12.2.7-1_amd64.deb:
-checking in libradosstriper-dev_12.2.7-1_amd64.deb:
-checking in libradosstriper1-dbg_12.2.7-1_amd64.deb:
-checking in libradosstriper1_12.2.7-1_amd64.deb:
-checking in librbd-dev_12.2.7-1_amd64.deb:
-checking in librbd1-dbg_12.2.7-1_amd64.deb:
-checking in librbd1_12.2.7-1_amd64.deb:
-checking in librgw-dev_12.2.7-1_amd64.deb:
-checking in librgw2-dbg_12.2.7-1_amd64.deb:
-checking in librgw2_12.2.7-1_amd64.deb:
-checking in python-ceph_12.2.7-1_amd64.deb:
-checking in python-cephfs-dbg_12.2.7-1_amd64.deb:
-checking in python-cephfs_12.2.7-1_amd64.deb:
-checking in python-rados-dbg_12.2.7-1_amd64.deb:
-checking in python-rados_12.2.7-1_amd64.deb:
-checking in python-rbd-dbg_12.2.7-1_amd64.deb:
-checking in python-rbd_12.2.7-1_amd64.deb:
-checking in python-rgw-dbg_12.2.7-1_amd64.deb:
-checking in python-rgw_12.2.7-1_amd64.deb:
-checking in python3-ceph-argparse_12.2.7-1_amd64.deb:
-checking in python3-cephfs-dbg_12.2.7-1_amd64.deb:
-checking in python3-cephfs_12.2.7-1_amd64.deb:
-checking in python3-rados-dbg_12.2.7-1_amd64.deb:
-checking in python3-rados_12.2.7-1_amd64.deb:
-checking in python3-rbd-dbg_12.2.7-1_amd64.deb:
-checking in python3-rbd_12.2.7-1_amd64.deb:
-checking in python3-rgw-dbg_12.2.7-1_amd64.deb:
-checking in python3-rgw_12.2.7-1_amd64.deb:
-checking in rados-objclass-dev_12.2.7-1_amd64.deb:
-checking in radosgw-dbg_12.2.7-1_amd64.deb:
-checking in radosgw_12.2.7-1_amd64.deb:
-checking in rbd-fuse-dbg_12.2.7-1_amd64.deb:
-checking in rbd-fuse_12.2.7-1_amd64.deb:
-checking in rbd-mirror-dbg_12.2.7-1_amd64.deb:
-checking in rbd-mirror_12.2.7-1_amd64.deb:
-checking in rbd-nbd-dbg_12.2.7-1_amd64.deb:
-checking in rbd-nbd_12.2.7-1_amd64.deb:
+<truncated for clarity>
 kat@osd0:/proj/skyhook-PG0/cephbits/katbits-ub18$
 ```
 so, `ceph-osd_12.2.7-1_amd64.deb` contains the `ceph-osd` binary in `./usr/bin`
@@ -237,64 +193,7 @@ lrwxrwxrwx root/root         0 2018-07-16 11:00 ./usr/lib/rados-classes/libcls_t
 lrwxrwxrwx root/root         0 2018-07-16 11:00 ./usr/lib/rados-classes/libcls_tabular.so.1 -> libcls_tabular.so.1.0.0
 checking in ceph-common-dbg_12.2.7-1_amd64.deb:
 checking in ceph-common_12.2.7-1_amd64.deb:
-checking in ceph-fuse-dbg_12.2.7-1_amd64.deb:
-checking in ceph-fuse_12.2.7-1_amd64.deb:
-checking in ceph-mds-dbg_12.2.7-1_amd64.deb:
-checking in ceph-mds_12.2.7-1_amd64.deb:
-checking in ceph-mgr-dbg_12.2.7-1_amd64.deb:
-checking in ceph-mgr_12.2.7-1_amd64.deb:
-checking in ceph-mon-dbg_12.2.7-1_amd64.deb:
-checking in ceph-mon_12.2.7-1_amd64.deb:
-checking in ceph-osd-dbg_12.2.7-1_amd64.deb:
-checking in ceph-osd_12.2.7-1_amd64.deb:
-checking in ceph-resource-agents_12.2.7-1_amd64.deb:
-checking in ceph-test-dbg_12.2.7-1_amd64.deb:
-checking in ceph-test_12.2.7-1_amd64.deb:
-checking in ceph_12.2.7-1_amd64.deb:
-checking in libcephfs-dev_12.2.7-1_amd64.deb:
-checking in libcephfs-java_12.2.7-1_all.deb:
-checking in libcephfs-jni_12.2.7-1_amd64.deb:
-checking in libcephfs2-dbg_12.2.7-1_amd64.deb:
-checking in libcephfs2_12.2.7-1_amd64.deb:
-checking in librados-dev_12.2.7-1_amd64.deb:
-checking in librados2-dbg_12.2.7-1_amd64.deb:
-checking in librados2_12.2.7-1_amd64.deb:
-checking in libradosstriper-dev_12.2.7-1_amd64.deb:
-checking in libradosstriper1-dbg_12.2.7-1_amd64.deb:
-checking in libradosstriper1_12.2.7-1_amd64.deb:
-checking in librbd-dev_12.2.7-1_amd64.deb:
-checking in librbd1-dbg_12.2.7-1_amd64.deb:
-checking in librbd1_12.2.7-1_amd64.deb:
-checking in librgw-dev_12.2.7-1_amd64.deb:
-checking in librgw2-dbg_12.2.7-1_amd64.deb:
-checking in librgw2_12.2.7-1_amd64.deb:
-checking in python-ceph_12.2.7-1_amd64.deb:
-checking in python-cephfs-dbg_12.2.7-1_amd64.deb:
-checking in python-cephfs_12.2.7-1_amd64.deb:
-checking in python-rados-dbg_12.2.7-1_amd64.deb:
-checking in python-rados_12.2.7-1_amd64.deb:
-checking in python-rbd-dbg_12.2.7-1_amd64.deb:
-checking in python-rbd_12.2.7-1_amd64.deb:
-checking in python-rgw-dbg_12.2.7-1_amd64.deb:
-checking in python-rgw_12.2.7-1_amd64.deb:
-checking in python3-ceph-argparse_12.2.7-1_amd64.deb:
-checking in python3-cephfs-dbg_12.2.7-1_amd64.deb:
-checking in python3-cephfs_12.2.7-1_amd64.deb:
-checking in python3-rados-dbg_12.2.7-1_amd64.deb:
-checking in python3-rados_12.2.7-1_amd64.deb:
-checking in python3-rbd-dbg_12.2.7-1_amd64.deb:
-checking in python3-rbd_12.2.7-1_amd64.deb:
-checking in python3-rgw-dbg_12.2.7-1_amd64.deb:
-checking in python3-rgw_12.2.7-1_amd64.deb:
-checking in rados-objclass-dev_12.2.7-1_amd64.deb:
-checking in radosgw-dbg_12.2.7-1_amd64.deb:
-checking in radosgw_12.2.7-1_amd64.deb:
-checking in rbd-fuse-dbg_12.2.7-1_amd64.deb:
-checking in rbd-fuse_12.2.7-1_amd64.deb:
-checking in rbd-mirror-dbg_12.2.7-1_amd64.deb:
-checking in rbd-mirror_12.2.7-1_amd64.deb:
-checking in rbd-nbd-dbg_12.2.7-1_amd64.deb:
-checking in rbd-nbd_12.2.7-1_amd64.deb:
+<truncated for clarity>
 kat@osd0:/proj/skyhook-PG0/cephbits/katbits-ub18$
 ```
 so, the files relevant for `tabular` are in `ceph-base_12.2.7-1_amd64.deb`.
@@ -304,115 +203,13 @@ so, the files relevant for `tabular` are in `ceph-base_12.2.7-1_amd64.deb`.
 kat@osd0:~$ which ceph-osd
 /usr/bin/ceph-osd
 kat@osd0:~$ time sudo find / -name libcls*
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_lock.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_version.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_timeindex.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_rbd.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_kvs.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_cephfs.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_sdk.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_statelog.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_lock.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_numops.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_hello.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_kvs.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_numops.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_user.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_tabular.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_rbd.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_rgw.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_log.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_cephfs.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_lua.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_rgw.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_user.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_timeindex.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_hello.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_tabular.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_sdk.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_replica_log.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_cephfs.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_lock.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_refcount.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_statelog.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_rbd.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_sdk.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_version.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_journal.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_numops.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_timeindex.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_hello.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_user.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_statelog.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_replica_log.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_rgw.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_version.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_kvs.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_log.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_journal.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_journal.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_lua.so.1.0.0
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_lua.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_refcount.so.1
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_tabular.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_replica_log.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_log.so
-/proj/skyhook-PG0/cephbits/katbits-ub18/temp/usr/lib/rados-classes/libcls_refcount.so.1.0.0
+<entries removed for clarity>
 /usr/lib/x86_64-linux-gnu/rados-classes/libcls_kvs.so.1.0.0
 /usr/lib/x86_64-linux-gnu/rados-classes/libcls_journal.so
 /usr/lib/x86_64-linux-gnu/rados-classes/libcls_timeindex.so.1.0.0
 /usr/lib/x86_64-linux-gnu/rados-classes/libcls_lock.so
 /usr/lib/x86_64-linux-gnu/rados-classes/libcls_lua.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_log.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_replica_log.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_rbd.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_user.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_lock.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_cephfs.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_cephfs.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_hello.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_statelog.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_journal.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_numops.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_rgw.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_numops.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_timeindex.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_kvs.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_user.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_hello.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_replica_log.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_user.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_replica_log.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_lock.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_timeindex.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_sdk.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_lua.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_version.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_version.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_rbd.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_rgw.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_refcount.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_kvs.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_sdk.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_lua.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_numops.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_refcount.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_hello.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_statelog.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_cephfs.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_version.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_rgw.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_rbd.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_statelog.so
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_journal.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_refcount.so.1.0.0
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_sdk.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_log.so.1
-/usr/lib/x86_64-linux-gnu/rados-classes/libcls_log.so
-
-real	0m37.494s
-user	0m1.410s
-sys	0m4.335s
+<entries removed for clarity>
 kat@osd0:~$
 ```
 So, `ceph-osd` is in `/usr/bin` and `libcls` files go in `/usr/lib/x86_64-linux-gnu/rados-classes/`.
@@ -433,12 +230,12 @@ mkdir temp_tabular ;
 cd temp_tabular ;
 dpkg-deb -x ../ceph-base_12.2.7-1_amd64.deb . ;
 ```
-18. Overwrite the existing `ceph-osd` on ALL NODES.
-e.g. on client0
-```
-cd /usr/bin ;
-sudo cp /proj/skyhook-PG0/cephbits/katbits-ub18/temp_cephosd/usr/bin/ceph-osd . ;
-```
+//18. Overwrite the existing `ceph-osd` on ALL NODES.
+//e.g. on client0
+//```
+//cd /usr/bin ;
+//sudo cp /proj/skyhook-PG0/cephbits/katbits-ub18/temp_cephosd/usr/bin/ceph-osd . ;
+//```
 19. Copy over the libcls file on ALL NODES (`libcls_tabular.so.1.0.0` file ONLY!)
 ```
 cd /usr/lib/x86_64-linux-gnu/rados-classes/ ;
@@ -476,28 +273,28 @@ osd_class_default_list = *
 objecter_inflight_op_bytes = 2147483648
 enable experimental unrecoverable data corrupting features = *
 ```
-23. Change `mon_hosts` to include all osd addresses.
-example:
-```
-[global]
-fsid = 0b80ccb9-78f0-422b-a10a-d1d902897542
-mon_initial_members = client0
-mon_host = 10.10.1.2, 10.10.1.1
-auth_cluster_required = cephx
-auth_service_required = cephx
-auth_client_required = cephx
-
-osd pool default size = 1
-osd pool default min size = 1
-osd crush chooseleaf type = 0
-osd pool default pg num = 128
-osd pool default pgp num = 128
-mon_allow_pool_delete = true
-osd_class_load_list = *
-osd_class_default_list = *
-objecter_inflight_op_bytes = 2147483648
-enable experimental unrecoverable data corrupting features = *
-```
+//23. Change `mon_hosts` to include all osd addresses.
+//example:
+//```
+//[global]
+//fsid = 0b80ccb9-78f0-422b-a10a-d1d902897542
+//mon_initial_members = client0
+//mon_host = 10.10.1.2, 10.10.1.1
+//auth_cluster_required = cephx
+//auth_service_required = cephx
+//auth_client_required = cephx
+//
+//osd pool default size = 1
+//osd pool default min size = 1
+//osd crush chooseleaf type = 0
+//osd pool default pg num = 128
+//osd pool default pgp num = 128
+//mon_allow_pool_delete = true
+//osd_class_load_list = *
+//osd_class_default_list = *
+//objecter_inflight_op_bytes = 2147483648
+//enable experimental unrecoverable data corrupting features = *
+//```
 24. Spin up a new monitor.
 ```
 # from client0:~/cluster
@@ -546,4 +343,32 @@ ceph osd pool application enable testpool mytest ;
 ```
 32. Try adding objects to the pool.
 ```
+rados -p testpool put testobj0 /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt ;
+rados -p testpool put testobj1 /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt ;
+rados -p testpool put testobj2 /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt ;
+```
+example results:
+```
+kat@client0:~/cluster$ ceph -s
+2019-06-02 17:07:45.143254 7f52d45f0700 -1 WARNING: all dangerous and experimental features are enabled.
+2019-06-02 17:07:45.163293 7f52d45f0700 -1 WARNING: all dangerous and experimental features are enabled.
+  cluster:
+    id:     6839bbb0-ac95-497c-a5d0-43d4621320de
+    health: HEALTH_OK
+
+  services:
+    mon: 1 daemons, quorum client0
+    mgr: client0(active)
+    osd: 1 osds: 1 up, 1 in
+
+  data:
+    pools:   1 pools, 64 pgs
+    objects: 3 objects, 298MiB
+    usage:   1.29GiB used, 1.09TiB / 1.09TiB avail
+    pgs:     64 active+clean
+
+  io:
+    client:   16.4MiB/s wr, 0op/s rd, 4op/s wr
+
+kat@client0:~/cluster$
 ```
