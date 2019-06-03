@@ -369,6 +369,7 @@ kat@client0:~/cluster$
 ```
 cd /mnt/sda4 ;
 cd skyhook-ceph ;
+git checkout <your branch> ;
 ./install-deps.sh ;
 ./do_cmake.sh ;
 cd build ;
