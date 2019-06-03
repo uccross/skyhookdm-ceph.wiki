@@ -1,6 +1,7 @@
 The following instructions illustrate the steps for installing a non-release fork of Ceph (such as Skyhook) on a CloudLab instance. The examples use a 1osd image (skyhook-ub18bio-g5-1osd`).
 
 0. Spin up a CloudLab Ubuntu 18 instance.
+
 1. On all nodes (from `~`):
 ```
 # from ~ on all nodes :
@@ -8,6 +9,7 @@ sudo apt-get update ;
 sudo apt-get install tmux ;
 sudo apt-get install vim ;
 ```
+
 2. On all nodes (from `~`), change the hostnames.
 e.g. on `client0`:
 ```
@@ -21,6 +23,7 @@ e.g. on `osd0`:
 sudo hostname osd0 ;
 HOSTNAME=osd0 ;
 ```
+
 3. On all nodes (from `~`), simplify `/etc/hosts` with node identifiers.
 ```
 # from ~ on all nodes :
@@ -32,12 +35,14 @@ example contents for 1osd cluster:
 10.10.1.2       client0
 10.10.1.1       osd0
 ```
+
 4. On all nodes (from `~`), copy your <u><b>PRIVATE</b></u> CloudLab ssh key into `.ssh/id_rsa`
 ```
 # from ~ on all nodes :
 vi .ssh/id_rsa ;
 chmod 0600 .ssh/id_rsa ;
 ```
+
 5. Copy the following files into `~` on `client0` and create a `nodes.txt` file with all the node identifiers for the cluster:
 ```
 # from client0:~
@@ -48,23 +53,27 @@ cp /proj/skyhook-PG0/projscripts/zap-sd* . ;
 echo client0 >> nodes.txt ;
 echo osd0 >> nodes.txt ;
 ```
+
 6. Setup the cluster ssh.
 ```
 # from client0:~
 sh cluster_setup_copy_ssh_keys.sh ;
 ```
+
 7. Format the 500GB SSD drive. This is important because Ceph is ~30GB in size and therefore may not fit on the default partition/device on CloudLab nodes. The `sd*` label will be different, depending upon your CloudLab node hardware. Use `lsblk` to determine the label for your 500GB SSD drive. For the `c220g5` nodes in this example, the SSD is on `/dev/sda4`. <br>
 Run the format script for the appropriate drive.
 ```
 # from client0:~
 sh format-sda4.sh ; # pass in your user name (e.g. sh format-sda4.sh kat)
 ```
+
 8. Go to the newly formatted drive and clone your Ceph fork for later (`skyhook-ceph` in this example).
 ```
 # from client0:~
 cd /mnt/sda4 ;
 git clone https://github.com/uccross/skyhook-ceph.git ;
 ```
+
 9. Go back to `~` and install `ceph-deploy`
 ```
 cd ~
@@ -76,24 +85,27 @@ cd cluster ;
 virtualenv env ;
 env/bin/pip install ceph-deploy==1.5.38 ; # the release closest after luminous
 ```
+
 10. Install `ceph-luminous` on ALL nodes in the cluster.
 ```
 # from client0:~/cluster
 env/bin/ceph-deploy install --release=luminous client0 osd0 ;
 ```
+
 11. The above command pulls and installs the latest stable release of luminous on the specified nodes in the cluster.<br>
 THIS DOES NOT REFLECT THE CODE IN YOUR FORK/BRANCH! (obvs)<br>
 Installing your special copy of Ceph requires selectively replacing/installing files from a deb archive of your fork/branch in the appropriate locations on your cluster AFTER performing a clean luminous install.<br>
 <br>
-In the general case, you will have to:<br>
-i. know which lib*.so files encompass your code changes from vanilla Ceph<br>
-ii. know which daemon binaries are effected by your code changes<br>
-iii. generate the deb files for your fork/branch with `dpkg` (see [Building Deb Files for Cloudlab Installs][https://github.com/uccross/skyhook-ceph/wiki/*Building-Deb-Files-for-Cloudlab-Installs-(updated-Spring-2019)])<br>
-iv. copy the deb files somewhere in your CloudLab cluster instance<br>
-v. extract the `lib*.so.1.0.0`(s) and daemon binary file(s) you're interested in<br>
-vi. examine the locations of the corresponding files in the Ceph (eg luminous) install for appropriate paths<br>
-vii. copy the `lib*.so.1.0.0`(s) and binary file(s) into the appropriate locations<br>
-<br>
+In the general case, you will have to:
+
+1) know which lib*.so files encompass your code changes from vanilla Ceph
+2) know which daemon binaries are effected by your code changes
+3) generate the deb files for your fork/branch with `dpkg` (see [Building Deb Files for Cloudlab Installs][https://github.com/uccross/skyhook-ceph/wiki/*Building-Deb-Files-for-Cloudlab-Installs-(updated-Spring-2019)])<br>
+4) copy the deb files somewhere in your CloudLab cluster instance<br>
+5) extract the `lib*.so.1.0.0`(s) and daemon binary file(s) you're interested in<br>
+6) examine the locations of the corresponding files in the Ceph (eg luminous) install for appropriate paths<br>
+7) copy the `lib*.so.1.0.0`(s) and binary file(s) into the appropriate locations<br>
+
 For simplicity, let's assume your fork/branch represents a clean CLS extension of vanilla Ceph (e.g. Skyhook). Then you will search your deb files for the `libcls_<extension name>.so.1.0.0` encompassing the changes and the `ceph-osd` binary and copy the files to the appropriate locations in the installation hierarchy created by the vanilla Ceph luminous install. For Skyhook, the CLS extension is in tabular, so we'll be looking for `libcls_tabular.so.1.0.0`.
 
 12. First, figure out which deb files contain `ceph-osd` and `libcls_tabular.so.1.0.0` using the `search.sh` script. `search.sh` is currently located in the shared `projscripts/` directory.
@@ -203,7 +215,7 @@ kat@osd0:~$
 ```
 So, `ceph-osd` is in `/usr/bin` and `libcls` files go in `/usr/lib/x86_64-linux-gnu/rados-classes/`.
 
-16. Unpack the `ceph-osd` from your deb archives.
+15. Unpack the `ceph-osd` from your deb archives.
 ```
 # from client0 (or any other node since this is the shared dir)
 cd <path to your deb files>/ ;
@@ -211,7 +223,8 @@ mkdir temp_cephosd ;
 cd temp_cephosd ;
 dpkg-deb -x ../ceph-osd_12.2.7-1_amd64.deb . ;
 ```
-17. Unpack the special `libcls_tabular` shared object file from your deb archives.
+
+16. Unpack the special `libcls_tabular` shared object file from your deb archives.
 ```
 # from client0 (or any other node since this is the shared dir)
 cd <path to your deb files>/ ;
@@ -219,12 +232,13 @@ mkdir temp_tabular ;
 cd temp_tabular ;
 dpkg-deb -x ../ceph-base_12.2.7-1_amd64.deb . ;```
 
-19. Copy over the `libcls` file(s) on ALL NODES (`libcls_tabular.so.1.0.0` file ONLY in this example).
+17. Copy over the `libcls` file(s) on ALL NODES (`libcls_tabular.so.1.0.0` file ONLY in this example).
 ```
 cd /usr/lib/x86_64-linux-gnu/rados-classes/ ;
 sudo cp /proj/skyhook-PG0/cephbits/katbits-ub18/temp_tabular/usr/lib/rados-classes/libcls_tabular.so.1.0.0 . ;
 ```
-20. Match the symlink convention (on ALL NODES!!!).
+
+18. Match the symlink convention (on ALL NODES!!!).
 ```
 sudo ln -s libcls_tabular.so.1.0.0 libcls_tabular.so.1 ;
 sudo ln -s libcls_tabular.so.1 libcls_tabular.so ;
@@ -237,13 +251,17 @@ lrwxrwxrwx  1 root root   23 Jun  1 20:50 libcls_tabular.so.1 -> libcls_tabular.
 -rw-r--r--  1 root root 604K Jun  1 20:48 libcls_tabular.so.1.0.0
 kat@client0:/usr/lib/x86_64-linux-gnu/rados-classes$
 ```
-21. Spin up a new Ceph cluster on `client0`.
+
+19. If your fork/branch needs modifications to `ceph-osd`, then copy that over to the appropriate directory too. Skyhook doesn't require `ceph-osd` changes, so we're not doing the copy.
+
+20. Spin up a new Ceph cluster on `client0`.
 ```
 # from client0
 cd ~/cluster ;
 env/bin/ceph-deploy new client0 ;
 ```
-22. Add these lines (and any other configs you want) to `~/cluster/ceph.conf`
+
+21. Add these lines (and any other configs you want) to `~/cluster/ceph.conf`
 ```
 osd pool default size = 1
 osd pool default min size = 1
@@ -257,19 +275,19 @@ objecter_inflight_op_bytes = 2147483648
 enable experimental unrecoverable data corrupting features = *
 ```
 
-24. Spin up a new monitor.
+22. Spin up a new monitor.
 ```
 # from client0:~/cluster
 env/bin/ceph-deploy mon create client0 ;
 ```
 
-25. Gather keys as the last step in preparation for adding OSDs.
+23. Gather keys as the last step in preparation for adding OSDs.
 ```
 # from client0:~/cluster
 env/bin/ceph-deploy gatherkeys client0 ;
 ```
 
-26. Provision OSDs.<br>
+24. Provision OSDs.<br>
 ~~~>>> !!!IMPORTANT!!! <<<~~~<br>
 Figure out which device on the OSD nodes will host the OSD storage. On the `c220g5`s, `sda4` would not work. The guess is because it's a partition. Ceph wants total control of a whole device. So, for `c220g5`s, we're using `sdb`, the 1T HDD. Some CloudLab nodes will have the 500GB SSD as a whole device. In which case, try using that instead.
 ```
@@ -278,7 +296,7 @@ Figure out which device on the OSD nodes will host the OSD storage. On the `c220
 env/bin/ceph-deploy osd create osd0:/dev/sdb ; #if you're working with more than 1 OSD, list them here like osd0:<device path> osd1:<device path> ... osdN:<device path>
 ```
 
-27. Spin up an admin.
+25. Spin up an admin.
 ```
 # from client0:~/cluster
 env/bin/ceph-deploy admin client0 ;
@@ -287,31 +305,31 @@ ceph osd set noscrub ; #optional. this will trigger status warnings.
 ceph osd set nodeep-scrub ; #optional. this will trigger status warnings.
 ```
 
-28. Make sure the OSDs have the config files.
+26. Make sure the OSDs have the config files.
 ```
 # from client0:~/cluster
 env/bin/ceph-deploy config push osd0 ; #if you're working with more than 1 osd, list them here like osd0 osd1 ... osdN
 ```
 
-29. Spin up a mgr to get rid of status warnings.
+27. Spin up a mgr to get rid of status warnings.
 ```
 # from client0:~/cluster
 env/bin/ceph-deploy mgr create client0 ;
 ```
 
-30. Create a test pool with the appropriate number of placement groups. (see [https://ceph.com/pgcalc/])
+28. Create a test pool with the appropriate number of placement groups. (see [https://ceph.com/pgcalc/])
 ```
 # from client0:~/cluster
 ceph osd pool create testpool 64 64 replicated ; #or rados mkpool testpool
 ceph osd pool set testpool size 1 ; #need to set the size
 ```
 
-31. Associate an application with every pool to get rid of status warnings.
+29. Associate an application with every pool to get rid of status warnings.
 ```
 ceph osd pool application enable testpool mytest ;
 ```
 
-32. Try adding objects to the pool.
+30. Try adding objects to the pool.
 ```
 rados -p testpool put testobj0 /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt ;
 rados -p testpool put testobj1 /proj/skyhook-PG0/kat_stuff/dataset_obj_v_file_100mb.txt ;
@@ -343,7 +361,7 @@ kat@client0:~/cluster$ ceph -s
 kat@client0:~/cluster$
 ```
 
-33. Build your fork drivers and test. For Skyhook:
+31. Build your fork drivers and test. For Skyhook:
 ```
 cd /mnt/sda4 ;
 cd skyhook-ceph ;
