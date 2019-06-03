@@ -230,7 +230,8 @@ dpkg-deb -x ../ceph-osd_12.2.7-1_amd64.deb . ;
 cd <path to your deb files>/ ;
 mkdir temp_tabular ;
 cd temp_tabular ;
-dpkg-deb -x ../ceph-base_12.2.7-1_amd64.deb . ;```
+dpkg-deb -x ../ceph-base_12.2.7-1_amd64.deb . ;
+```
 
 17. Copy over the `libcls` file(s) on ALL NODES (`libcls_tabular.so.1.0.0` file ONLY in this example).
 ```
@@ -288,8 +289,11 @@ env/bin/ceph-deploy gatherkeys client0 ;
 ```
 
 24. Provision OSDs.<br>
-~~~>>> !!!IMPORTANT!!! <<<~~~<br>
-Figure out which device on the OSD nodes will host the OSD storage. On the `c220g5`s, `sda4` would not work. The guess is because it's a partition. Ceph wants total control of a whole device. So, for `c220g5`s, we're using `sdb`, the 1T HDD. Some CloudLab nodes will have the 500GB SSD as a whole device. In which case, try using that instead.
+-------------------------------------------------------
+!!! IMPORTANT !!!<br>
+Figure out which device on the OSD nodes will host the OSD storage. On the `c220g5`s, `sda4` would not work. The guess is because it's a partition. Ceph wants total control of a whole device. So, for `c220g5`s, we're using `sdb`, the 1T HDD. Some CloudLab nodes will have the 500GB SSD as a whole device. In which case, try using those instead.
+-------------------------------------------------------
+-------------------------------------------------------
 ```
 # from client0:~/cluster
 # do the following for every OSD node in the cluster
