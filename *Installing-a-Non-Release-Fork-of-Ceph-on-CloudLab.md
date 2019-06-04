@@ -9,6 +9,12 @@ sudo apt-get update ;
 sudo apt-get install tmux ;
 sudo apt-get install vim ;
 ```
+and add these lines to `~/.vimrc`
+```
+set tabstop=2
+set shiftwidth=2
+set expandtab
+```
 
 2. On all nodes (from `~`), change the hostnames.
 e.g. on `client0`:
