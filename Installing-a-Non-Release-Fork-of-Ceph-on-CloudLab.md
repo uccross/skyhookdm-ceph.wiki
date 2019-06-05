@@ -82,8 +82,8 @@ git clone https://github.com/uccross/skyhook-ceph.git ;
 
 9. Go back to `~` and install `ceph-deploy`
 ```
-cd ~
 # from client0:~
+cd ~ ;
 sudo apt-get -f install ;
 sudo apt-get install -y python-virtualenv ;
 mkdir cluster ;
@@ -280,6 +280,24 @@ osd_class_load_list = *
 osd_class_default_list = *
 objecter_inflight_op_bytes = 2147483648
 enable experimental unrecoverable data corrupting features = *
+
+[osd]
+osd max write size = 128
+osd max object size = 256
+debug ms = 1
+debug osd = 25
+debug objecter = 20
+debug monc = 20
+debug mgrc = 20
+debug journal = 20
+debug filestore = 20
+debug bluestore = 30
+debug bluefs = 20
+debug rocksdb = 10
+debug bdev = 20
+debug rgw = 20
+debug reserver = 10
+debug objclass = 20
 ```
 
 22. Spin up a new monitor.
