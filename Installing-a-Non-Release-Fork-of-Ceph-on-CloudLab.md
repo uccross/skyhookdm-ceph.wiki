@@ -282,8 +282,8 @@ objecter_inflight_op_bytes = 2147483648
 enable experimental unrecoverable data corrupting features = *
 
 [osd]
-osd max write size = 128
-osd max object size = 256
+osd max write size = 128 #The maximum size of a write in megabytes.
+osd max object size = 256000000 #The maximum size of a RADOS object in bytes.
 debug ms = 1
 debug osd = 25
 debug objecter = 20
