@@ -32,7 +32,7 @@ STORE TEST DATA into Ceph objects. Setting the PATH variable is only needed when
 <!---
 `yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhookdb.testdb.lineitem.oid.*;
 --->
-`yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhookdb.testdb.lineitem.oid.*;`
+`yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf skyhook.test2objs.flatbufv2.lineitem.*;`
 
 ***
 
