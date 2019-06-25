@@ -7,7 +7,7 @@
 ```
 bash /proj/skyhook-PG0/kat_stuff/postreqs.sh ;
 ```
-3. Run the desired `skyhook-ansible` playbook.
+3. Run the desired [skyhook-ansible](https://github.com/KDahlgren/skyhook/ansible) playbook.
 ```
 cd skyhook-ansible/ansible ;
 ansible-playbook -K -b exps/setup_playbook.yml -vvvv ; #runs setup only
