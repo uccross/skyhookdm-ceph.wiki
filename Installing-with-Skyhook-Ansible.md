@@ -13,3 +13,5 @@ cd skyhook-ansible/ansible ;
 ansible-playbook -K -b exps/setup_playbook.yml -vvvv ; #runs setup only
 #ansible-playbook -K -b exps/exp_raw_1mb.yml -vvvv ; #runs setup and then runs the exp_raw_1mb experiment.
 ```
+
+*just fyi the skyhook-ansible repo is maintained here: `https://github.com/KDahlgren/skyhook-ansible.git`
