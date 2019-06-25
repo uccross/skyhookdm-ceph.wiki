@@ -10,6 +10,10 @@ bash /proj/skyhook-PG0/kat_stuff/postreqs.sh ;
 3. Run the desired [skyhook-ansible](https://github.com/KDahlgren/skyhook/ansible) playbook.
 ```
 cd skyhook-ansible/ansible ;
-ansible-playbook -K -b exps/setup_playbook.yml -vvvv ; #runs setup only
+ansible-playbook -K -b setup_playbook.yml -vvvv ; #runs setup only
 #ansible-playbook -K -b exps/exp_raw_1mb.yml -vvvv ; #runs setup and then runs the exp_raw_1mb experiment.
 ```
+
+| Skyhook-Ansible Playbook | Details |
+|---|---|
+| // | // |
