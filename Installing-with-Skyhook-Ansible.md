@@ -2,7 +2,7 @@
 ```
 /proj/skyhook-PG0/keys/ceph_key.pub
 ```
-1. Spin up your CloudLab instance with one of the `sky-<something>` profiles.
+1. Spin up your CloudLab instance with one of the `sky-<something>` profiles, e.g. `sky-ub18-g5-1osd`.
 2. On each node, run this script:
 ```
 bash /proj/skyhook-PG0/kat_stuff/postreqs.sh ;
