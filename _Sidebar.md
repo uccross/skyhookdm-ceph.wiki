@@ -15,7 +15,6 @@
 \> [Test Integration](https://github.com/uccross/skyhook-ceph/wiki/Test-integration)
 
 **Tutorials**<br>
-\> [Installing with Skyhook-Ansible](https://github.com/uccross/skyhook-ceph/wiki/Installing-with-Skyhook-Ansible)
 \> [Building Deb Files for Cloudlab Installs (Sp2019)](https://github.com/uccross/skyhook-ceph/wiki/Building-Deb-Files-for-Cloudlab-Installs-(Sp2019))
 <br>
 \> [CephFS FUSE on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/CephFS-FUSE-on-Cloudlab)
@@ -25,6 +24,8 @@
 \> [Run test queries](https://github.com/uccross/skyhook-ceph/wiki/Run-test-queries)
 <br>
 \> [Installing a Non Release Fork on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/Installing-a-Non-Release-Fork-of-Ceph-on-CloudLab)
+<br>
+\> [Installing with Skyhook-Ansible](https://github.com/uccross/skyhook-ceph/wiki/Installing-with-Skyhook-Ansible)
 
 **Archives**<br>
 \> [CloudLab Ceph Deployment Notes](https://github.com/uccross/skyhook-ceph/wiki/Cloudlab-Ceph-Deployment-notes)
