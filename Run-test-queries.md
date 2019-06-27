@@ -51,23 +51,133 @@ EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to b
 
 SELECT/PROJECT QUERIES.
 
-QUERY: `SELECT * FROM T` : x/20 rows (all rows via select *, via fastpath)
+* * *
+`# SELECT * FROM lineitem;`
+`# expected=20/20;  (select=all,  project=all, i.e., fastpath) select default;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --quiet;`
+* * *
+`# SELECT * FROM lineitem;`
+`# expected=20/20;  (select=all,  project=all, i.e., fastpath);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "*"  --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE orderkey<=5 AND linenumber>4;`
+`# expected=4/20; (select=2 int cols,  project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,leq,5;linenumber,gt,4"  --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem;`
+`# expected=20/20; (select=none,  project=5 cols int, string, char, float);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;`
+* * *
+`# SELECT linenumber,returnflag FROM lineitem;`
+`# expected=20/20; (select=none,  project=2 cols);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "linenumber,returnflag" --quiet;`
+* * *
+`# SELECT linenumber FROM lineitem;`
+`# expected=20/20; (select=none,  project=1 col);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "linenumber" --quiet;`
+* * *
+`# SELECT returnflag FROM lineitem;`
+`# expected=20/20; (select=none,  project=1 col)  -- full dataset;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "returnflag" --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<3;`
+`# expected=7/20;  (select=int, project=5 cols) -- remainder of dataset from above query;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,lt,3"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey>=3;`
+`# expected=13/20; (select=int, project=5 cols)   -- less of dataset from above;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,geq,3"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<2;`
+`# expected=6/20; (select=int, project=5 cols) -- less of dataset from above query;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,lt,2"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<=1;`
+`# expected=6/20; (select=int, project=5 cols) -- same of dataset from above query;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,leq,1"   --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey=1;`
+`# expected=6/20; (select=int, project=5 cols) -- same of dataset from above query;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,eq,1"   --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;`
+* * *
+`# SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<1;`
+`# expected=0/20, (select=int, project=5 cols) -- less of dataset from above query;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,lt,1"    --project-cols "orderkey,tax,comment,linenumber,returnflag"  --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %bold%;`
+`# expected=1/20;  (select=string regex, project=all)  --single row match regex;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,bold"  --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %bld%;`
+`# expected=0/20;  (select=string regex, project=all) -- no row match regex, modification of above query;`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,bld" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%;`
+`# expected=18/20;   (select=string regex, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %[o|u]s%;`
+`# expected=8/20;   (select=string regex, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]s" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %[o|u]x%;`
+`# expected=3/20;   (select=string regex, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]x" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %[o]%;`
+`# expected=13/20;   (select=string regex, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o]" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %[u]x%;`
+`# expected=14/20;   (select=string regex, project=all)`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[u]" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %u%;`
+`# expected=14/20;   (select=string regex, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,u" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE comment  LIKE %.+%;`
+`# expected=20/20;   (select=string regex, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,.+" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate BEFORE 1992-04-27;`
+`# expected=0/20;   (select=date range, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,before,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate = 1992-04-27;`
+`# expected=1/20;   (select=date range, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,eq,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate AFTER 1992-04-27;`
+`# expected=19/20;   (select=date range, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,after,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate < 1992-04-27;`
+`# expected=0/20;   (select=date range, project=all)`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,lt,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate <= 1992-04-27;`
+`# expected=1/20;   (select=date range, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,leq,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate > 1992-04-27;`
+`# expected=19/20;   (select=date range, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,gt,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate != 1992-04-27;`
+`# expected=19/20;  (select=date range, project=all);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,ne,1992-04-27" --quiet;`
+* * *
+`# SELECT * FROM lineitem WHERE shipdate >= 1992-04-27;`
+`# expected=20/20; (select=date range, project=all);`
+ * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,geq,1992-04-27" --quiet;`
+* * *
+`# SELECT linenumber, shipdate FROM lineitem WHERE shipdate >= 1992-04-27;`
+`# expected=19/20;  (select=date range, project=2 cols, int and date);`
+* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,ne,1992-04-27" --project-cols "linenumber,shipdate" --quiet;`
+* * *
 
-* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" --table-name "lineitem"`
 
-QUERY: `SELECT * FROM T WHERE orderkey<5 AND linenumber>5 AND tax>=1.01 AND comment LIKE %h[ae]llo%`: x/20 rows
-
-* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,lt,5;linenumber,gt,5;tax,geq,1.01;comment,like,hello|hallo;" --table-name "lineitem" `
-
-QUERY: `SELECT orderykey,linenumber,tax,comment,returnflag FROM T WHERE orderkey>=5 AND comment LIKE%[esy]ly%`: x/20 rows
-
-* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;comment,like,[e|s|y]ly;" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
-
-QUERY: `SELECT orderkey,linenumber,tax,comment,returnflag WHERE orderkey>=5`: x/20 rows
-
-* `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5" --project-cols orderkey,linenumber,tax,comment,returnflag --table-name "lineitem" `
-
-***
 
 BASIC AGGREGATION QUERIES.  Supports min/max/sum/count with multiple predicates
 
@@ -165,3 +275,5 @@ QUERY: TEST ASSERT `SELECT linenumber,orderkey,extendedprice FROM T WHERE linenu
 QUERY: TEST SELECT PREDS post INDEX `SELECT linenumber,orderkey,extendedprice FROM T WHERE (linenumber=6 AND orderkey=67) AND linenumber>3`: x/20 rows, omap key search on `IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067`
 
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --select-preds "linenumber,gt,3" --use-cls`
+***
+
