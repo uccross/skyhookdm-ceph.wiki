@@ -10,6 +10,9 @@
 
 **Schemas** describe a logical collection of several pieces of data, each with a distinct name and type, and optional metadata.
 
-**Columns** contains the actual data in the form of *Chunked Arrays*. Chunked Array is a data structure managing a list of primitive Arrow arrays logically as one large array.
+**Columns** contains the actual data in the form of *Chunked Arrays*. Chunked Array is a data structure managing a list of primitive Arrow arrays logically as one large array. An array holds actual data in contagious memory. Following diagram shows relation between chunked array and array. 
 
 [[images/chunked_array.png]]
+
+## Representation of Skyhook Table
+
