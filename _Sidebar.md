@@ -12,7 +12,7 @@
 <br>
 \> [Data formats](https://github.com/uccross/skyhook-ceph/wiki/Data-formats)
 <br>
-\> \> [Flatbuffers](https://github.com/uccross/skyhook-ceph/wiki/Flatbuffer)
+\> \> [Flatbuffers](https://github.com/uccross/skyhook-ceph/wiki/Flatbuffers)
 <br>
 \> \> [Arrow](https://github.com/uccross/skyhook-ceph/wiki/Arrow)
 <br>
