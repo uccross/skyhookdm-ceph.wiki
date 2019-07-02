@@ -29,17 +29,24 @@ Docker instructions
 
 * Docker instructions
     1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
-    2.  On your host machine, create this dir path (or any path you like) `mkdir -p /home/<you>/repos/docker1`  the source files will be stored here on your host machine but visible for compile within the container.
-    3. Start the container, will start as root user, note the absolute path is required
+    1.  On your host machine, create this dir path (or any path you like) `mkdir -p /home/<you>/repos/docker1`  the source files will be stored here on your host machine but visible for compile within the container.
+    1. Start the container, will start as root user, note the absolute path is required
         * `docker run -ti -v /home/<you>/repos/docker1:/home/dev/repos/docker1 jlefevre/skyhookdev:latest`
-    4. `su dev` (pass=skyhookdev, please change to custom password)
-    5. `cd ~/repos/docker1/skyhook-ceph/`
-    6.  Follow directions on the [[Build]]wiki page, then you can execute the queries on [[Run test queries]] page.
+    1. `su dev` (pass=skyhookdev, please change to custom password)
+    1. `cd ~/repos/docker1/skyhook-ceph/`
+    1.  Follow directions on the [[Build]]wiki page, then you can execute the queries on [[Run test queries]] page.
+
 * Some useful docker commands
+
         * detach from running container `crtl-p ctrl-q`
+
         * show the running containers `docker ps -a`
+
         * attach to running container `docker attach <container id>`
+
         * stop a running container `docker stop <container id>`
+
         * show all images stored locally `docker images -a`
+
 
 *Thanks to Mark Seibel for help with testing these.
