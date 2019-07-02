@@ -62,11 +62,11 @@ uint16_builder.Append(12);
 At the end, we finalise the arrays, declare the (type) schema and combine them into a single `arrow::Table`:
 ```
 std::shared_ptr<arrow::Array> int8_array;
- ARROW_RETURN_NOT_OK(int8_builder.Finish(&int8_array));
- std::shared_ptr<arrow::Array> uint16_array;
+ARROW_RETURN_NOT_OK(int8_builder.Finish(&int8_array));
+std::shared_ptr<arrow::Array> uint16_array;
 ARROW_RETURN_NOT_OK(uint16_builder.Finish(&uint16_array));
 
- arrow::Table table = arrow::Table::Make(schema, {int8_array, uint16_array});
+arrow::Table table = arrow::Table::Make(schema, {int8_array, uint16_array});
 ```
 ## Representation of Skyhook Table
 
