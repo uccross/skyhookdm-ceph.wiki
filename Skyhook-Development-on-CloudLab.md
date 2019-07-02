@@ -51,7 +51,7 @@ sudo ./install-deps.sh ;
 ./do_cmake.sh ;
 cd build/ ;
 tmux new -s mybuild
-make -j 34
+make -j34
 detach from the build session CONTROL-B D
 ```
 11. Spin up the virtual cluster.
@@ -63,9 +63,9 @@ make vstart ;
 bin/ceph -s ;
 bin/rados mkpool tpchflatbuf ;
 bin/ceph osd lspools ;
-wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhookdb.testdb.lineitem.oid.1 ;
-wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhookdb.testdb.lineitem.oid.6 ;
-yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf  skyhookdb.testdb.lineitem.oid.* ;
+wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.test2objs.flatbufv2.lineitem.0 ;
+wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.test2objs.flatbufv2.lineitem.1 ;
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchflatbuf  skyhook.test2objs.flatbufv2.lineitem.* ;
 bin/rados df  # should see tpchflatbuf pool with the 2 above objects ;
 bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --select "*" ;
 bin/ceph -s ;
