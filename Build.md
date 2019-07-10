@@ -36,7 +36,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 `make -jN cls_tabular run-query ceph_test_skyhook_query;`  
 
-# NOTE: add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores`
+`#` NOTE: add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
 
 ***
 `#` STOP a previously running virtual cluster (if needed)
