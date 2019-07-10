@@ -26,17 +26,14 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 ***
 
-`#` BUILD our CLS_TABULAR changes only (during dev/testing)
-
-`cd build;`
-
-`make cls_tabular;`
-
 `#` BUILD Ceph with Skyhook
+`cd build;`
 
 `make -jN cls_tabular run-query ceph_test_skyhook_query;`  
 
 `#` NOTE: add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
+`#` NOTE: this takes about 4 min with 3.2 GHz 12 core CPU
+`#` NOTE: just make cls_tabular only during dev to save time
 
 ***
 `#` STOP a previously running virtual cluster (if needed)
@@ -46,6 +43,8 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 `#` START a virtual Ceph cluster for testing/development if needed.
 
 `make -jN vstart;`
+
+`#` NOTE: this takes about 9 min with 3.2 GHz 12 core CPU
 
 `../src/stop.sh;`
 
