@@ -32,7 +32,9 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 `make -jN cls_tabular run-query ceph_test_skyhook_query;`  
 
 `#` NOTE: add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
+
 `#` NOTE: this takes about 4 min with 3.2 GHz 12 core CPU
+
 `#` NOTE: just make cls_tabular only during dev to save time
 
 ***
