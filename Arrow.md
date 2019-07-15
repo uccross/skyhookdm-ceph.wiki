@@ -70,30 +70,19 @@ arrow::Table table = arrow::Table::Make(schema, {int8_array, uint16_array});
 ```
 
 ### Print Arrow table
-Each column in arrow is represented using Chunked Array. A chunked array is
-a vector of chunks i.e. arrays which holds actual data.
+Each column in arrow is represented using Chunked Array. A chunked array is a vector of chunks i.e. arrays which holds actual data.
  
               Chunked Array		 Array 1
-                  +---+			 +--+--+--+
-                  |   +-----------> |	|  |  |
-                  +---+			 +--+--+--+
-                  |   +------+
+                  +---+	             +--+--+--+
+                  |   +------------> |	|  |  |
+                  +---+		     +--+--+--+
+                  |   +---+
                   +---+	  |	 +--+--+--+
-                  |...|	  +->+	|  |  |
+                  |...|	  +----->|  |  |  |
                   +---+		 +--+--+--+
-  		                    	 Array 2
+  		                    Array 2
  
-Therefore, for printing a column will require to iterate through all
-the arrays inside a chunked array. Consider we have n rows and m columns
-in a table, and in each column (i.e. chunked_array) we have 3 chunks (i.e. arrays).
-As we have n rows, each column will have n elements and they are distributed
-sequentially in all the chunks.
-To print this table is to print each rows. For printing 1st row, we need
-to get 1st element from col 1, then 1st element from col 2, so on till
-1st element of col m. In terms of arrow, we need to print 1st element in 1st chunk of
-1st chunked array then print 1st element in 1st chunk of
-2nd chunked array, so on till mth chunked_array. We will print like this until we exahust
-1st chunk of each chunked_array. Then we will move to 2nd chunked array and print elements inside it.
+Therefore, for printing a column will require to iterate through all the arrays inside a chunked array. Consider we have n rows and m columns in a table, and in each column (i.e. chunked_array) we have 3 chunks (i.e. arrays). As we have n rows, each column will have n elements and they are distributed sequentially in all the chunks. To print this table is to print each rows. For printing 1st row, we need to get 1st element from col 1, then 1st element from col 2, so on till 1st element of col m. In terms of arrow, we need to print 1st element in 1st chunk of 1st chunked array then print 1st element in 1st chunk of 2nd chunked array, so on till mth chunked_array. We will print like this until we exahust 1st chunk of each chunked_array. Then we will move to 2nd chunked array and print elements inside it.
 
 
 ## Representation of Skyhook Table
@@ -111,4 +100,16 @@ enum arrow_metadata_t {
     METADATA_TABLE_NAME,
     METADATA_NUM_ROWS
 };
+```
+For example, you can get **number of rows** using following code
+```
+auto schema = table->schema();
+auto metadata = schema->metadata();
+int num_rows = metadata->value(METADATA_NUM_ROWS);
+```
+###  RID and Deleted Vector
+In case of flatbuffers `RID` is stored as a separate table i.e. `table ROW_TABLE` inside the flatbuffer schema and deleted vector is represented as a bitmap inside `table ROW`. But in case of arrow, both are represented as different column inside the arrow table. They are always the last two columns at the end of the arrow table. Using the following macro declared
+```
+#define ARROW_RID_INDEX(cols) (cols)
+#define ARROW_DELVEC_INDEX(cols) (cols + 1)
 ```
