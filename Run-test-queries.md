@@ -277,3 +277,30 @@ QUERY: TEST SELECT PREDS post INDEX `SELECT linenumber,orderkey,extendedprice FR
 * `bin/run-query --num-objs 2 --pool tpchflatbuf --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --select-preds "linenumber,gt,3" --use-cls`
 ***
 
+
+
+<!---
+
+for i in `seq 0 9`; do
+    rm -rf obj000000$i.bin;
+    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/obj000000$i.bin;
+    ##scp jp@skyhook1:/mnt/storage1/tpchdata/nrows1Mnobjs10/obj000000$i.bin .
+done;
+
+bin/rados mkpool tpch
+# STORE THE DATA
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpch  obj*.bin
+
+# TEST QUERY B - NO CLS (returns all rows to client)
+# selectivity=1%
+# expect "total result row count: 10172 / 1000000; nrows_processed=1000000"
+#bin/run-query --num-objs 10 --pool tpch --wthreads 10 --qdepth 10 --quiet --extended-price 91400.0 --query b
+bin/run-query --num-objs 10 --pool tpch --wthreads 1 --qdepth 10 --quiet --extended-price 91400.0 --query b
+bin/run-query --num-objs 10 --pool tpch --wthreads 1 --qdepth 10 --quiet --extended-price 91400.0 --query b --use-cls
+
+# TEST QUERY B - NO CLS (returns all rows to client)
+# selectivity=100%
+# expect "total result row count: 1000000 / 1000000; nrows_processed=1000000"
+bin/run-query --num-objs 10 --pool tpch --wthreads 10 --qdepth 10 --quiet --extended-price 1.0 --query b
+bin/run-query --num-objs 10 --pool tpch --wthreads 10 --qdepth 10 --quiet --extended-price 1.0 --query b --use-cls
+--->
