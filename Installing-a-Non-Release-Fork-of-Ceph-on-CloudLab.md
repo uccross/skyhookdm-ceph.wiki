@@ -106,7 +106,7 @@ In the general case, you will have to:
 
 1) know which lib*.so files encompass your code changes from vanilla Ceph
 2) know which daemon binaries are effected by your code changes
-3) generate the deb files for your fork/branch with `dpkg` (see [Building Deb Files for Cloudlab Installs][https://github.com/uccross/skyhook-ceph/wiki/*Building-Deb-Files-for-Cloudlab-Installs-(updated-Spring-2019)])<br>
+3) generate the deb files for your fork/branch with `dpkg` (see [Building Deb Files for Cloudlab Installs](https://github.com/uccross/skyhook-ceph/wiki/*Building-Deb-Files-for-Cloudlab-Installs-(updated-Spring-2019)))<br>
 4) copy the deb files somewhere in your CloudLab cluster instance<br>
 5) extract the `lib*.so.1.0.0`(s) and daemon binary file(s) you're interested in<br>
 6) examine the locations of the corresponding files in the Ceph (eg luminous) install for appropriate paths<br>
