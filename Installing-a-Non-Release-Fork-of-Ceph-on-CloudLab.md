@@ -79,6 +79,7 @@ sh format-sda4.sh ; # pass in your user name (e.g. sh format-sda4.sh kat)
 cd /mnt/sda4 ;
 git clone https://github.com/uccross/skyhook-ceph.git ;
 ```
+NOTE: you can stop here if you just want to dev or use the ceph vcluster on cloudlab.
 
 9. Go back to `~` and install `ceph-deploy`
 ```
