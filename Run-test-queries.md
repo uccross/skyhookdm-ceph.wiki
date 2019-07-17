@@ -171,7 +171,8 @@ SELECT * FROM lineitem WHERE comment  LIKE %bld%;
 bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,bld" --quiet;
 ```
 * * *
-```sql SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%;
+```sql 
+SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%;
 -- expected=18/20;   (select=string regex, project=all);
 ```
 ```bash
@@ -291,7 +292,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 * * *
 ```sql
-SELECT linenumber, shipdate FROM lineitem WHERE shipdate >= 1992-04-27;
+SELECT linenumber,shipdate FROM lineitem WHERE shipdate >= 1992-04-27;
 -- expected=19/20;  (select=date range, project=2 cols, int and date);
 ```
 ```bash 
@@ -302,7 +303,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 BASIC AGGREGATION QUERIES.  Supports min/max/sum/count with multiple predicates
 
 ```sql
-SELECT SUM(tax) FROM T WHERE orderkey>=5;
+SELECT SUM(tax) FROM lineitem WHERE orderkey>=5;
 -- returns 1 result row from each object, containing the local sum (note:sum starting from 0 as noted below)
 ```
 ```bash 
@@ -400,7 +401,7 @@ grep "<cls>" ./out/osd.0.log
 [INDEX QUERIES](#index-queries).  If index exists, will first pushdown index preds to index, then apply selection preds to rows returned by index.
 
 ```sql
-SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=1 AND orderkey=71;
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=1 AND orderkey=71;
 -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
 ```
 ```bash 
@@ -408,7 +409,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 
 ```sql
-SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=0 AND orderkey=71; 
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=0 AND orderkey=71; 
 -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000000-00000000000000000071
 ```
 ```bash 
@@ -416,7 +417,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 
 ```sql 
-SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=3 AND orderkey=67;
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=3 AND orderkey=67;
 -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067
 ```
 ```bash 
@@ -424,7 +425,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 
 ```sql
-SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67;
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=6 AND orderkey=67;
 -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067
 ```
 ```bash
@@ -432,7 +433,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 
 ```sql 
-SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey=67 AND tax>=0.05; 
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=6 AND orderkey=67 AND tax>=0.05; 
 -- expected x/20 rows (x/20 rows match the tax predicate), omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067
 ```
 ```bash 
@@ -440,7 +441,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 
 ```sql 
-SELECT linenumber,orderkey,extendedprice FROM T WHERE linenumber=6 AND orderkey>=67; 
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=6 AND orderkey>=67; 
 -- expect ASSERT ERR SkyIndexUnsupportedOpType due to >= since only equality preds currently supported
 ```
 ```bash 
@@ -448,7 +449,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 
 ```sql 
-SELECT linenumber,orderkey,extendedprice FROM T WHERE (linenumber=6 AND orderkey=67) AND linenumber>3;
+SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE (linenumber=6 AND orderkey=67) AND linenumber>3;
 -- expected  x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067
 -- testing additional select predicates are applied after index predicates
 ```
