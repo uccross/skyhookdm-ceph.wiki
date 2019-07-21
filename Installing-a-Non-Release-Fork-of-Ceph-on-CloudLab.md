@@ -7,7 +7,7 @@ The following instructions illustrate the steps for installing a non-release for
 # from ~ on all nodes :
 sudo apt-get update ;
 sudo apt-get install tmux ;
-sudo apt-get install vim ;
+yes | sudo apt-get install vim ;
 ```
 and add these lines to `~/.vimrc`
 ```
