@@ -17,8 +17,11 @@ GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indic
 
 ```bash
 for i in {0..1}; do 
-    rm -rf skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.$i;  # always remove the old test objects
+    # always remove the old test objects, since we update them occasionally
+    rm -rf skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.$i;  
+    rm -rf skyhook.SFT_JSON.lineitem.$i;             
     wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.$i;
+    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.SFT_JSON.lineitem.$i;
 done;
 ```
 ***
