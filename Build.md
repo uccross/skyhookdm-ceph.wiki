@@ -29,7 +29,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 `#` BUILD Ceph with Skyhook
 `cd build;`
 
-`make -jN cls_tabular run-query fb_writer ceph_test_skyhook_query;`  
+`make -jN cls_tabular run-query fbwriter ceph_test_skyhook_query;`  
 
 `#` NOTE: add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
 
