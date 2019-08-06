@@ -10,7 +10,7 @@ bash /proj/skyhook-PG0/kat_stuff/postreqs.sh ;
 3. Run the desired [skyhook-ansible](https://github.com/KDahlgren/skyhook/ansible) playbook from `client0` eg:
 ```
 cd skyhook-ansible/ansible ;
-ansible-playbook -K -b exps/run-papertests.yml -vvvv ;
+ansible-playbook -K -b exps/run-papertests.yml -vvvv --extra-vars "data_file=params/exp_raw_1mb.yml" ;
 ```
 
 | Skyhook-Ansible Playbook | Details |
