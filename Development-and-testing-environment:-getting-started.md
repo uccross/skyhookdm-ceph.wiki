@@ -1,13 +1,14 @@
 Skyhook development and testing can be done directly on your own machine (linux/ubuntu), using our VM, or docker container.  Instructions for each are below.  Development and testing requires about 30GB of disk space.
 
 ***
-Linux desktop/laptop instructions
+[Linux desktop/laptop instructions](#desktop-instructions)
 ***
 
 *  To use your own Linux machine, please go directly to the [[Build]] wiki page to clone and compile onto your machine, then you can [[Run test queries]].
 
+
 ***
-VM instructions
+[VM instructions](#vm-instructions)
 ***
 *  VM instructions (requires 2 cores and 4GB available RAM)
     1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d)
@@ -24,7 +25,7 @@ VM instructions
     10. Now you can [[Run test queries]], and stop the virtual cluster when done.
 
 ***
-Docker instructions
+[Docker instructions](#docker-instructions)
 ***
 
 * Docker instructions
