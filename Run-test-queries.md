@@ -12,16 +12,13 @@ bin/rados mkpool tpchdata;
 
 ***
 
-GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L21)
-
-
+GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L21). 
 ```bash
+OBJ_TYPE=SFT_FLATBUF_FLEX_ROW;  # choose one of {SFT_FLATBUF_FLEX_ROW, SFT_ARROW, SFT_JSON}
+OBJ_BASE_NAME=skyhook.${OBJ_TYPE}.lineitem
 for i in {0..1}; do 
-    # always remove the old test objects, since we update them occasionally
-    rm -rf skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.$i;  
-    rm -rf skyhook.SFT_JSON.lineitem.$i;             
-    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.$i;
-    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/skyhook.SFT_JSON.lineitem.$i;
+    rm -rf ${OBJ_BASE_NAME}.$i;   # remove the old test objects
+    wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/${OBJ_BASE_NAME}.$i;
 done;
 ```
 ***
@@ -33,7 +30,7 @@ STORE TEST DATA into Ceph objects. Setting the PATH variable is only needed when
 --->
 
 ```bash
-yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.*;
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata ${OBJ_BASE_NAME}.*;
 ```
 ***
 
