@@ -3,7 +3,7 @@ Skyhook development and testing can be done directly on your own machine (linux/
 
 # Linux desktop instructions
 
-*  To use your own Linux machine, please go directly to the [[Build]] wiki page.  We currently use Ubuntu 18.04 LTS, previous Ubuntu versions (14.04 in particular) may no longer work.  Other linux versions have not been tested, but a recent release from major distribution supported by Ceph is likely to work fine.
+*  To use your own Linux machine, please go directly to the [[Build]] wiki page.  We currently use Ubuntu 18.04 LTS, previous Ubuntu versions (14.04 in particular) may no longer work due to Skyhook's additional library dependencies.  Other linux versions have not been tested, but a recent release from major distribution [supported by Ceph](https://docs.ceph.com/docs/jewel/start/os-recommendations/) is likely to work fine.
 
 
 # VM Instructions  (Virtual Box)  
