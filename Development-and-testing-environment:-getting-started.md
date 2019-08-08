@@ -36,11 +36,11 @@ Skyhook development and testing can be done directly on your own machine (linux/
         * `docker run -ti -v /path/on/my/local/machine:/maps/to/some/path/inside/container ubuntu:18.04`
         * `docker run -ti -v /home/jp/repos/skyhook:/usr/local/repos/skyhook ubuntu:18.04`
     1. Now you should be inside the container at a root prompt e.g., root@container_id
-    1. `cd /usr/local/repos/skyhook`
+        * `cd /usr/local/repos/skyhook`
     1. You can now detach from the running container `ctrl-p  ctrl-q`, and run `docker ps -a` and should see your container is up and running, note the container_id
-    1. Reattach to the running container `docker attach container_id`
-    1. Do not type `exit` in the container unless you really want to kill it, else just leave it running.
-    1.  Follow directions on the [[Build]]wiki page, then you can execute the queries on [[Run test queries]] page.
+        * Reattach to the running container `docker attach container_id`
+        * Do not type `exit` in the container unless you really want to kill it, else just leave it running.
+    1.  Follow directions on the [[Build]] wiki page, then you can execute the test queries on [[Run test queries]] page.
 
 * Some useful docker commands
         * exit from inside a running container and terminate it `exit`
