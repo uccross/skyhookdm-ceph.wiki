@@ -30,11 +30,15 @@ Skyhook development and testing can be done directly on your own machine (linux/
 
 * Docker instructions
     1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
-    1.  On your host machine, create this dir path (or any path you like) `mkdir -p /home/<you>/repos/docker1`  the source files will be stored here on your host machine but visible for compile within the container.
-    1. Start the container, will start as root user, note the absolute path is required
-        * `docker run -ti -v /home/<you>/repos/docker1:/home/dev/repos/docker1 jlefevre/skyhookdev:latest`
-    1. `su dev` (pass=skyhookdev, please change to custom password)
-    1. `cd ~/repos/docker1/skyhook-ceph/`
+    1.  On your host machine, create a dir path for your the skyhook-ceph source code. The source files will be stored here on your host machine but visible for compile within the container by using the -v docker command.
+        * `mkdir -p /home/jp/repos/skyhook`  
+    1. Start the container, note absolute paths are required
+        * `docker run -ti -v /path/on/my/local/machine:/maps/to/some/path/inside/container ubuntu:18.04`
+        * `docker run -ti -v /home/jp/repos/skyhook:/usr/local/repos/skyhook ubuntu:18.04`
+    1. Now you should be inside the container at a root prompt e.g., root@container_id
+    1. `cd /usr/local/repos/skyhook`
+    1. You can now detach `ctrl-p  ctrl-q`, and run `docker ps -a` and should see your container is up and running, note the container_id
+    1. Reattach to the running container `docker attach container_id`
     1.  Follow directions on the [[Build]]wiki page, then you can execute the queries on [[Run test queries]] page.
 
 * Some useful docker commands
