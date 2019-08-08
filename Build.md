@@ -12,7 +12,8 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 ***
 
-`#` Checkout and verify branch we are on before submodule update.
+`#` Checkout latest and verify branch before running submodule update.
+`git pull`
 
 `git checkout skyhook-luminous;`
 
