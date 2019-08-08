@@ -30,19 +30,21 @@ Skyhook development and testing can be done directly on your own machine (linux/
 
 * Docker instructions
     1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
-    1.  On your host machine, create a dir path for your the skyhook-ceph source code. The source files will be stored here on your host machine but visible for compile within the container by using the -v docker command.
+    1.  On your host machine, create a dir path for your the skyhook-ceph source code. Note this path requires about 30 GB of storage space to build skyhook-ceph. The source files will be stored here on your host machine but visible for compile within the container by using the -v docker command below.
         * `mkdir -p /home/jp/repos/skyhook`  
     1. Start the container, note absolute paths are required
         * `docker run -ti -v /path/on/my/local/machine:/maps/to/some/path/inside/container ubuntu:18.04`
         * `docker run -ti -v /home/jp/repos/skyhook:/usr/local/repos/skyhook ubuntu:18.04`
     1. Now you should be inside the container at a root prompt e.g., root@container_id
     1. `cd /usr/local/repos/skyhook`
-    1. You can now detach `ctrl-p  ctrl-q`, and run `docker ps -a` and should see your container is up and running, note the container_id
+    1. You can now detach from the running container `ctrl-p  ctrl-q`, and run `docker ps -a` and should see your container is up and running, note the container_id
     1. Reattach to the running container `docker attach container_id`
+    1. Do not type `exit` in the container unless you really want to kill it, else just leave it running.
     1.  Follow directions on the [[Build]]wiki page, then you can execute the queries on [[Run test queries]] page.
 
 * Some useful docker commands
-
+        * exit from inside a running container and terminate it `exit`
+        
         * detach from running container `crtl-p ctrl-q`
 
         * show the running containers `docker ps -a`
