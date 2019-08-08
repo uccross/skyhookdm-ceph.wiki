@@ -15,7 +15,7 @@ bin/rados mkpool tpchdata;
 GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L21). 
 ```bash
 OBJ_TYPE=SFT_FLATBUF_FLEX_ROW;  # choose one of {SFT_FLATBUF_FLEX_ROW, SFT_ARROW, SFT_JSON}
-OBJ_BASE_NAME=skyhook.${OBJ_TYPE}.lineitem
+OBJ_BASE_NAME=skyhook.${OBJ_TYPE}.lineitem;
 for i in {0..1}; do 
     rm -rf ${OBJ_BASE_NAME}.$i;   # remove the old test objects
     wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/testdata/${OBJ_BASE_NAME}.$i;
