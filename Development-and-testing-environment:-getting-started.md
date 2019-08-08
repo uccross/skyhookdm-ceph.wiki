@@ -40,7 +40,7 @@ Skyhook development and testing can be done directly on your own machine (linux/
     1. You can now detach from the running container `ctrl-p  ctrl-q`, and run `docker ps -a` and should see your container is up and running, note the container_id
         * Reattach to the running container `docker attach container_id`
         * Do not type `exit` in the container unless you really want to kill it, else just leave it running.
-    1.  Follow directions on the [[Build]] wiki page, then you can execute the test queries on [[Run test queries]] page.
+    1.  Now you can follow directions on the [[Build]] wiki page, then you can execute the test queries on [[Run test queries]] page.
 
 * Some useful docker commands
         * exit from inside a running container and terminate it `exit`
