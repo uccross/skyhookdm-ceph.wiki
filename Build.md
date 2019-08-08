@@ -4,7 +4,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 `sudo apt-get update;`
 
-`sudo apt-get install cmake git gnupg -y;`
+`sudo apt-get install wget cmake git gnupg -y;`
 
 `git clone https://github.com/uccross/skyhook-ceph.git;`
 
