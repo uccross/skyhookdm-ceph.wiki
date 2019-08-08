@@ -1,15 +1,14 @@
 Skyhook development and testing can be done directly on your own machine (linux/ubuntu), using our VM, or docker container.  Instructions for each are below.  Development and testing requires about 30GB of disk space.
 
-***
+
 # Linux desktop instructions
-***
 
 *  To use your own Linux machine, please go directly to the [[Build]] wiki page.
 
 
-***
-# VM Instructions  (Virtual Box).  This is not recommended due to resources required, preferably use Docker as below.
-***
+# VM Instructions  (Virtual Box)  
+This is not recommended due to resources required, preferably use Docker as below.
+
 1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d).  Requires at least 4 cores and 4GB available RAM
 1. Install VirtualBox 
 1. Download our Skyhook-ceph development VM  (11GB)
@@ -23,9 +22,9 @@ Skyhook development and testing can be done directly on your own machine (linux/
    * `make vstart; ../src/stop.sh; ../src/vstart.sh -d -n -x;`
 1. Now you can [[Run test queries]], and stop the virtual cluster when done.
 
-***
+
 # Docker instructions  
-***
+
 1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 1.  On your host machine, create a dir path for your the skyhook-ceph source code. Note this path requires about 30 GB of storage space to build skyhook-ceph. The source files will be stored here on your host machine but visible for compile within the container by using the -v docker command below.
       * `mkdir -p /home/jp/repos/skyhook`  
