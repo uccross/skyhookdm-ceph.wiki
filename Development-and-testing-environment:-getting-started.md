@@ -17,7 +17,7 @@ This is not necessarily recommended due to resources required, preferably use Do
 1. Start/run the VM: user=dev pass=skyhookdev, please change to custom password after you login.
 1. `cd ~/repos/skyhook-ceph/build`
 1.  `git pull` # to get the latest code
-1.  Goto the [[Build#checkout-latest-and-verify-branch-before-running-submodule-update]] wiki page and continue.
+1.  Goto the [Build](https://github.com/uccross/skyhook-ceph/wiki/Build#checkout-latest-and-verify-branch-before-running-submodule-update) wiki page and continue from there, then you can execute the test queries on [[Run test queries]] page.
 
 
 # Docker instructions  
