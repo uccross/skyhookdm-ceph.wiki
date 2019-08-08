@@ -10,7 +10,7 @@ Skyhook development and testing can be done directly on your own machine (linux/
 This is not necessarily recommended due to resources required, preferably use Docker as below.
 
 1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d).  Requires at least 4 cores and 4GB available RAM
-1. Install (VirtualBox)(https://www.virtualbox.org) 
+1. Install [VirtualBox](https://www.virtualbox.org) 
 1. Download our Skyhook-ceph development VM  (11GB)
       *  `wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdev-20190220a.ova`
 1. Virtual Box tools->import the ova file, using the default settings.  You can verify the VM settings via settings button->system.  
