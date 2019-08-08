@@ -7,7 +7,7 @@ Skyhook development and testing can be done directly on your own machine (linux/
 
 
 # VM Instructions  (Virtual Box)  
-This is not necessarily recommended due to resources required and other configuration concerns, preferably use Docker as below.  We have found the VM requires at least 4 cores and 4GB available RAM.
+This is not necessarily recommended due to resources required and other configuration concerns, preferably use [Docker](#docker-instructions) as below.  We have found the VM requires at least 4 cores and 4GB available RAM.
 
 1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d).  
 1. Install [VirtualBox](https://www.virtualbox.org) 
