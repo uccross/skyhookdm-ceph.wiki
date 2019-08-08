@@ -54,5 +54,6 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 * Similar cluster status info via cmd line: `bin/rados df`
 
+## Run some test queries
 You can now go to the [[Run test queries]] page.
 
