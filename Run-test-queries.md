@@ -12,7 +12,7 @@ bin/rados mkpool tpchdata;
 
 ***
 
-GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L21). 
+GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L52). 
 ```bash
 OBJ_TYPE=SFT_FLATBUF_FLEX_ROW;  # choose one of {SFT_FLATBUF_FLEX_ROW, SFT_ARROW, SFT_JSON}
 OBJ_BASE_NAME=skyhook.${OBJ_TYPE}.lineitem;
