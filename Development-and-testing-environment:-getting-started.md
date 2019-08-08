@@ -11,12 +11,11 @@ This is not necessarily recommended due to resources required, preferably use Do
 
 1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d).  Requires at least 4 cores and 4GB available RAM
 1. Install [VirtualBox](https://www.virtualbox.org) 
-1. Download our Skyhook-ceph development VM  (11GB)
+1. Download our Skyhook-ceph development VM  (11GB) as a single .ova file.
       *  `wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdev-20190220a.ova`
 1. Virtual Box tools->import the ova file, using the default settings.  You can verify the VM settings via settings button->system.  
 1. Start/run the VM: user=dev pass=skyhookdev, please change to custom password after you login.
 1. `cd ~/repos/skyhook-ceph/build`
-1.  `git pull` # to get the latest code
 1.  Goto the [Build](https://github.com/uccross/skyhook-ceph/wiki/Build#checkout-latest-and-verify-branch-before-running-submodule-update) wiki page and continue from there, then you can execute the test queries on [[Run test queries]] page.
 
 
