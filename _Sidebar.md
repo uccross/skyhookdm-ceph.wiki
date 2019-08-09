@@ -23,7 +23,7 @@
 <br>
 \> [CephFS FUSE on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/CephFS-FUSE-on-Cloudlab)
 <br>
-\> [Skyhook VM/Docker](https://github.com/uccross/skyhook-ceph/wiki/Development-and-testing-environment:-getting-started)
+\> [Development Environment for SkyhookDM](https://github.com/uccross/skyhook-ceph/wiki/Development-and-testing-environment:-getting-started)
 <br>
 \> [Run test queries](https://github.com/uccross/skyhook-ceph/wiki/Run-test-queries)
 <br>
