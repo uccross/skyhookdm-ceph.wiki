@@ -1,4 +1,4 @@
-Skyhook development and testing can be done directly on your own machine (linux/ubuntu), using our VM, or docker container.  Instructions for each are below.  Development and testing requires about 30GB of disk space.
+Skyhook development and testing can be done directly on your own Linux machine (Ubuntu18 preferably), or with a VM, or using a Docker container.  Instructions for each are below.  Compiling requires about 30GB of disk space.
 
 
 # Linux desktop instructions
