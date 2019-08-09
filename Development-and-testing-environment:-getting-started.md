@@ -9,7 +9,7 @@ Skyhook development and testing can be done directly on your own machine (linux/
 # VM Instructions  (Virtual Box or VMWare)  
 This is not necessarily recommended due to resources required and other configuration concerns, preferably use [Docker](#docker-instructions) as below.  
 
-1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d).  
+1. On your machine's bios, enable Intel/AMD virtual execution extensions (Intel calls these VT-x and VT-d).  
 1. Install [VirtualBox](https://www.virtualbox.org) or VMWare
 1.  Create a new Ubuntu 18.04 LTS image, use settings as at least 2-4 CPUs and 4-8GB RAM, and start it.  You can create any user you like, the user just needs sudo.
     * `mkdir -p /usr/local/repos/skyhook`
