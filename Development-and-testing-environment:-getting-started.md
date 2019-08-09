@@ -6,17 +6,21 @@ Skyhook development and testing can be done directly on your own machine (linux/
 *  To use your own Linux machine, please go directly to the [[Build]] wiki page.  We currently use Ubuntu 18.04 LTS, previous Ubuntu versions (14.04 in particular) may no longer work due to Skyhook's additional library dependencies.  Other linux versions have not been tested, but a recent release from major distribution [supported by Ceph](https://docs.ceph.com/docs/jewel/start/os-recommendations/) is likely to work fine.
 
 
-# VM Instructions  (Virtual Box)  
+# VM Instructions  (Virtual Box or VMWare)  
 This is not necessarily recommended due to resources required and other configuration concerns, preferably use [Docker](#docker-instructions) as below.  We have found the VM requires at least 4 cores and 4GB available RAM.
 
 1. On your machine's bios, enable intel/amd virtual execution extensions (for intel these are called VT-x and VT-d).  
-1. Install [VirtualBox](https://www.virtualbox.org) 
+1. Install [VirtualBox](https://www.virtualbox.org) or VMWare 
+<!--
 1. Download our Skyhook-ceph development VM  (11GB) as a single .ova file.
       *  `wget https://users.soe.ucsc.edu/~jlefevre/skyhookdb/skyhookdev-20190220a.ova`
 1. Virtual Box tools->import the ova file, using the default settings.  You can verify the VM settings via settings button->system.  
 1. Start/run the VM: user=dev pass=skyhookdev, please change to custom password after you login.
-1. `cd ~/repos/skyhook-ceph/build`
-1.  Goto the [Build](https://github.com/uccross/skyhook-ceph/wiki/Build#checkout-latest-and-verify-branch-before-running-submodule-update) wiki page and continue from there, then you can execute the test queries on [[Run test queries]] page.
+-->
+1.  Create a new Ubuntu 18.04 LTS image, and start it.  You can create any user you like, the user just needs sudo.
+* `mkdir -p /home/<username>/repos`
+* `cd /home/<username>/repos`
+1.  Goto the [[Build]] wiki page and continue from there, then you can execute the test queries on [[Run test queries]] page.
 
 
 # Docker instructions  
