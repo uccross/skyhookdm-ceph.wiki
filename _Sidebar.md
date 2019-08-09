@@ -32,7 +32,6 @@
 \> [Installing with Skyhook-Ansible](https://github.com/uccross/skyhook-ceph/wiki/Installing-with-Skyhook-Ansible)
 
 **QuickStart**<br>
-<br>
 \> [Development Environment for SkyhookDM](https://github.com/uccross/skyhook-ceph/wiki/Development-and-testing-environment:-getting-started)
 <br>
 \> [Build](https://github.com/uccross/skyhook-ceph/wiki/Build)
