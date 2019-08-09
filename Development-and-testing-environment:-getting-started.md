@@ -11,7 +11,7 @@ This is not necessarily recommended due to resources required and other configur
 
 1. On your machine's bios, enable Intel/AMD virtual execution extensions (Intel calls these VT-x and VT-d).  
 1. Install [VirtualBox](https://www.virtualbox.org) or VMWare
-1.  Create a new Ubuntu 18.04 LTS image, use settings as at least 2-4 CPUs and 4-8GB RAM.  
+1.  Create a new [Ubuntu 18.04 LTS](https://ubuntu.com/download/desktop) image, use settings as at least 2-4 CPUs and 4-8GB RAM.  
 1.  Start it.  You can be any user you like, the user just needs sudo.
     * `mkdir -p /usr/local/repos/skyhook`
     * `cd /usr/local/repos/skyhook`
