@@ -1,4 +1,4 @@
-Please note that these steps require modification of system BIOS settings.  Changing BIOS settings should always be done with **caution** and only after backing up your data first.  Please consult your CPU and motherboard manufacturer recommendations before proceeding and modifying any BIOS settings.  A native Linux environment or Docker on Linux is recommended for Skyhook development and testing, these notes are provided for informational purposes only.
+Please note that these steps require modification of system BIOS settings.  Changing BIOS settings should always be done with **caution** and only after backing up your data first.  Please consult your CPU and motherboard manufacturer recommendations before proceeding and modifying any BIOS settings due to potential performance, security, or instability impact.  A native Linux environment or Docker on Linux is recommended for Skyhook development and testing, these notes are provided for informational purposes only.
 
 ***
 
