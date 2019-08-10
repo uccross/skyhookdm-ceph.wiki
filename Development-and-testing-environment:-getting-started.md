@@ -21,7 +21,7 @@ This is not necessarily recommended due to resources required and other configur
 
 # Docker instructions  
 
-1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+1.  Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/) on your host machine.  A Linux or Mac host machine is recommended.  For Windows, please see our [[Notes for installing Docker on Windows Home]].
 1.  On your host machine, create a dir path for your the skyhook-ceph source code. Note this path requires about 30 GB of storage space to build skyhook-ceph. The source files will be stored there on your host machine but visible for compile within the container by using the -v docker command below.  The container will need write access to this dir on your local machine, this is not normally a problem with docker on a local linux machine but if having trouble saving files to the host machine on Mac or Windows it may need [some configuration](https://docs.docker.com/storage/volumes/).
       * `mkdir -p /home/jp/repos/skyhook`  
 1. Start the container, note absolute paths are required
