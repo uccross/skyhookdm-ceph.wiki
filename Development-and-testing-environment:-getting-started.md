@@ -1,10 +1,11 @@
-Skyhook development and testing can be done directly on your own Linux machine (Ubuntu18 preferably), or with a VM, or using a Docker container.  Instructions for each are below.  Compiling requires about 30GB of disk space.
+Skyhook development and testing only requires a Linux environment.  Below are instructions for using either a Linux machine (Ubuntu18 preferably), a VM, or Docker container.  Instructions for each are below.  Compiling requires about 30GB of disk space.  
+
+Ubuntu 18.04 LTS is recommended, previous Ubuntu versions (14.04 in particular) may no longer work due to Skyhook's additional library dependencies.  Other Linux versions have not been tested, but a recent release from major distribution of those [supported by Ceph](https://docs.ceph.com/docs/luminous/start/os-recommendations/) is likely to work fine.
 
 
 # Linux desktop instructions
 
-*  To use your own Linux machine, please go directly to the [[Build]] wiki page.  We currently use Ubuntu 18.04 LTS, previous Ubuntu versions (14.04 in particular) may no longer work due to Skyhook's additional library dependencies.  Other linux versions have not been tested, but a recent release from major distribution [supported by Ceph](https://docs.ceph.com/docs/jewel/start/os-recommendations/) is likely to work fine.
-
+*  To use your own Linux machine, please go directly to the [[Build]] wiki page. 
 
 # VM Instructions  (Virtual Box or VMWare)  
 This is not necessarily recommended due to resources required and other configuration concerns, preferably use [Docker](#docker-instructions) as below.  
