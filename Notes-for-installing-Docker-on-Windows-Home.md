@@ -1,5 +1,4 @@
-# Notes for installing Docker on Windows Home.  
-Note that these steps require modification of system BIOS settings.  Changing BIOS settings should always be done with **caution** and only after backing up your data first.  Please consult your CPU and motherboard manufacturer recommendations before proceeding and modifying any BIOS settings.  Docker on Linux is preferred for Skyhook development and testing, these notes are provided for informational purposes only.
+Please note that these steps require modification of system BIOS settings.  Changing BIOS settings should always be done with **caution** and only after backing up your data first.  Please consult your CPU and motherboard manufacturer recommendations before proceeding and modifying any BIOS settings.  Docker on Linux is preferred for Skyhook development and testing, these notes are provided for informational purposes only.
 
 ***
 
