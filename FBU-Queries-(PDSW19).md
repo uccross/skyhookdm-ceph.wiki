@@ -43,10 +43,20 @@ bin/ceph osd pool set tpchflatbuf size 1 ;
 # FBU_Rows arity-3 1mb (50,000 rows) => obj.0
 bin/fbwriter_fbu --filename dataset_arity3_50000_rows.txt --write_type rows --debug yes --schema_datatypes int,float,string --schema_attnames att0,att1,att2 --table_name arity3_1mb --nrows 50000 --ncols 3 --targetoid obj.0 --targetpool tpchflatbuf --writeto ceph --targetformat SFT_FLATBUF_UNION_ROW ;
 
-OR
+# FBU_Rows arity-3 1mb (500,000 rows) => obj.0
+bin/fbwriter_fbu --filename dataset_arity3_500000_rows.txt --write_type rows --debug yes --schema_datatypes int,float,string --schema_attnames att0,att1,att2 --table_name arity3_100mb --nrows 500000 --ncols 3 --targetoid obj.0 --targetpool tpchflatbuf --writeto ceph --targetformat SFT_FLATBUF_UNION_ROW ;
+
+# FBU_Rows arity-3 1mb (5,000,000 rows) => obj.0
+bin/fbwriter_fbu --filename dataset_arity3_500000_rows.txt --write_type rows --debug yes --schema_datatypes int,float,string --schema_attnames att0,att1,att2 --table_name arity3_100mb --nrows 500000 --ncols 3 --targetoid obj.0 --targetpool tpchflatbuf --writeto ceph --targetformat SFT_FLATBUF_UNION_ROW ;
 
 # FBU_Cols arity-3 1mb (50,000 rows) => obj.0
 bin/fbwriter_fbu --filename dataset_arity3_50000_rows.txt --write_type cols --debug yes --schema_datatypes int,float,string --schema_attnames att0,att1,att2 --table_name arity3_1mb --nrows 50000 --ncols 3 --targetoid obj.0 --targetpool tpchflatbuf --writeto ceph --cols_per_fb 1 --targetformat SFT_FLATBUF_UNION_COL ;
+
+# FBU_Cols arity-3 1mb (5,000,000 rows) => obj.0
+bin/fbwriter_fbu --filename dataset_arity3_500000_rows.txt --write_type cols --debug yes --schema_datatypes int,float,string --schema_attnames att0,att1,att2 --table_name arity3_1mb --nrows 500000 --ncols 3 --targetoid obj.0 --targetpool tpchflatbuf --writeto ceph --cols_per_fb 1 --targetformat SFT_FLATBUF_UNION_COL ;
+
+# FBU_Cols arity-3 1mb (5,000,000 rows) => obj.0
+bin/fbwriter_fbu --filename dataset_arity3_5000000_rows.txt --write_type cols --debug yes --schema_datatypes int,float,string --schema_attnames att0,att1,att2 --table_name arity3_1mb --nrows 5000000 --ncols 3 --targetoid obj.0 --targetpool tpchflatbuf --writeto ceph --cols_per_fb 1 --targetformat SFT_FLATBUF_UNION_COL ;
 ```
 
 6. Run your queries. Note Skyhook currently only queries objects with the "obj." suffix. 
