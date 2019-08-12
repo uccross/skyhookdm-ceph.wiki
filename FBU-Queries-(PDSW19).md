@@ -4,7 +4,12 @@
 
 3. Get the data sets.
 ```
-wget //
+wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity3_50000_rows.txt ;
+wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity3_500000_rows.txt ;
+wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity3_5000000_rows.txt ;
+wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity4_42000_rows.txt ;
+wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity4_420000_rows.txt ;
+wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity4_4200000_rows.txt ;
 ```
 
 4. (Re)launch the virtual cluster, if applicable.
