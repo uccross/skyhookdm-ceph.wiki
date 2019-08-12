@@ -31,7 +31,7 @@
 <br>
 \> [Installing with Skyhook-Ansible](https://github.com/uccross/skyhook-ceph/wiki/Installing-with-Skyhook-Ansible)
 <br>
-\> [FBU Queries (PDSW19)]()
+\> [FBU Queries (PDSW19)](https://github.com/uccross/skyhookdm-ceph/wiki/FBU-Queries-(PDSW19))
 
 **QuickStart**<br>
 \> [Dev/Test environment](https://github.com/uccross/skyhook-ceph/wiki/Development-and-testing-environment:-getting-started)
