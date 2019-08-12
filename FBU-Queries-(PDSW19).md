@@ -13,6 +13,14 @@ wget https://users.soe.ucsc.edu/~kdahlgren/pdsw19/testdata/dataset_arity4_420000
 ```
 
 4. (Re)launch the virtual cluster, if applicable.
+```
+../src/stop.sh;
+make -j12 vstart;
+../src/stop.sh;
+../src/vstart.sh -d -n -x;
+bin/rados mkpool tpchflatbuf ;
+bin/ceph osd pool set tpchflatbuf size 1 ;
+```
 
 5. Write a data set into a ceph object. See the following syntax.
 
