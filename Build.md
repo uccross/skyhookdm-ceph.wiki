@@ -1,4 +1,4 @@
-Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 with cmake added (current versions: gcc 4.8.4 and cmake 2.8.12.2).  NOTE: requires at least 30GB disk space to build.  First build takes about 25 minutes on 3.2GHz 12 core machine.  
+Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  NOTE: requires at least 30GB disk space to build.  
 
 ## Install dependencies and clone repo
 
@@ -32,15 +32,11 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 14.04 wi
 
 `cd build;`
 
-`make -jN cls_tabular run-query fbwriter ceph_test_skyhook_query;`  
-   * NOTE: add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
-   * NOTE: this takes about 4 min with 3.2 GHz 12 core CPU
-   * NOTE: just make cls_tabular only during dev to save time
-
-
-`make -jN vstart;`
-
-   * NOTE: this takes about 9 min with 3.2 GHz 12 core CPU
+`make -jN cls_tabular run-query fbwriter ceph_test_skyhook_query vstart;`  
+   * Add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
+   * Takes about 13 min with 3.2 GHz 12 core CPU
+   * All is not required, but `make -j12 all` takes about 25 min with 3.2 GHz 12 core CPU
+   * To save time make cls_tabular and run-query for repeat builds, most Skyhook functionality is in there  
 
 * STOP and restart a virtual cluster for testing
 
