@@ -38,12 +38,15 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  
    * All is not required, but `make -j12 all` takes about 25 min with 3.2 GHz 12 core CPU
    * To save time make cls_tabular and run-query for repeat builds, most Skyhook functionality is in there  
 
-## STOP and restart a virtual cluster for dev testing
+## Start a virtual cluster for dev testing
+
+After compiling vstart above, stop any previously running vstart and then start a new one.
 
 `../src/stop.sh;`
+
 `MGR=1 MDS=0 MON=1  OSD=3  ../src/vstart.sh -d -n -x`
 
-   * **IMPORTANT**: anytime you recompile you should stop/start the virtual cluster again.
+   * **IMPORTANT**: anytime you recompile you should re-make vstart and stop/start the virtual cluster again.
 
 ## Get running cluster information
 * vstart will show a cluster status url at the end such as `dashboard urls: http://abc.123.xy.z:41000/`
