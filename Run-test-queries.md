@@ -1,4 +1,4 @@
-Add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. First create a storage pool within your cluster and add some test data (2 objects, various data formats available below).
+Add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. First create a storage pool within your cluster and add some test data (2 test data objects, various data formats available below).
 
 ***
 Be sure you have started a virtual Ceph cluster as per the [Build](https://github.com/uccross/skyhookdm-ceph/wiki/Build#stop-and-restart-a-virtual-cluster-for-dev-testing) page.  
