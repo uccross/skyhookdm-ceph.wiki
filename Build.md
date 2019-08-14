@@ -49,7 +49,9 @@ After compiling vstart above, stop any previously running vstart and then start 
    * **IMPORTANT**: anytime you recompile Skyhook you should also recompile vstart and stop/start the virtual cluster again.
 
 ## Get running cluster information
-* vstart will show a cluster status url at the end such as `dashboard urls: http://abc.123.xy.z:41000/`
+* vstart will show a cluster status url at the end such as 
+
+`dashboard urls: http://abc.123.xy.z:41000/`
 
 * Similar cluster status info via cmd line: `bin/rados df`
 
