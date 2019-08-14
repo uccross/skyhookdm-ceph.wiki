@@ -1,5 +1,3 @@
-Add small test data, and run several test queries via CLI: select, project, aggregate, build/use index. First create a storage pool within your cluster and add some test data (2 test data objects, various data formats available below).
-
 ***
 Be sure you have started a virtual Ceph cluster as per the [Build](https://github.com/uccross/skyhookdm-ceph/wiki/Build#stop-and-restart-a-virtual-cluster-for-dev-testing) page.  
 
@@ -15,7 +13,8 @@ bin/rados mkpool tpchdata;
 
 ***
 
-GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L52). 
+GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L52). There are 2 test data objects for each supported data format. 
+
 ```bash
 OBJ_TYPE=SFT_FLATBUF_FLEX_ROW;  # choose one of {SFT_FLATBUF_FLEX_ROW, SFT_ARROW, SFT_JSON}
 OBJ_BASE_NAME=skyhook.${OBJ_TYPE}.lineitem;
