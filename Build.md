@@ -46,7 +46,7 @@ After compiling vstart above, stop any previously running vstart and then start 
 
 `MGR=1 MDS=0 MON=1  OSD=3  ../src/vstart.sh -d -n -x`
 
-   * **IMPORTANT**: anytime you recompile you should re-make vstart and stop/start the virtual cluster again.
+   * **IMPORTANT**: anytime you recompile Skyhook you should also recompile vstart and stop/start the virtual cluster again.
 
 ## Get running cluster information
 * vstart will show a cluster status url at the end such as `dashboard urls: http://abc.123.xy.z:41000/`
