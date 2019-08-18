@@ -40,11 +40,9 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  
 
 ## Start a virtual cluster for dev testing
 
-After compiling vstart above, stop any previously running vstart and then start a new one.
+After compiling vstart above, from the build dir, stop any previously running vstart and then start a new one.
 
-`../src/stop.sh;`
-
-`MGR=1 MDS=0 MON=1  OSD=3  ../src/vstart.sh -d -n -x`
+`../src/stop.sh; MGR=1 MDS=0 MON=1  OSD=3  ../src/vstart.sh -d -n -x`
 
    * **IMPORTANT**: anytime you recompile Skyhook you should also recompile vstart and stop/start the virtual cluster again.
 
