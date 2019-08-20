@@ -1,1 +1,1 @@
-https://travis-ci.com/uccross/skyhook-ceph
+https://travis-ci.com/uccross/skyhookdm-ceph
