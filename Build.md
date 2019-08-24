@@ -6,7 +6,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  
 
 `sudo apt-get install wget cmake git gnupg -y;`
 
-`git clone https://github.com/uccross/skyhook-ceph.git;`
+`git clone https://github.com/uccross/skyhookdm-ceph.git;`
 
 `cd skyhook-ceph;`
 
