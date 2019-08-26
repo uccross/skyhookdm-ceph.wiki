@@ -1,4 +1,3 @@
-[[images/GSoC-logo-horizontal-800.png]]
 Google Summer of Code 2019 has come to an end. I have worked on [extending current processing methods](https://cross.ucsc.edu/news/blog/skyhook_gsoc_may2019.html) with column-oriented processing via Arrow. The report includes work done in each phase with relevant links to the code, challenges faced, and achievements made so far.
 
 ## Problem Statement
