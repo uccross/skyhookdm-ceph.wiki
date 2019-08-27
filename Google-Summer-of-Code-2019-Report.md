@@ -35,6 +35,47 @@ This being the last phase, main target was to optimize and evaluate the processi
 * Changed process arrow function ([93c3188](https://github.com/uccross/skyhookdm-ceph/commit/93c3188ea521d484cc2a88c7713f5da0bf556640))
 
 ## Evaluations
+For all the evaluations each node in a cluster is quipped with following configuration:
+```
+Linux  Ubuntu 18.04, Kernel 4.15.0-55 64-bit Version
+CPU    Two Intel Xeon Silver 4114 10-core CPUs at 2.20 GHz
+RAM    192GB ECC DDR4-2666 Memory
+Disk   One 1 TB 7200 RPM 6G SAS HDs
+Disk   One Intel DC S3500 480 GB 6G SATA SSD
+NIC    Dual-port Intel X520-DA2 10Gb NIC (PCIe v3.0, 8 lanes)
+NIC    Onboard Intel i350 1Gb
+```
+
+### Performance Comparison
+We evaluated the performance of Apache Arrow with Flatbuffer in terms of duration taken for processing of different queries. Also, we have tested performance by varying the size of the objects i.e. varying number of rows in each objects.
+
+#### Small Objects
+In this experiment we uploaded **100 objects** each having **50K rows** _(1 MB)_ of flatflex and arrow. The graph shows results of three queries ran over different cluster configurations (1, 2 and 4 OSDs)
+[[images/evaluations/1MB.jpg]]
+The results shows that arrow data format performs slightly better than flatflex format. Although the performance of flatflex and arrrow is similar in 4 OSD configuration, arrow performs significantly better as we decrease the number of OSDs.
+
+#### Medium Objects
+in this experiment we uploaded **100 objects** each having **500K rows** _(10 MB)_ of flatflex and arrow. The graph shows results of three queries ran over different cluster configurations (1, 2 and 4 OSDs)
+[[images/evaluations/10MB.jpg]]
+For the queries on 1 OSD configuration, arrow perform better than flatbuffer almost by an order of magnitude.
+And around 7X in 2 OSDs and 3X in 4 OSDs case. Therefore, with bigger object size arrow data format performs a lot better than flatflex data format.
+
+### Size Comparison
+We compared the size of objects _(100 Objects)_ on Ceph for arrow and flatflex. We compared two set of objects each having 50K and 500K rows.
+
+[[images/evaluations/Dataset_Comparison.png]]
+
+For each object, arrow takes almost 1/3rd space as compared to flatflex.
+
+### Transform Duration
+In this experiment we compared the time taken for converting 100 1MB objects (50K Rows/Obj) and 10MB objects (500K Rows/Obj) flatflex to arrow on different cluster configurations
+[[images/evaluations/Transform.jpg]]
+As we increase the number of OSDs the transform duration improves by the order of two.
+
+## Conclusion
+Apache Arrow performed better in execution of queries than flatflex in all the cluster configuration. This might be because arrow takes less space for each object than flatflex format, therefore processing less amount of data.
+
+Also, as we increase number of OSDs both the data formats performs significantly better by leveraging parallel processing. 
 
 ## What's left
 Work planned in each phase was delivered successfully. There is a lot of scope for enhancement on top of the work done so far but that is out of the scope of the GSoC Program. Also, I will be uploading a patch upstream in Ceph after the GSoC for the possible enhancement in dynamic object interface.
