@@ -60,16 +60,21 @@ In this experiment, we uploaded **100 objects** each having **500K rows** _(10 M
 For the queries on 1 OSD configuration, arrow performs better than flatflex almost by an order of magnitude.
 And around 7X in 2 OSDs and 3X in 4 OSDs cases. Therefore, with bigger object size arrow data format performs a lot better than flatflex data format.
 
-### Size Comparison
-We compared the size of objects _(100 Objects)_ on Ceph for arrow and flatflex. We compared two sets of objects each having 50K and 500K rows.
+#### Large Objects
+In this experiment, we uploaded **100 objects** each having **500K rows** _(100 MB)_ of flatflex and arrow. The graph shows the results of three queries ran over different cluster configurations (1, 2 and 4 OSDs)
+[[images/evaluations/100MB.png]]
+For the all the queries on all OSD configuration, arrow performs 3X better than flatflex.
 
-[[images/evaluations/Dataset_Comparison.png]]
+### Size Comparison
+We compared the size of objects _(100 Objects)_ on Ceph for arrow and flatflex. We compared two sets of objects each having 50K, 500K, and 50000K rows.
+
+[[images/evaluations/Dataset_Comparison.png]] [[images/evaluations/Dataset_Comparison_100MB.png]]
 
 For each object, the arrow takes almost 1/3rd space as compared to flatflex.
 
 ### Transform Duration
-In this experiment, we compared the time taken for converting 100 1MB objects (50K Rows/Obj) and 10MB objects (500K Rows/Obj) flatflex to the arrow on different cluster configurations
-[[images/evaluations/Transform.jpg]]
+In this experiment, we compared the time taken for converting 100 1MB objects (50K Rows/Obj), 10MB objects (500K Rows/Obj) and 100MB objects (50000K Rows/Obj) flatflex to the arrow on different cluster configurations
+[[images/evaluations/Transform.png]]
 As we increase the number of OSDs the transform duration improves by the order of two.
 
 ## Conclusion
