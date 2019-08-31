@@ -40,6 +40,8 @@
 <br>
 \> [Run test queries](https://github.com/uccross/skyhook-ceph/wiki/Run-test-queries)
 <br>
+\> [Google Summer of Code 2019 Report](https://github.com/uccross/skyhookdm-ceph/wiki/Google-Summer-of-Code-2019-Report)
+<br>
 
 **Archives**<br>
 \> [CloudLab Ceph Deployment Notes](https://github.com/uccross/skyhook-ceph/wiki/Cloudlab-Ceph-Deployment-notes)
