@@ -8,7 +8,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  
 
 `git clone https://github.com/uccross/skyhookdm-ceph.git;`
 
-`cd skyhook-ceph;`
+`cd skyhookdm-ceph;`
 
 ***
 
