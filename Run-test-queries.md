@@ -460,6 +460,13 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 ```
 ***
 
+***
+DATA TRANSFORMATIONS.  This converts existing format on disk (currently flatbuffer by default) to Apache Arrow format/Parquet on disk.  Specify project cols to create an Arrow buffer with only those cols projected (defaults to all cols if none specified).  The original data is then a sequence of Arrow buffers on disk, each with a subset of all cols.
+***
+```bash 
+bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 10 --qdepth 10 --transform-db --transform-format-type arrow --project-cols extendedprice
+```
+***
 
 
 <!---
