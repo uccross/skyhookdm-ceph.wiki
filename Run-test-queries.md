@@ -473,7 +473,7 @@ bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 10 --qdepth 10 --transfo
 ***
 PostgreSQL queries.  Requires Postgres10.0+ installed with File FDW extension.  Regardless of underlying data format stored in Skyhook (row/col flatbuffer/arrow, json, etc.), results are returned from Skyhook as tuples to Postgres in PG_BINARY data format. Results are serialized into a postgres foreign table.  Views can then be defined over this table for further analysis without returning to the foreign base data.  The foreign table schema should match the schema of the base data, this assumption is currently not verfied.
 ```bash 
-bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 10 --qdepth 10 --output-format sft_pg_binary
+bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 10 --qdepth 10 --output-format SFT_PG_BINARY
 ```
 ***
 
