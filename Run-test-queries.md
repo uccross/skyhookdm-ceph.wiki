@@ -393,10 +393,16 @@ bin/rados -p tpchdata listomapkeys obj.0;
 bin/rados -p tpchdata listomapvals obj.0;
 ```
 
-VIEW each osd's log for cls messages (if compiled with debug code).  NOTE: Use osd.0, 1, or 2 since there are 3 osds in a virtual test cluster.
-```bash 
-grep "<cls>" ./out/osd.0.log
+VIEW each osd's log for cls messages (if compiled with debug code).  NOTE: Use osd.0, 1, or 2 since there are 3 osds in a virtual test cluster or the osd number in a real cluster.
+From a vstart cluster 
+```bash
+grep "<cls>" <build-path>/skyhookdm-ceph/build/out/osd.0.log
 ```
+From a real cluster, 
+ ```bash
+grep "<cls>" /var/log/ceph/ceph-osd.0.log
+```
+
 
 ***
 
