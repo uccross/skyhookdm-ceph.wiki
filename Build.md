@@ -32,7 +32,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  
 
 `cd build;`
 
-`make -jN cls_tabular run-query fbwriter ceph_test_skyhook_query vstart;`  
+`make -jN cls_tabular run-query sky_tabular_flatflex_writer ceph_test_skyhook_query vstart;`  
    * Add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
    * Takes about 13 min with 3.2 GHz 12 core CPU
    * All is not required, but `make -j12 all` takes about 25 min with 3.2 GHz 12 core CPU
