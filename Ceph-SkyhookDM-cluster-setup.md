@@ -1,6 +1,6 @@
 This document describes how to setup a Ceph (luminous) cluster with Skyhook extensions.  You can 
-1. [Use one of our public Cloudlab cluster profiles](#use-one-of-our-cloudlab-profiles), then do a full install of Ceph (lumionus) with SkyhookDM extensions
-1. [Use your own blank cluster](#use-your-own-blank-cluster) that meets the below requirements, then do a full install of Ceph (lumionus) with SkyhookDM extensions
+1. [Use one of our public Cloudlab cluster profiles](#use-one-of-our-cloudlab-profiles), then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
+1. [Use your own blank cluster](#use-your-own-blank-cluster) that meets the below requirements, then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
 1. [Use an existing Ceph cluster](#use-an-existing-ceph-cluster) (luminous) and just add the SkyhookDM extensions to your running cluster.
 
 
@@ -21,7 +21,9 @@ Requirements for running our setup script using your own cluster, Ceph not yet i
 #### Supported OS (Jan. 2019):
 * Ubuntu18 or Centos7
 
-#### Passwordless sudo for the user running the installation.
+#### A storage device mounted at sdb that is not partitioned and can be clobbered then used for Ceph data storage.
+
+#### Passwordless sudo for the user running the installation script.
 
 #### Machine hostnames resolvable as:
 * client0,osd0,osd1,osd2,...,osdn
@@ -49,5 +51,11 @@ done;
 ```
 You can now go to the [Run test queries] page.
 
+# Full install of Ceph (lumionus) with SkyhookDM extensions
+Assumes an existing cluster, either Cloudlab profile or one of your own that meets the above requirements.  Login to your home directory of the machine "client0", then follow the below steps (takes 15-45 min depending on cluster size and characteristics).
+1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/skyhookdm-ceph-install-wrapper.sh`
+1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/copy_ssh_keys.sh`
+1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/format-sdx.sh`
+1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/mount-sdx.sh`
 
 
