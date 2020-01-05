@@ -42,7 +42,7 @@ Requirements for running our setup script using your own cluster, Ceph not yet i
  * You can now do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
 
 # Use an existing Ceph cluster
-Assumes Ceph luminous version. Just build and deploy our extensions library as below.
+Assumes Ceph luminous version. Just build and deploy our extensions library as below, there is no need to stop or restart the cluster.
 1. Clone and build SkyhookDM as per our [Build] instructions, requires ~10 GB of disk space.
 1. Copy the skyhookdm library file into the libcls directory on each of the OSDs, requires sudo
    * Centos7: `LIB_CLS_DIR=/usr/lib64/rados-classes/`
