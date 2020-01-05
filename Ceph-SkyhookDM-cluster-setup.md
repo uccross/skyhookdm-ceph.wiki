@@ -64,6 +64,6 @@ Assumes an existing cluster, either Cloudlab profile or one of your own that mee
 1. run the install script
 ` skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>`
 
-You can now go to the run test queries page.
+You can now go to the [Run test queries](#run-test-queries) page.
 
 
