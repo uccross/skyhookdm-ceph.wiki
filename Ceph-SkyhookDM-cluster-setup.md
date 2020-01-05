@@ -21,12 +21,15 @@ Requirements for running our setup script using your own cluster, Ceph not yet i
 #### Supported OS (Jan. 2019):
 * Ubuntu18 or Centos7
 
-#### A storage device mounted at sdb that is not partitioned and can be clobbered then used for Ceph data storage.
+#### An available storage device 
+ * mounted at `/dev/sdb` that is not partitioned and will be clobbered then used for Ceph data storage.
 
-#### Passwordless sudo for the user running the installation script.
+#### Passwordless sudo 
+ * for the user running the installation script.
 
 #### Machine hostnames resolvable as:
 * client0,osd0,osd1,osd2,...,osdn
+   * client0 will not host any Ceph storage data, it only acts as the Ceph manager node and as a driver node for running queries.
    * NOTE: This can be easily achieved by adding/augmenting lines in your /etc/hosts file such as:
 `10.X.X.X  orig-name client0`
 `10.X.X.Y  orig-name osd0`
@@ -57,5 +60,10 @@ Assumes an existing cluster, either Cloudlab profile or one of your own that mee
 1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/copy_ssh_keys.sh`
 1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/format-sdx.sh`
 1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/mount-sdx.sh`
+1. copy your ssh key over to your home dir on client0, this should be a key that can access each of the machines. `scp -i ~/.ssh/mykey.id_rsa  ~/.ssh/mykey.id_rsa client0:~/`
+1. run the install script
+` skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>`
+
+You can now go to the run test queries page.
 
 
