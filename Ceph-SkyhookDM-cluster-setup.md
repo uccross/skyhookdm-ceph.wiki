@@ -35,7 +35,7 @@ Requirements for running our setup script using your own cluster, Ceph not yet i
    * NOTE: This can be easily achieved by adding/augmenting lines in the `/etc/hosts` file of each machine such as:
 ```
 10.X.X.X  orig-name client0
-10.X.X.Y  orig-name osd0
+...
 ```
 
  * You can now do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
