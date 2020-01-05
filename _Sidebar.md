@@ -23,7 +23,7 @@
 <br>
 \> [Run test queries](https://github.com/uccross/skyhook-ceph/wiki/Run-test-queries)
 <br>
-\> [Ceph-SkyhookDM cluster setup](https://github.com/uccross/skyhook-ceph/wiki/Cloudlab-cluster-setup)
+\> [Ceph-SkyhookDM cluster setup](https://github.com/uccross/skyhook-ceph/wiki/Ceph-SkyhookDM-cluster-setup)
 <br>
 
 **Technical Reports**<br>
