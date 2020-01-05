@@ -1,0 +1,49 @@
+This document describes how to setup a vanilla Ceph (luminous) cluster with Skyhook extensions onto Cloudlab or other machines.  You can use one of our public cloudlab cluster profiles, or alternatively your own cluster that meets the below requirements.  If you have an existing cluster with Ceph (luminous) installed, and want to use SkyhookDM, 
+
+# Getting a Ceph cluster with SkyhookDM
+
+## Available Cloudlab profiles you can boot and directly install SkyhookDM 
+* [Centos7, 1 osds](https://www.cloudlab.us/p/Skyhook/crossdb-1osds-c220g5-centos7)
+* [Centos7, 2 osds](https://www.cloudlab.us/p/Skyhook/crossdb-2osds-c220g5-centos7)
+* [Centos7, 3 osds](https://www.cloudlab.us/p/Skyhook/crossdb-3osds-c220g5-centos7)
+* [Ubuntu18, 1 osds](https://www.cloudlab.us/p/a43a8f27-8331-11e9-8677-e4434b2381fc)
+* [Ubuntu18, 2 osds](https://www.cloudlab.us/p/01c1aa4a-bc9a-11e9-8677-e4434b2381fc)
+* [Ubuntu18, 4 osds](https://www.cloudlab.us/p/c3be272e-bc9a-11e9-8677-e4434b2381fc)
+* [Ubuntu18, 8 osds](https://www.cloudlab.us/p/2ff54b83-bc9b-11e9-8677-e4434b2381fc)
+* [Ubuntu18, 16 osds](https://www.cloudlab.us/p/f87394b2-bc9b-11e9-8677-e4434b2381fc)
+* [Ubuntu18, 32 osds](https://www.cloudlab.us/p/06f2c7a7-bc9d-11e9-8677-e4434b2381fc)
+
+## Requirements for running our setup script using your own cluster, Ceph not yet installed.
+
+### Supported OS (Jan. 2019):
+* Ubuntu18 or Centos7
+
+### Passwordless sudo for the user running the installation.
+
+### Machine hostnames resolvable as:
+* client0,osd0,osd1,osd2,...,osdn
+   * NOTE: This can be easily achieved by adding/augmenting lines in your /etc/hosts file such as:
+`10.X.X.X  orig-name client0`
+`10.X.X.Y  orig-name osd0`
+
+## Deploying SkyhookDM extensions your own cluster, Ceph (luminous) already installed.
+1. Clone and build SkyhookDM as per our [Build] instructions, requires ~10 GB of disk space.
+1. Copy the skyhookdm library file into the libcls directory on each of the OSDs, requires sudo
+   * Centos7: `LIB_CLS_DIR=/usr/lib64/rados-classes/`
+   * Ubuntu18: `LIB_CLS_DIR=/usr/lib/x86_64-linux-gnu/rados-classes/`
+```
+# from the BUILD dir:
+for ((i = 0 ; i < $nosds ; i++)); do
+    echo osd$i;
+    scp ./lib/libcls_tabular.so.1.0.0  osd$i:/tmp/;
+    ssh  osd$i "sudo cp /tmp/libcls_tabular.so.1.0.0 ${LIB_CLS_DIR};";
+    ssh  osd$i "cd ${LIB_CLS_DIR}; if test -f libcls_tabular.so.1; then sudo  unlink libcls_tabular.so.1; fi";
+    ssh  osd$i "cd ${LIB_CLS_DIR}; if test -f libcls_tabular.so; then sudo unlink libcls_tabular.so; fi";
+    ssh  osd$i "cd ${LIB_CLS_DIR}; sudo ln -s libcls_tabular.so.1.0.0 libcls_tabular.so.1;";
+    ssh  osd$i "cd ${LIB_CLS_DIR}; sudo ln -s libcls_tabular.so.1 libcls_tabular.so;";
+done;
+```
+You can now go to the [Run test queries] page.
+
+
+
