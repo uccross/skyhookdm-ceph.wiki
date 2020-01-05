@@ -52,7 +52,8 @@ for ((i = 0 ; i < $nosds ; i++)); do
     ssh  osd$i "cd ${LIB_CLS_DIR}; sudo ln -s libcls_tabular.so.1 libcls_tabular.so;";
 done;
 ```
-You can now go to the [Run test queries] page.
+#### Run some test queries
+You can now go to the [[Run test queries]] page.
 
 # Full install of Ceph (lumionus) with SkyhookDM extensions
 Assumes an existing cluster, either Cloudlab profile or one of your own that meets the above requirements.  Login to your home directory of the machine "client0", then follow the below steps (takes 15-45 min depending on cluster size and characteristics).
@@ -64,6 +65,6 @@ Assumes an existing cluster, either Cloudlab profile or one of your own that mee
 1. run the install script
 ` skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>`
 
-You can now go to the [Run test queries](#run-test-queries) page.
-
+#### Run some test queries
+You can now go to the [[Run test queries]] page.
 
