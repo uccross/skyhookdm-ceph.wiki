@@ -57,12 +57,20 @@ You can now go to the [[Run test queries]] page.
 
 # Full install of Ceph (lumionus) with SkyhookDM extensions
 Assumes an existing cluster, either Cloudlab profile or one of your own that meets the above requirements.  Login to your home directory of the machine "client0", then follow the below steps (takes 15-45 min depending on cluster size and characteristics).
-1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/skyhookdm-ceph-install-wrapper.sh`
-1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/copy_ssh_keys.sh`
-1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/format-sdx.sh`
-1. `wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/mount-sdx.sh`
-1. copy your ssh key over to your home dir on client0, this should be a key that can access each of the machines. `scp -i ~/.ssh/mykey.id_rsa  ~/.ssh/mykey.id_rsa client0:~/`
-1. run the install script
+
+ * Get the install scripts.
+``` 
+wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/skyhookdm-ceph-install-wrapper.sh;
+wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/copy_ssh_keys.sh;
+wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/format-sdx.sh;
+wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/src/progly/cloudlab_cluster_setup/mount-sdx.sh;
+```
+* Copy your ssh key over to your home dir on client0, this should be a key that can access each of the machines.
+ 
+`scp -i ~/.ssh/mykey.id_rsa  ~/.ssh/mykey.id_rsa client0:~/`
+
+* Run the install script
+
 ` skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>`
 
 #### Run some test queries
