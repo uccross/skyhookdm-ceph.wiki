@@ -5,15 +5,17 @@ This document describes how to setup a Ceph (luminous) cluster with Skyhook exte
 
 
 # Use one of our Cloudlab profiles
-* [Centos7, 1 osds](https://www.cloudlab.us/p/Skyhook/crossdb-1osds-c220g5-centos7)
-* [Centos7, 2 osds](https://www.cloudlab.us/p/Skyhook/crossdb-2osds-c220g5-centos7)
-* [Centos7, 3 osds](https://www.cloudlab.us/p/Skyhook/crossdb-3osds-c220g5-centos7)
-* [Ubuntu18, 1 osds](https://www.cloudlab.us/p/a43a8f27-8331-11e9-8677-e4434b2381fc)
-* [Ubuntu18, 2 osds](https://www.cloudlab.us/p/01c1aa4a-bc9a-11e9-8677-e4434b2381fc)
-* [Ubuntu18, 4 osds](https://www.cloudlab.us/p/c3be272e-bc9a-11e9-8677-e4434b2381fc)
-* [Ubuntu18, 8 osds](https://www.cloudlab.us/p/2ff54b83-bc9b-11e9-8677-e4434b2381fc)
-* [Ubuntu18, 16 osds](https://www.cloudlab.us/p/f87394b2-bc9b-11e9-8677-e4434b2381fc)
-* [Ubuntu18, 32 osds](https://www.cloudlab.us/p/06f2c7a7-bc9d-11e9-8677-e4434b2381fc)
+* Boot any one of these.
+  * [Centos7, 1 osds](https://www.cloudlab.us/p/Skyhook/crossdb-1osds-c220g5-centos7)
+  * [Centos7, 2 osds](https://www.cloudlab.us/p/Skyhook/crossdb-2osds-c220g5-centos7)
+  * [Centos7, 3 osds](https://www.cloudlab.us/p/Skyhook/crossdb-3osds-c220g5-centos7)
+  * [Ubuntu18, 1 osds](https://www.cloudlab.us/p/a43a8f27-8331-11e9-8677-e4434b2381fc)
+  * [Ubuntu18, 2 osds](https://www.cloudlab.us/p/01c1aa4a-bc9a-11e9-8677-e4434b2381fc)
+  * [Ubuntu18, 4 osds](https://www.cloudlab.us/p/c3be272e-bc9a-11e9-8677-e4434b2381fc)
+  * [Ubuntu18, 8 osds](https://www.cloudlab.us/p/2ff54b83-bc9b-11e9-8677-e4434b2381fc)
+  * [Ubuntu18, 16 osds](https://www.cloudlab.us/p/f87394b2-bc9b-11e9-8677-e4434b2381fc)
+  * [Ubuntu18, 32 osds](https://www.cloudlab.us/p/06f2c7a7-bc9d-11e9-8677-e4434b2381fc)
+ * You can now do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
 
 # Use your own blank cluster
 Requirements for running our setup script using your own cluster, Ceph not yet installed.
@@ -29,10 +31,14 @@ Requirements for running our setup script using your own cluster, Ceph not yet i
 
 #### Machine hostnames resolvable as:
 * client0,osd0,osd1,osd2,...,osdn
-   * client0 will not host any Ceph storage data, it only acts as the Ceph manager node and as a driver node for running queries.
-   * NOTE: This can be easily achieved by adding/augmenting lines in your /etc/hosts file such as:
-`10.X.X.X  orig-name client0`
-`10.X.X.Y  orig-name osd0`
+* client0 will not host any Ceph storage data, it only acts as the Ceph manager node and as a driver node for running queries.
+   * NOTE: This can be easily achieved by adding/augmenting lines in your `/etc/hosts` file such as:
+```
+10.X.X.X  orig-name client0
+10.X.X.Y  orig-name osd0
+```
+
+ * You can now do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
 
 # Use an existing Ceph cluster
 Assumes Ceph luminous version. Just build and deploy our extensions library as below.
