@@ -1,10 +1,10 @@
 This document describes how to setup a Ceph (luminous) cluster with Skyhook extensions.  You can 
-1. Use one of our public Cloudlab cluster profiles, then do a full install of Ceph (lumionus) with SkyhookDM extensions
-1. Use your own blank cluster that meets the below requirements, then do a full install of Ceph (lumionus) with SkyhookDM extensions
-1. Use an existing Ceph (luminous) cluster and just add the SkyhookDM extensions to your running cluster.
+1. [Use one of our public Cloudlab cluster profiles](#use-one-of-our-cloudlab-profiles), then do a full install of Ceph (lumionus) with SkyhookDM extensions
+1. [Use your own blank cluster](#use-your-own-blank-cluster) that meets the below requirements, then do a full install of Ceph (lumionus) with SkyhookDM extensions
+1. [Use an existing Ceph cluster](#use-an-existing-ceph-cluster) (luminous) and just add the SkyhookDM extensions to your running cluster.
 
 
-# Use one of our Cloudlab profiles. 
+# Use one of our Cloudlab profiles
 * [Centos7, 1 osds](https://www.cloudlab.us/p/Skyhook/crossdb-1osds-c220g5-centos7)
 * [Centos7, 2 osds](https://www.cloudlab.us/p/Skyhook/crossdb-2osds-c220g5-centos7)
 * [Centos7, 3 osds](https://www.cloudlab.us/p/Skyhook/crossdb-3osds-c220g5-centos7)
@@ -15,22 +15,22 @@ This document describes how to setup a Ceph (luminous) cluster with Skyhook exte
 * [Ubuntu18, 16 osds](https://www.cloudlab.us/p/f87394b2-bc9b-11e9-8677-e4434b2381fc)
 * [Ubuntu18, 32 osds](https://www.cloudlab.us/p/06f2c7a7-bc9d-11e9-8677-e4434b2381fc)
 
-# Use your own blank cluster (Ceph not yet installed).
+# Use your own blank cluster
+Requirements for running our setup script using your own cluster, Ceph not yet installed.
 
-##Requirements for running our setup script using your own cluster, Ceph not yet installed.
-
-### Supported OS (Jan. 2019):
+#### Supported OS (Jan. 2019):
 * Ubuntu18 or Centos7
 
-### Passwordless sudo for the user running the installation.
+#### Passwordless sudo for the user running the installation.
 
-### Machine hostnames resolvable as:
+#### Machine hostnames resolvable as:
 * client0,osd0,osd1,osd2,...,osdn
    * NOTE: This can be easily achieved by adding/augmenting lines in your /etc/hosts file such as:
 `10.X.X.X  orig-name client0`
 `10.X.X.Y  orig-name osd0`
 
-# Use an existing Ceph (luminous) cluster - Build and deploy our extensions library as below.
+# Use an existing Ceph cluster
+Assumes Ceph luminous version. Just build and deploy our extensions library as below.
 1. Clone and build SkyhookDM as per our [Build] instructions, requires ~10 GB of disk space.
 1. Copy the skyhookdm library file into the libcls directory on each of the OSDs, requires sudo
    * Centos7: `LIB_CLS_DIR=/usr/lib64/rados-classes/`
