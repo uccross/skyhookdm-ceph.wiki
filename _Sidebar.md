@@ -19,26 +19,11 @@
 **Tutorials**<br>
 \> [Build](https://github.com/uccross/skyhook-ceph/wiki/Build)
 <br>
-\> [Building Deb Files for Cloudlab Installs (Sp2019)](https://github.com/uccross/skyhook-ceph/wiki/Building-Deb-Files-for-Cloudlab-Installs-(Sp2019))
-<br>
-\> [CephFS FUSE on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/CephFS-FUSE-on-Cloudlab)
-<br>
 \> [Dev/Test environment](https://github.com/uccross/skyhook-ceph/wiki/Development-and-testing-environment:-getting-started)
 <br>
 \> [Run test queries](https://github.com/uccross/skyhook-ceph/wiki/Run-test-queries)
 <br>
-\> [Installing a Non Release Fork on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/Installing-a-Non-Release-Fork-of-Ceph-on-CloudLab)
-<br>
-\> [Installing with Skyhook-Ansible](https://github.com/uccross/skyhook-ceph/wiki/Installing-with-Skyhook-Ansible)
-<br>
-\> [FBU Queries (PDSW19)](https://github.com/uccross/skyhookdm-ceph/wiki/FBU-Queries-(PDSW19))
-
-**QuickStart**<br>
-\> [Dev/Test environment](https://github.com/uccross/skyhook-ceph/wiki/Development-and-testing-environment:-getting-started)
-<br>
-\> [Build](https://github.com/uccross/skyhook-ceph/wiki/Build)
-<br>
-\> [Run test queries](https://github.com/uccross/skyhook-ceph/wiki/Run-test-queries)
+\> [Simple Cloudlab cluster setup](https://github.com/uccross/skyhook-ceph/wiki/Cloudlab-cluster-setup)
 <br>
 
 **Technical Reports**<br>
@@ -54,6 +39,16 @@
 <br>
 \> [Running CloudLab Experiments](https://github.com/uccross/skyhook-ceph/wiki/Running-Cloudlab-Experiments)
 <br>
+\> [Installing a Non Release Fork on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/Installing-a-Non-Release-Fork-of-Ceph-on-CloudLab)
+<br>
+\> [Installing with Skyhook-Ansible](https://github.com/uccross/skyhook-ceph/wiki/Installing-with-Skyhook-Ansible)
+<br>
+\> [FBU Queries (PDSW19)](https://github.com/uccross/skyhookdm-ceph/wiki/FBU-Queries-(PDSW19))
 \> [Paper Experiments](https://github.com/uccross/skyhook-ceph/wiki/Paper-Experiments)
 <br>
 \> [Skyhook Development on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/Skyhook-Development-on-CloudLab)
+<br>
+\> [Building Deb Files for Cloudlab Installs (Sp2019)](https://github.com/uccross/skyhook-ceph/wiki/Building-Deb-Files-for-Cloudlab-Installs-(Sp2019))
+<br>
+\> [CephFS FUSE on CloudLab](https://github.com/uccross/skyhook-ceph/wiki/CephFS-FUSE-on-Cloudlab)
+<br>
