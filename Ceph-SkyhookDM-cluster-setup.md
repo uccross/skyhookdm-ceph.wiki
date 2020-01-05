@@ -34,7 +34,8 @@ Requirements for running our setup script using your own cluster, Ceph not yet i
 * client0 will not host any Ceph storage data, it only acts as the Ceph manager node and as a driver node for running queries.
    * NOTE: This can be easily achieved by adding/augmenting lines in the `/etc/hosts` file of each machine such as:
 ```
-10.X.X.X  orig-name client0
+10.X.X.x  orig-name client0
+10.X.X.y  orig-name osd0
 ...
 ```
 
