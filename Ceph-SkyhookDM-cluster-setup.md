@@ -29,15 +29,14 @@ Requirements below for running our setup script using your own cluster, Ceph not
 #### 1 head node and 1 or more storage node.
 The head node stores no data but acts as a client, a Ceph MGR and a Ceph MON.  Ceph is installed on all nodes.
 
-#### An available full storage device 
+#### An available full storage device on each of the storage nodes. 
  * mounted at `/dev/sdb` that is not partitioned and will be clobbered then used for Ceph data storage.  To change this device, you can edit the `$STORAGE_DISK` variable in the install script.  Device partitions such as `dev/sdb1` are not recommended.
 
 #### Passwordless sudo on each machine
- * for the user running the installation script, ssh capability from the head node (client0) to all other nodes (osd0--osdn).
+ * for the user running the installation script, as well as ssh access from the head node (`client0`) to all other nodes (`osd0`--`osdn`).
 
 #### Machine hostnames resolvable as:
-* client0,osd0,osd1,osd2,...,osdn
-* client0 will not host any Ceph storage data, it only acts as the Ceph manager node and as a driver node for running queries.
+* `client0`,`osd0`,`osd1`,`osd2`,...,`osdn`
    * NOTE: This can be easily achieved by adding/augmenting lines in the `/etc/hosts` file of each machine such as:
 ```
 10.X.X.x  orig-name client0
