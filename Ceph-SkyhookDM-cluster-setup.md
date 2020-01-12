@@ -18,16 +18,22 @@ This document describes how to setup a Ceph (luminous) cluster with Skyhook exte
  * You can now do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
 
 # Use your own blank cluster
-Requirements for running our setup script using your own cluster, Ceph not yet installed.
+Requirements below for running our setup script using your own cluster, Ceph not yet installed.
 
 #### Supported OS (Jan. 2019):
 * Ubuntu18 or Centos7
 
-#### An available storage device 
- * mounted at `/dev/sdb` that is not partitioned and will be clobbered then used for Ceph data storage.
+#### Disk space to compile Ceph extensions
+* Requires about 4GB in the user's home directory on the head node only (referred to as `client0`).
 
-#### Passwordless sudo 
- * for the user running the installation script.
+#### 1 head node and 1 or more storage node.
+The head node stores no data but acts as a client, a Ceph MGR and a Ceph MON.  Ceph is installed on all nodes.
+
+#### An available full storage device 
+ * mounted at `/dev/sdb` that is not partitioned and will be clobbered then used for Ceph data storage.  To change this device, you can edit the `$STORAGE_DISK` variable in the install script.  Device partitions such as `dev/sdb1` are not recommended.
+
+#### Passwordless sudo on each machine
+ * for the user running the installation script, ssh capability from the head node (client0) to all other nodes (osd0--osdn).
 
 #### Machine hostnames resolvable as:
 * client0,osd0,osd1,osd2,...,osdn
