@@ -49,14 +49,14 @@ The head node stores no data but acts as a client, a Ceph MGR and a Ceph MON.  C
 
 # Use an existing Ceph cluster
 Assumes Ceph luminous version. Just build and deploy our extensions library as below, there is no need to stop or restart the cluster.
-1. Clone and build SkyhookDM as per our [Build] instructions, requires ~10 GB of disk space.
+1. Clone and build SkyhookDM as per our [[Build]] instructions, requires ~10 GB of disk space.
 1. Copy the skyhookdm library file into the libcls directory on each of the OSDs, requires sudo
    * Centos7: `LIB_CLS_DIR=/usr/lib64/rados-classes/`
    * Ubuntu18: `LIB_CLS_DIR=/usr/lib/x86_64-linux-gnu/rados-classes/`
 ```
 # from the BUILD dir:
 for ((i = 0 ; i < $nosds ; i++)); do
-    echo osd$i;
+    echo "copying shared lib to osd$i;"
     scp ./lib/libcls_tabular.so.1.0.0  osd$i:/tmp/;
     ssh  osd$i "sudo cp /tmp/libcls_tabular.so.1.0.0 ${LIB_CLS_DIR};";
     ssh  osd$i "cd ${LIB_CLS_DIR}; if test -f libcls_tabular.so.1; then sudo  unlink libcls_tabular.so.1; fi";
