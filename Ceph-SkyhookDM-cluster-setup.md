@@ -1,4 +1,4 @@
-This document describes how to setup a Ceph (luminous) cluster with Skyhook extensions.  There are 3 options:
+This document describes how to setup a Ceph (luminous) cluster with Skyhook Data Management extensions.  There are 3 options:
 1. [Use one of our public Cloudlab cluster profiles](#use-one-of-our-cloudlab-profiles), then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.  This will install a completely vanilla version of Ceph Luminous, then compile and inject our SkyhookDM extensions into the running cluster as a shared library on each node.
 
 1. [Use your own blank cluster](#use-your-own-blank-cluster) that meets the below requirements, then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.  This will install a completely vanilla version of Ceph Luminous, then compile and inject our SkyhookDM extensions into the running cluster as a shared library on each node.
