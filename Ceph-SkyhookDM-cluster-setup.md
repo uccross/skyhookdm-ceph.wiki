@@ -1,6 +1,8 @@
 This document describes how to setup a Ceph (luminous) cluster with Skyhook extensions.  You can 
-1. [Use one of our public Cloudlab cluster profiles](#use-one-of-our-cloudlab-profiles), then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
-1. [Use your own blank cluster](#use-your-own-blank-cluster) that meets the below requirements, then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
+1. [Use one of our public Cloudlab cluster profiles](#use-one-of-our-cloudlab-profiles), then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.  This will install a completely vanilla version of Ceph Luminous, then compile and inject our SkyhookDM extensions into the running cluster as a shared library on each node.
+
+1. [Use your own blank cluster](#use-your-own-blank-cluster) that meets the below requirements, then do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.  This will install a completely vanilla version of Ceph Luminous, then compile and inject our SkyhookDM extensions into the running cluster as a shared library on each node.
+
 1. [Use an existing Ceph cluster](#use-an-existing-ceph-cluster) (luminous) and just add the SkyhookDM extensions to your running cluster.
 
 
@@ -18,16 +20,16 @@ This document describes how to setup a Ceph (luminous) cluster with Skyhook exte
  * You can now do a [full install](#full-install-of-ceph-lumionus-with-skyhookdm-extensions) of Ceph (lumionus) with SkyhookDM extensions.
 
 # Use your own blank cluster
-Requirements below for running our setup script using your own cluster, Ceph not yet installed.
+Requirements below for running our setup script using your own cluster, Ceph not yet installed.  
 
 #### Supported OS (Jan. 2019):
 * Ubuntu18 or Centos7
 
-#### Disk space to compile Ceph extensions
-* Requires about 4GB in the user's home directory on the head node only (referred to as `client0`).
-
-#### 1 head node and 1 or more storage node.
+#### 1 head node and 1 or more storage nodes.
 The head node stores no data but acts as a client, a Ceph MGR and a Ceph MON.  Ceph is installed on all nodes.
+
+#### Disk space to compile Ceph extensions locally.
+* Requires about 4GB in the user's home directory on the head node only (referred to as `client0`).
 
 #### An available full storage device on each of the storage nodes. 
  * mounted at `/dev/sdb` that is not partitioned and will be clobbered then used for Ceph data storage.  To change this device, you can edit the `$STORAGE_DISK` variable in the install script.  Device partitions such as `dev/sdb1` are not recommended.
