@@ -40,8 +40,8 @@ The head node stores no data but acts as a client, a Ceph MGR and a Ceph MON.  C
 * `client0`,`osd0`,`osd1`,`osd2`,...,`osdn`
    * NOTE: This can be easily achieved by adding/augmenting lines in the `/etc/hosts` file of each machine such as:
 ```
-10.X.X.x  orig-name client0
-10.X.X.y  orig-name osd0
+10.X.X.x  current-name client0
+10.X.X.y  current-name osd0
 ...
 ```
 
