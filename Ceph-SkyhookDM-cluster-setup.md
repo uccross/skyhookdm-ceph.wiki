@@ -69,7 +69,7 @@ done;
 You can now go to the [[Run test queries]] page.
 
 # Full install of Ceph (lumionus) with SkyhookDM extensions
-Assumes an existing cluster, either Cloudlab profile or one of your own that meets the above requirements.  Login to your home directory of the machine "client0", then follow the below steps (takes 15-45 min depending on cluster size and characteristics).
+Assumes an existing cluster, either Cloudlab profile or one of your own that meets the above requirements.  Login to your home directory of the machine "client0", then follow the below steps.
 
 1. Get the install script.```
 cd ${HOME}; 
