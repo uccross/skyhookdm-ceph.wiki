@@ -69,7 +69,7 @@ done;
 You can now go to the [[Run test queries]] page.
 
 # Full install of Ceph (lumionus) with SkyhookDM extensions
-Assumes an available cluster or 2+ nodes, either Cloudlab profile or one of your own that meets the above requirements.
+Assumes an available cluster of 2+ nodes, either Cloudlab profile or one of your own that meets the above requirements.
 
 1. From `${HOME}` on `client0` get the install script.
 ```
