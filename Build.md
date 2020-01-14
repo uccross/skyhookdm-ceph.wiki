@@ -15,10 +15,13 @@ df -h
 
 ## Install dependencies and clone repo
 
-`sudo apt-get update;`
+PKG_MGR=apt-get; # for Ubuntu
+PKG_MGR=yum;     # for CentOS
 
-`sudo apt-get install wget cmake git gnupg dstat -y;`
+`sudo ${PKG_MGR} update;`
 
+`sudo ${PKG_MGR} install wget cmake git gnupg dstat python-pip -y;`
+ 
 `git clone https://github.com/uccross/skyhookdm-ceph.git;`
 
 `cd skyhookdm-ceph;`
@@ -68,4 +71,3 @@ After compiling vstart above, from the build dir, stop any previously running vs
 
 ## Run some test queries
 You can now go to the [[Run test queries]] page.
-
