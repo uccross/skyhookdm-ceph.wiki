@@ -7,7 +7,7 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04 an
 df -h;      # show mounted devices.
 lsblk;      # show available devices.
 $disk=sda4; # or any device with enough space.
-sudo mkfs -t ext4 /dev/$disk;
+sudo mkfs -t ext4 /dev/$disk;   # CAUTION
 sudo mkdir -p /mnt/$disk;
 sudo mount /dev/$disk /mnt/$disk;
 sudo chmod a+rw /mnt/$disk;
