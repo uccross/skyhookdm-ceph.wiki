@@ -5,12 +5,11 @@ Be sure you have started a real or virtual Ceph cluster as per the [Build](https
 ***
 
 CREATE STORAGE POOL for the test data
-The below commands work on a real cluster, for a virtual cluster (i.e., `vstart`), preface each command with `bin/<command>`.  
+The below commands assume you have built SkyhookDM and are in the build dir.  For a non-virtual cluster, you can remove the `bin/` prefix.
 ```shell
-cd build;
-rados mkpool tpchdata;
+bin/rados mkpool tpchdata;
 # Alternativey
-ceph osd pool create <poolname> 256 256 replicated   # +/- 256 placement groups works well with 1--8 OSDs in practice.
+bin/ceph osd pool create <poolname> 256 256 replicated   # +/- 256 placement groups works well with 1--8 OSDs in practice.
 ```
 
 ***
