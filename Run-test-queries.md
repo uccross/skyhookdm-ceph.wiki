@@ -9,7 +9,7 @@ The below commands assume you have built SkyhookDM and are in the build dir.  Fo
 ```shell
 bin/rados mkpool tpchdata;
 # Alternativey
-bin/ceph osd pool create <poolname> 256 256 replicated   # +/- 256 placement groups works well with 1--8 OSDs in practice.
+bin/ceph osd pool create <poolname> 256 256 replicated; # +/- 256 placement groups works well with 1--8 OSDs in practice.
 ```
 
 ***
