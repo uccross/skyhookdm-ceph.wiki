@@ -4,9 +4,9 @@ Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04 an
 
 #### On Cloudlab machines, the `${HOME}` dir is not large enough, so format and mount one of the larger disks. NOTE: do not wipe your primary disk!.
 ```
-df -h;      # show mounted devices.
 lsblk;      # show available devices.
-$disk=sda4; # or any device with enough space.
+df -h;      # show mounted devices.
+$disk=sda4; # choose a device with enough space.
 sudo mkfs -t ext4 /dev/$disk;   # USE WITH CAUTION
 sudo mkdir -p /mnt/$disk;
 sudo mount /dev/$disk /mnt/$disk;
