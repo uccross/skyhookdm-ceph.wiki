@@ -71,9 +71,10 @@ You can now go to the [[Run test queries]] page.
 # Full install of Ceph (lumionus) with SkyhookDM extensions
 Assumes an available cluster of 2+ nodes, either Cloudlab profile or one of your own that meets the above requirements.
 
-1. Copy your ssh key over to your home dir on client0, this should be a key that can access each of the machines. 
+1. Copy your ssh key over to your home dir on client0, this should be a key that can access each of the machines, then login to that machine. 
 ``` 
-scp -i ~/.ssh/mykey.id_rsa  ~/.ssh/mykey.id_rsa client0:~/`
+scp -i ~/.ssh/mykey.id_rsa  ~/.ssh/mykey.id_rsa client0:~/;
+ssh -i ~/.ssh/mykey.id_rsa client0;
 ```
 
 2. From `${HOME}` on `client0` get the install script.
@@ -83,8 +84,7 @@ wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/s
 
 3. Run the install script specifying ubuntu or centos; typically takes < 15 minutes for a 1--8 node cluster.
 ```
-ssh -i ~/.ssh/mykey.id_rsa client0:~/
-bash skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>`
+bash skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>;
 ```
 #### Run some test queries
 You can now go to the [[Run test queries]] page.
