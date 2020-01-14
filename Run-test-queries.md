@@ -1,16 +1,16 @@
 ***
-Be sure you have started a virtual Ceph cluster as per the [Build](https://github.com/uccross/skyhookdm-ceph/wiki/Build#stop-and-restart-a-virtual-cluster-for-dev-testing) page.  
+Be sure you have started a real or virtual Ceph cluster as per the [Build](https://github.com/uccross/skyhookdm-ceph/wiki/Build#stop-and-restart-a-virtual-cluster-for-dev-testing) page.  
 
 
 ***
 
 CREATE STORAGE POOL for the test data
-
+The below commands work on a real cluster, for a virtual cluster (i.e., `vstart`), preface each command with `bin/<command>`.  
 ```shell
 cd build;
-bin/rados mkpool tpchdata;
-# Alternatively in a real cluster (non-virtual), +/- 256 placement groups works well with several 1--8 OSDs.
-ceph osd pool create <poolname> 256 256 replicated
+rados mkpool tpchdata;
+# Alternativey
+ceph osd pool create <poolname> 256 256 replicated   # +/- 256 placement groups works well with 1--8 OSDs in practice.
 ```
 
 ***
@@ -18,7 +18,12 @@ ceph osd pool create <poolname> 256 256 replicated
 GET TEST DATA.  Each object contains 10 rows, and is formatted as per type indicated, where type is one of [SkyFormatType](https://github.com/uccross/skyhook-ceph/blob/skyhook-luminous/src/cls/tabular/cls_tabular.h#L52). There are 2 test data objects for each supported data format. 
 
 ```bash
-OBJ_TYPE=SFT_FLATBUF_FLEX_ROW;  # choose one of {SFT_FLATBUF_FLEX_ROW, SFT_ARROW, SFT_JSON}
+# choose one object format type
+OBJ_TYPE=SFT_JSON;
+OBJ_TYPE=SFT_ARROW;
+OBJ_TYPE=SFT_FLATBUF_FLEX_ROW; 
+
+# get the sample data
 OBJ_BASE_NAME=skyhook.${OBJ_TYPE}.lineitem;
 for i in {0..1}; do 
     rm -rf ${OBJ_BASE_NAME}.$i;   # remove the old test objects
