@@ -83,7 +83,7 @@ wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/s
 
 3. Run the install script specifying ubuntu or centos; typically takes < 15 minutes for a 1--8 node cluster.
 ```
-ssh -i ~/.ssh/mykey.id_rsa client0:~/`
+ssh -i ~/.ssh/mykey.id_rsa client0:~/
 bash skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>`
 ```
 #### Run some test queries
