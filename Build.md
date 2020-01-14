@@ -16,33 +16,25 @@ df -h;
 
 ## Install dependencies and clone repo
 
+```
 PKG_MGR=apt-get; # for Ubuntu
 PKG_MGR=yum;     # for CentOS
-
-`sudo ${PKG_MGR} update;`
-
-`sudo ${PKG_MGR} install wget cmake git gnupg dstat python-pip -y;`
- 
-`git clone https://github.com/uccross/skyhookdm-ceph.git;`
-
-`cd skyhookdm-ceph;`
-
+sudo ${PKG_MGR} update;
+sudo ${PKG_MGR} install wget cmake git gnupg dstat python-pip -y; 
+git clone https://github.com/uccross/skyhookdm-ceph.git;
+cd skyhookdm-ceph;
+```
 ***
 
 ## Checkout latest and verify branch before running submodule update.
 
-`git pull`
-
-`git checkout skyhook-luminous;`
-
-`git branch -a;`
-
-`git submodule update --init --recursive;`
-
-`sudo ./install-deps.sh;`
-
-`./do_cmake.sh;`
-
+`git pull;
+git checkout skyhook-luminous;
+git branch -a;
+git submodule update --init --recursive;
+sudo ./install-deps.sh;
+./do_cmake.sh;`
+```
 
 
 ## BUILD Ceph with Skyhook
