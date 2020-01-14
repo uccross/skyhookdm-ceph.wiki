@@ -9,6 +9,8 @@ CREATE STORAGE POOL for the test data
 ```shell
 cd build;
 bin/rados mkpool tpchdata;
+# Alternatively in a real cluster (non-virtual), +/- 256 placement groups works well with several 1--8 OSDs.
+ceph osd pool create <poolname> 256 256 replicated
 ```
 
 ***
