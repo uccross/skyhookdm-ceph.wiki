@@ -1,4 +1,16 @@
-Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04.  NOTE: requires at least 30GB disk space to build.  
+Directions to clone and build. Tested on clean install of 64-bit Ubuntu 18.04 and Centos7.  NOTE: requires at least 30GB disk space to build.  
+
+## Be sure you have enough disk space to build.
+
+#### on Cloudlab, the `${HOME}` dir is not large enough, so format and mount one of the larger disks.
+```
+$disk=sda4 # or whichever disk has enough space.
+sudo mkfs -t ext4 /dev/$disk;
+sudo mkdir -p /mnt/$disk;
+sudo mount /dev/$disk /mnt/$disk;
+sudo chmod a+rw /mnt/$disk
+df -h
+```
 
 ## Install dependencies and clone repo
 
