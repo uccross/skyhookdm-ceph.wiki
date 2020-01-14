@@ -27,13 +27,13 @@ cd skyhookdm-ceph;
 ***
 
 ## Checkout latest and verify branch before running submodule update.
-
-`git pull;
+```
+git pull;
 git checkout skyhook-luminous;
 git branch -a;
 git submodule update --init --recursive;
 sudo ./install-deps.sh;
-./do_cmake.sh;`
+./do_cmake.sh;
 ```
 
 
