@@ -8,8 +8,8 @@ CREATE STORAGE POOL for the test data
 The below commands assume you have built SkyhookDM and are in the build dir.  For a non-virtual cluster, you can remove the `bin/` prefix.
 ```shell
 bin/rados mkpool tpchdata;
-# Alternativey
-bin/ceph osd pool create <poolname> 256 256 replicated; # +/- 256 placement groups works well with 1--8 OSDs in practice.
+# Alternativey, if that fails use this command:
+bin/ceph osd pool create <poolname> 128 128 replicated; # +/- 256 placement groups works well with 1--8 OSDs in practice.  You should use a power of 2.
 ```
 
 ***
