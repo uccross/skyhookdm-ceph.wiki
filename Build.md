@@ -45,7 +45,7 @@ sudo ./install-deps.sh;
    * Add -jN to create n jobs i.e., if you have 12 cores use -j12 to compile with 12 cores
    * Takes about 13 min with 3.2 GHz 12 core CPU
    * All is not required, but `make -j12 all` takes about 25 min with 3.2 GHz 12 core CPU
-   * To save time make cls_tabular and run-query for repeat builds, most Skyhook functionality is in there  
+   * To save time, just `make cls_tabular run-query` for repeat builds, most Skyhook functionality is in there  
 
 ## Start a virtual cluster for dev testing
 
