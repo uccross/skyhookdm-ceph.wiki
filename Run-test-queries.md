@@ -7,9 +7,9 @@ Be sure you have started a real or virtual Ceph cluster as per the [Build](https
 CREATE STORAGE POOL for the test data
 The below commands assume you have built SkyhookDM and are in the build dir.  For a non-virtual cluster, you can remove the `bin/` prefix.
 ```shell
-bin/rados mkpool tpchdata;
+bin/rados mkpool tpchdata;  # here we will use poolname=tpchdata for all of the below test queries.
 # Alternativey, if that fails use this command:
-bin/ceph osd pool create <poolname> 128 128 replicated; # +/- 256 placement groups works well with 1--8 OSDs in practice.  You should use a power of 2.
+bin/ceph osd pool create tpchdata 128 128 replicated; # +/- 256 placement groups works well with 1--8 OSDs in practice.  You should use a power of 2.
 ```
 
 ***
