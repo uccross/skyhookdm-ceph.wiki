@@ -51,9 +51,8 @@ bin/rados df;
 ***
 EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to be done by each Ceph storage server (using Ceph's object class mechanism) before returning data to client, else client retrieves all object data from storage servers and processes queries entirely.  Examples use TPC-H LINEITEM table.  OPTIONAL FLAGS:
 
-`--quiet` suppress rows output to screen, only summary counts are reported
-
-`--use-cls` partial execution on the storage servers using Skyhook object classes
+* To suppress printing results, add `--quiet` flag
+* To force execution on storage servers, add `--use-cls` flag
 
 ***
 
@@ -61,19 +60,17 @@ SELECT/PROJECT QUERIES.
 
 * * *
 ```sql
-SELECT * FROM lineitem;
--- expected=20/20;  (select=all,  project=all, i.e., fastpath) select default;`
+SELECT * FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --quiet;
 ```
 * * *
 ```sql 
-SELECT * FROM lineitem;
---expected=20/20;  (select=all,  project=all, i.e., fastpath);
+SELECT * FROM lineitem; --expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "*"  --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "*" --quiet;
 ```
 * * *
 ```sql
