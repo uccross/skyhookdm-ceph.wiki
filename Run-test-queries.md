@@ -147,7 +147,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<1; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "orderkey,lt,1"    --project "orderkey,tax,comment,linenumber,returnflag" ;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "orderkey,lt,1"  --project "orderkey,tax,comment,linenumber,returnflag" ;
 ```
 * * *
 ```sql
@@ -168,127 +168,112 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%; -- expected=18/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o|u]";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE comment  LIKE %[o|u]s%;
--- expected=8/20;   (select=string regex, project=all);
+SELECT * FROM lineitem WHERE comment  LIKE %[o|u]s%; -- expected=8/20;  
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]s" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o|u]s";
 ```
 * * *
 ```sql 
-SELECT * FROM lineitem WHERE comment  LIKE %[o|u]x%;
--- expected=3/20;   (select=string regex, project=all);
+SELECT * FROM lineitem WHERE comment  LIKE %[o|u]x%; -- expected=3/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]x" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o|u]x";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE comment  LIKE %[o]%;
--- expected=13/20;   (select=string regex, project=all);
+SELECT * FROM lineitem WHERE comment  LIKE %[o]%; -- expected=13/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o]" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o]";
 ```
 * * *
 ```sql 
-SELECT * FROM lineitem WHERE comment  LIKE %[u]x%;
--- expected=14/20;   (select=string regex, project=all)
+SELECT * FROM lineitem WHERE comment  LIKE %[u]x%; -- expected=14/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[u]" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[u]";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE comment  LIKE %u%;
--- expected=14/20;   (select=string regex, project=all);
+SELECT * FROM lineitem WHERE comment  LIKE %u%; -- expected=14/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,u" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,u";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE comment  LIKE %.+%;
--- expected=20/20;   (select=string regex, project=all);
+SELECT * FROM lineitem WHERE comment  LIKE %.+%; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,.+" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,.+" ;
 ```
 * * *
 ```sql 
-SELECT * FROM lineitem WHERE shipdate BEFORE 1992-04-27;
--- expected=0/20;   (select=date range, project=all);
+SELECT * FROM lineitem WHERE shipdate BEFORE 1992-04-27; -- expected=0/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,before,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,before,1992-04-27";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE shipdate = 1992-04-27;
--- expected=1/20;   (select=date range, project=all);
+SELECT * FROM lineitem WHERE shipdate = 1992-04-27; -- expected=1/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,eq,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,eq,1992-04-27";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE shipdate AFTER 1992-04-27;
--- expected=19/20;   (select=date range, project=all);
+SELECT * FROM lineitem WHERE shipdate AFTER 1992-04-27; -- expected=19/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,after,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,after,1992-04-27";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE shipdate < 1992-04-27;
--- expected=0/20;   (select=date range, project=all)
+SELECT * FROM lineitem WHERE shipdate < 1992-04-27; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,lt,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,lt,1992-04-27";
 ```
 * * *
 ```sql 
-SELECT * FROM lineitem WHERE shipdate <= 1992-04-27;
--- expected=1/20;   (select=date range, project=all)
+SELECT * FROM lineitem WHERE shipdate <= 1992-04-27; -- expected=1/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,leq,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "shipdate,leq,1992-04-27";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE shipdate > 1992-04-27;
--- expected=19/20;   (select=date range, project=all);
+SELECT * FROM lineitem WHERE shipdate > 1992-04-27; -- expected=19/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,gt,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,gt,1992-04-27";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE shipdate != 1992-04-27;
--- expected=19/20;  (select=date range, project=all);
+SELECT * FROM lineitem WHERE shipdate != 1992-04-27; -- expected=19/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,ne,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4  --table-name "lineitem"  --select  "shipdate,ne,1992-04-27";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE shipdate >= 1992-04-27;
--- expected=20/20; (select=date range, project=all);
+SELECT * FROM lineitem WHERE shipdate >= 1992-04-27; -- expected=20/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,geq,1992-04-27" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "shipdate,geq,1992-04-27";
 ```
 * * *
 ```sql
-SELECT linenumber,shipdate FROM lineitem WHERE shipdate >= 1992-04-27;
--- expected=19/20;  (select=date range, project=2 cols, int and date);
+SELECT linenumber,shipdate FROM lineitem WHERE shipdate >= 1992-04-27; -- expected=19/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "shipdate,ne,1992-04-27" --project-cols "linenumber,shipdate" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --select "shipdate,ne,1992-04-27" --project "linenumber,shipdate";
 ```
 * * *
 
@@ -299,7 +284,7 @@ SELECT SUM(tax) FROM lineitem WHERE orderkey>=5;
 -- returns 1 result row from each object, containing the local sum (note:sum starting from 0 as noted below)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --select-preds "orderkey,geq,5;tax,sum,0;" --table-name "lineitem" 
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --select-preds "orderkey,geq,5;tax,sum,0;"  
 ```
 
 ***
@@ -317,7 +302,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flat
 CREATE INDEX on linenumber; -- (non-unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --index-create --index-cols linenumber --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols linenumber --use-cls
 ```
 ```sql
 CREATE INDEX on linenumber,orderkey; -- (unique)
