@@ -63,22 +63,21 @@ SELECT/PROJECT QUERIES.
 SELECT * FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem";
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem; --expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "*" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "*";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE orderkey<=5 AND linenumber>4;
--- expected=4/20; (select=2 int cols,  project=all);
+SELECT * FROM lineitem WHERE orderkey<=5 AND linenumber>4; -- expected=4/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,leq,5;linenumber,gt,4"  --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,leq,5;linenumber,gt,4";
 ```
 * * *
 ```sql 
@@ -86,55 +85,49 @@ SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem;
 -- expected=20/20; (select=none,  project=5 cols int, string, char, float);
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "orderkey,tax,comment,linenumber,returnflag"
 ```
 * * *
 ```sql
-SELECT linenumber,returnflag FROM lineitem;
--- expected=20/20; (select=none,  project=2 cols);
+SELECT linenumber,returnflag FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem" --project-cols "linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --project "linenumber,returnflag";
 ```
 * * *
 ```sql
-SELECT linenumber FROM lineitem;
--- expected=20/20; (select=none,  project=1 col);
+SELECT linenumber FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "linenumber" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "linenumber";
 ``` 
 * * *
 ```sql
-SELECT returnflag FROM lineitem;
--- expected=20/20; (select=none,  project=1 col)  -- full dataset; 
+SELECT returnflag FROM lineitem; -- expected=20/20;
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --project-cols "returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project-cols "returnflag" --quiet;
 ```
 * * *
 ```sql
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<3;
--- expected=7/20;  (select=int, project=5 cols) -- remainder of dataset from above query;
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<3; -- expected=7/20 
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,lt,3"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,lt,3"  --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey>=3;
--- expected=13/20; (select=int, project=5 cols)   -- less of dataset from above;
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey>=3; -- expected=13/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,geq,3"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,geq,3"  --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<2;
--- expected=6/20; (select=int, project=5 cols) -- less of dataset from above query; 
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<2; -- expected=6/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,lt,2"  --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,lt,2"  --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
