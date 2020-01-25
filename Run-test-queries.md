@@ -51,8 +51,8 @@ bin/rados df;
 ***
 EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to be done by each Ceph storage server (using Ceph's object class mechanism) before returning data to client, else client retrieves all object data from storage servers and processes queries entirely.  Examples use TPC-H LINEITEM table.  OPTIONAL FLAGS:
 
-* To suppress printing results, add `--quiet` flag
-* To force execution on storage servers, add `--use-cls` flag
+* Add or remove `--quiet` flag to see summary only or result data
+* Add or remove `--use-cls` flag to push execution onto storage servers using object classes ('cls')
 
 ***
 
@@ -81,8 +81,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 ```
 * * *
 ```sql 
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem;
--- expected=20/20; (select=none,  project=5 cols int, string, char, float);
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem; -- expected=20/20
 ```
 ```bash
 bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "orderkey,tax,comment,linenumber,returnflag"
@@ -106,7 +105,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 SELECT returnflag FROM lineitem; -- expected=20/20;
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project-cols "returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "returnflag";
 ```
 * * *
 ```sql
@@ -131,48 +130,42 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 ```
 * * *
 ```sql
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<=1;
--- expected=6/20; (select=int, project=5 cols) -- same of dataset from above query;
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<=1; -- expected=6/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,leq,1"   --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,leq,1"   --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql 
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey=1;
--- expected=6/20; (select=int, project=5 cols) -- same of dataset from above query;
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey=1; -- expected=6/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,eq,1"   --project-cols "orderkey,tax,comment,linenumber,returnflag" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --select  "orderkey,eq,1"   --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql 
-SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<1;
--- expected=0/20, (select=int, project=5 cols) -- less of dataset from above query;
+SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<1; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "orderkey,lt,1"    --project-cols "orderkey,tax,comment,linenumber,returnflag"  --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "orderkey,lt,1"    --project "orderkey,tax,comment,linenumber,returnflag" ;
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE comment  LIKE %bold%;
--- expected=1/20;  (select=string regex, project=all)  --single row match regex;
+SELECT * FROM lineitem WHERE comment  LIKE %bold%; -- expected=1/20 
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,bold"  --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,bold";
 ```
 * * *
 ```sql
-SELECT * FROM lineitem WHERE comment  LIKE %bld%; 
--- expected=0/20;  (select=string regex, project=all) -- no row match regex, modification of above query;
+SELECT * FROM lineitem WHERE comment  LIKE %bld%; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,bld" --quiet;
+bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,bld";
 ```
 * * *
 ```sql 
-SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%;
--- expected=18/20;   (select=string regex, project=all);
+SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%; -- expected=18/20
 ```
 ```bash
 bin/run-query --num-objs 2 --pool tpchdata --wthreads 1 --qdepth 10 --query flatbuf --table-name "lineitem"  --select-preds "comment,like,[o|u]" --quiet;
