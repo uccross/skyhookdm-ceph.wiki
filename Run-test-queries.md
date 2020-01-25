@@ -63,217 +63,217 @@ SELECT/PROJECT QUERIES.
 SELECT * FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem";
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem; --expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "*";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "*";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE orderkey<=5 AND linenumber>4; -- expected=4/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,leq,5;linenumber,gt,4";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "orderkey,leq,5;linenumber,gt,4";
 ```
 * * *
 ```sql 
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "orderkey,tax,comment,linenumber,returnflag"
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --project "orderkey,tax,comment,linenumber,returnflag"
 ```
 * * *
 ```sql
 SELECT linenumber,returnflag FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --project "linenumber,returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --project "linenumber,returnflag";
 ```
 * * *
 ```sql
 SELECT linenumber FROM lineitem; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "linenumber";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --project "linenumber";
 ``` 
 * * *
 ```sql
 SELECT returnflag FROM lineitem; -- expected=20/20;
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --project "returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --project "returnflag";
 ```
 * * *
 ```sql
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<3; -- expected=7/20 
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,lt,3"  --project "orderkey,tax,comment,linenumber,returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "orderkey,lt,3"  --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey>=3; -- expected=13/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,geq,3"  --project "orderkey,tax,comment,linenumber,returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "orderkey,geq,3"  --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<2; -- expected=6/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,lt,2"  --project "orderkey,tax,comment,linenumber,returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "orderkey,lt,2"  --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<=1; -- expected=6/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "orderkey,leq,1"   --project "orderkey,tax,comment,linenumber,returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "orderkey,leq,1"   --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql 
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey=1; -- expected=6/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --select  "orderkey,eq,1"   --project "orderkey,tax,comment,linenumber,returnflag";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select  "orderkey,eq,1"   --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql 
 SELECT orderkey,tax,comment,linenumber,returnflag FROM lineitem WHERE orderkey<1; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "orderkey,lt,1"  --project "orderkey,tax,comment,linenumber,returnflag" ;
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "orderkey,lt,1" --project "orderkey,tax,comment,linenumber,returnflag";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE comment  LIKE %bold%; -- expected=1/20 
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,bold";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,bold";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE comment  LIKE %bld%; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,bld";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,bld";
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem WHERE comment  LIKE %[o|u]%; -- expected=18/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o|u]";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,[o|u]";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE comment  LIKE %[o|u]s%; -- expected=8/20;  
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o|u]s";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,[o|u]s";
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem WHERE comment  LIKE %[o|u]x%; -- expected=3/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o|u]x";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,[o|u]x";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE comment  LIKE %[o]%; -- expected=13/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[o]";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,[o]";
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem WHERE comment  LIKE %[u]x%; -- expected=14/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,[u]";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,[u]";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE comment  LIKE %u%; -- expected=14/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,u";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,u";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE comment  LIKE %.+%; -- expected=20/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "comment,like,.+" ;
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "comment,like,.+" ;
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem WHERE shipdate BEFORE 1992-04-27; -- expected=0/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,before,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "shipdate,before,1992-04-27";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE shipdate = 1992-04-27; -- expected=1/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,eq,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "shipdate,eq,1992-04-27";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE shipdate AFTER 1992-04-27; -- expected=19/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,after,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select "shipdate,after,1992-04-27";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE shipdate < 1992-04-27; -- expected=0/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,lt,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "shipdate,lt,1992-04-27";
 ```
 * * *
 ```sql 
 SELECT * FROM lineitem WHERE shipdate <= 1992-04-27; -- expected=1/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "shipdate,leq,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "shipdate,leq,1992-04-27";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE shipdate > 1992-04-27; -- expected=19/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select "shipdate,gt,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "shipdate,gt,1992-04-27";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE shipdate != 1992-04-27; -- expected=19/20
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4  --table-name "lineitem"  --select  "shipdate,ne,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "shipdate,ne,1992-04-27";
 ```
 * * *
 ```sql
 SELECT * FROM lineitem WHERE shipdate >= 1992-04-27; -- expected=20/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem"  --select  "shipdate,geq,1992-04-27";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem"  --select  "shipdate,geq,1992-04-27";
 ```
 * * *
 ```sql
 SELECT linenumber,shipdate FROM lineitem WHERE shipdate >= 1992-04-27; -- expected=19/20
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --select "shipdate,ne,1992-04-27" --project "linenumber,shipdate";
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "shipdate,ne,1992-04-27" --project "linenumber,shipdate";
 ```
 * * *
 
@@ -284,7 +284,7 @@ SELECT SUM(tax) FROM lineitem WHERE orderkey>=5;
 -- returns 1 result row from each object, containing the local sum (note:sum starting from 0 as noted below)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --select "orderkey,geq,5;tax,sum,0;"  
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --select "orderkey,geq,5;tax,sum,0;"  
 ```
 
 ***
@@ -295,69 +295,69 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 CREATE INDEX on RID; -- (unique)
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls 
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols _RID_INDEX_ --use-cls 
 ```
 
 ```sql 
 CREATE INDEX on linenumber; -- (non-unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols linenumber --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols linenumber --use-cls
 ```
 ```sql
 CREATE INDEX on linenumber,orderkey; -- (unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols linenumber,orderkey --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols linenumber,orderkey --use-cls
 ```
 
 ```sql
 CREATE INDEX on orderkey,linenumber; -- (unique)
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols orderkey,linenumber --use-cls;
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols orderkey,linenumber --use-cls;
 ```
 
 ```sql
 CREATE INDEX on orderkey,partkey,suppkey,linenumber; -- (unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey,linenumber --use-cls
 ```
 
 ```sql
 CREATE INDEX on orderkey,partkey,suppkey; -- (non-unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols orderkey,partkey,suppkey --use-cls
 ```
 
 ```sql
 CREATE TXT INDEX on comment; -- (non-unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols comment --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols comment --use-cls
 ```
 
 ```sql
 CREATE TXT INDEX on comment; -- ignore stopwords (non-unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --use-cls
 ```
 
 ```sql
 CREATE TXT INDEX on comment; -- ignore stopwords, use char 'i' as text delim  (non-unique)
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --index-delims "i" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --index-delims "i" --use-cls
 ```
 
 ```sql
 CREATE TXT INDEX on comment; -- ignore stopwords, use chars 'aeiou' as text delim  (non-unique)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --index-delims "aeiou" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-create --index-cols comment --index-ignore-stopwords --index-delims "aeiou" --use-cls
 ```
 
 ***
@@ -388,42 +388,42 @@ SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=1 AND or
 -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000001-00000000000000000071
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project "linenumber,orderkey,extendedprice"
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,1;orderkey,eq,71" --use-cls --project "linenumber,orderkey,extendedprice"
 ```
 
 ```sql
 SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=0 AND orderkey=71;  -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000000-00000000000000000071
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,0;orderkey,eq,71" --use-cls
 ```
 
 ```sql 
 SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=3 AND orderkey=67; -- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000003-00000000000000000067
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,3;orderkey,eq,67" --use-cls
 ```
 
 ```sql
 SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=6 AND orderkey=67;-- expected x/20 rows, omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067
 ```
 ```bash
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --use-cls
 ```
 
 ```sql 
 SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=6 AND orderkey=67 AND tax>=0.05; -- expected x/20 rows (x/20 rows match the tax predicate), omap key search on IDX_REC:*-LINEITEM:LINENUMBER-ORDERKEY:00000000000000000006-00000000000000000067
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select "tax,leq,0.05" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select "tax,leq,0.05" --use-cls
 ```
 
 ```sql 
 SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE linenumber=6 AND orderkey>=67;  -- expect ASSERT ERR SkyIndexUnsupportedOpType due to >= since only equality preds currently supported
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,geq,67" --use-cls
 ```
 
 ```sql 
@@ -431,7 +431,7 @@ SELECT linenumber,orderkey,extendedprice FROM lineitem WHERE (linenumber=6 AND o
 -- testing additional select predicates are applied after index predicates
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67"  --select "linenumber,gt,3" --use-cls
+bin/run-query --num-objs 2 --pool tpchdata --table-name "lineitem" --index-read --index-cols linenumber,orderkey --index-preds "linenumber,eq,6;orderkey,eq,67" --select "linenumber,gt,3" --use-cls
 ```
 ***
 
@@ -439,7 +439,7 @@ bin/run-query --num-objs 2 --pool tpchdata --wthreads 2 --qdepth 4 --table-name 
 DATA TRANSFORMATIONS.  This converts existing format on disk (currently flatbuffer by default) to Apache Arrow format/Parquet on disk.  Specify project cols to create an Arrow buffer with only those cols projected (defaults to all cols if none specified).  The original data is then a sequence of Arrow buffers on disk, each with a subset of all cols.
 ***
 ```bash 
-bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 2 --qdepth 4 --transform-db --transform-format-type arrow --project extendedprice
+bin/run-query  --num-objs 2 --pool tpchdata --transform-db --transform-format-type arrow --project extendedprice
 ```
 ***
 
@@ -448,7 +448,7 @@ bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 2 --qdepth 4 --transform
 ***
 PostgreSQL queries.  Requires Postgres10.0+ installed with File FDW extension.  Regardless of underlying data format stored in Skyhook (row/col flatbuffer/arrow, json, etc.), results are returned from Skyhook as tuples to Postgres in PG_BINARY data format. Results are serialized into a postgres foreign table.  Views can then be defined over this table for further analysis without returning to the foreign base data.  The foreign table schema should match the schema of the base data, this assumption is currently not verfied.
 ```bash 
-bin/run-query  --num-objs 2 --pool tpchdata  --wthreads 2 --qdepth 4 --output-format SFT_PG_BINARY
+bin/run-query  --num-objs 2 --pool tpchdata --output-format SFT_PG_BINARY
 ```
 ***
 
