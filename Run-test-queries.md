@@ -36,16 +36,18 @@ STORE TEST DATA into Ceph objects. Setting the PATH variable is only needed when
 
 <!---
 `yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata skyhookdb.testdb.lineitem.oid.*;`
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata ${OBJ_BASE_NAME}.*;
 --->
 
 ```bash
-yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata ${OBJ_BASE_NAME}.*;
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata  public  lineitem skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.*
 ```
 ***
 
 VERIFY DATA OBJECTS LOADED, should see tpchdata pool with 2 objects stored.
 ```bash
 bin/rados df; 
+bin/rados --pool tpchdata ls -
 ```
 
 ***
