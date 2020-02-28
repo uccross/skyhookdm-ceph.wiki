@@ -31,7 +31,7 @@ The head node stores no data but acts as a client, a Ceph MGR and a Ceph MON.  C
 * Requires about 4GB in the user's home directory on the head node only (referred to as `client0`).
 
 #### An available full storage device on each of the storage nodes. 
- * mounted at `/dev/sdb` that is not partitioned and will be clobbered then used for Ceph data storage.  To change this device, you can edit the `$STORAGE_DISK` variable in the install script.  Device partitions such as `dev/sdb1` are not recommended.
+ * A full, non-partitioned storage-device (example: `/dev/sdb`) that will be clobbered then used for Ceph data storage.  Device partitions such as `dev/sdb1` are not recommended. To set this device in the install script, use the `storage-device` parameter.  
 
 #### Passwordless sudo on each machine
  * for the user running the installation script, as well as ssh access from the head node (`client0`) to all other nodes (`osd0`--`osdn`).
@@ -84,7 +84,9 @@ wget https://raw.githubusercontent.com/uccross/skyhookdm-ceph/skyhook-luminous/s
 
 3. Run the install script specifying ubuntu or centos; typically takes < 15 minutes for a 1--8 node cluster.
 ```
-bash skyhookdm-ceph-install-wrapper.sh <nosds> <mykey.id_rsa> <ubuntu|centos>;
+bash skyhookdm-ceph-install-wrapper.sh <nosds> <clusterkey> <ubuntu|centos> <storage-device>;
+Example:
+bash skyhookdm-ceph-install-wrapper.sh 8 myclusterkey.id_rsa  ubuntu sdb;
 ```
 #### Run some test queries
 You can now go to the [[Run test queries]] page.
