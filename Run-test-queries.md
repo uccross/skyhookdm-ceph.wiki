@@ -40,7 +40,7 @@ yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata ${OBJ_BASE_NAME}
 --->
 
 ```bash
-yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata  public  lineitem skyhook.SFT_FLATBUF_FLEX_ROW.lineitem.*
+yes | PATH=$PATH:bin ../src/progly/rados-store-glob.sh tpchdata  public  lineitem skyhook.${OBJ_TYPE}.lineitem.*
 ```
 ***
 
