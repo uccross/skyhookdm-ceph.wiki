@@ -50,6 +50,11 @@ bin/rados df;
 bin/rados --pool tpchdata ls -
 ```
 
+To REMOVE an object
+```
+bin/rados --pool <poolname> rm <objname>
+```
+
 ***
 EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to be done by each Ceph storage server (using Ceph's object class mechanism) before returning data to client, else client retrieves all object data from storage servers and processes queries entirely.  Examples use TPC-H LINEITEM table.  OPTIONAL FLAGS:
 
