@@ -55,6 +55,21 @@ To REMOVE an object
 bin/rados --pool <poolname> rm <objname>
 ```
 
+*** 
+SHOW CLI Help.
+```bash
+bin/run-query --help;
+```
+
+***
+SHOW the table schema.  
+* i.e., `DESCRIBE TABLE T`, add the `--header` flag and `--limit 0` flag
+* the `--header` flag can be added to any query to show the schema of the query result.
+
+```bash
+bin/run-query --num-objs 2 --pool tpchdata --oid-prefix "public" --table-name "lineitem" --header --limit 0;
+```
+
 ***
 EXECUTE EXAMPLE QUERIES. "CLS" execution indicates partial query processing to be done by each Ceph storage server (using Ceph's object class mechanism) before returning data to client, else client retrieves all object data from storage servers and processes queries entirely.  Examples use TPC-H LINEITEM table.  OPTIONAL FLAGS:
 
