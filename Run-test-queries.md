@@ -306,7 +306,7 @@ SELECT SUM(tax) FROM lineitem WHERE orderkey>=5;
 -- returns 1 result row from each object, containing the local sum (note:sum starting from 0 as noted below)
 ```
 ```bash 
-bin/run-query --num-objs 2 --pool tpchdata --oid-prefix "public" --table-name "lineitem" --select "orderkey,geq,5;tax,sum,0;"  
+bin/run-query --num-objs 2 --pool tpchdata --oid-prefix "public" --table-name "lineitem" --select "orderkey,geq,5;tax,sum,0;" --project "tax"
 ```
 
 ***
