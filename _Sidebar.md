@@ -29,6 +29,8 @@
 **Technical Reports**<br>
 \> [Google Summer of Code 2019 Report](https://github.com/uccross/skyhookdm-ceph/wiki/Google-Summer-of-Code-2019-Report)
 <br>
+\> [Google Summer of Code 2020 Report](https://github.com/uccross/skyhookdm-ceph/wiki/Google-Summer-of-Code-2020-Report)
+<br>
 \> [Flatbuffers and Flexbuffers access experiments](https://docs.google.com/document/d/e/2PACX-1vQwxH167pFCv91UIJGC-QgU7exliAz0JZ8ENBNK8cofoR-v1lQUWXU0WjrFNN6LtkZ-Mex2cGWn6vbO/pub)
 <br>
 
