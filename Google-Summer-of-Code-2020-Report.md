@@ -90,14 +90,14 @@ Example of ORDER BY query:
 2. [Merged] [Implement GROUP BY and ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66)
 
 Commits:
-- [Segregate predicates as aggregated and non-aggregated](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/28e3a3e28af624d82833bc32b8024da3759d7e2b)
-- [Return projection of processed rows](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/5155059b8017759db99b47793d65bd6f785f5638)
-- [Implement GROUP BY for Flatbuffer](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/09599fe091ad4b721fd4afa7a13ddda661f88487)
-- [[Arrow] Segregate predicates as aggregated and non-aggregated](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/ea51eb58ac9d034cbcb8faeb7ef44748f07a1289)
-- [[Arrow] Modify projection of processed rows](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/014774f8f50d025cc27ed32fd0953496d9bf4d33)
-- [[Arrow] Implement GROUP BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/b436025f8b575075e792b78c3df78b33e87d921c)
-- [[Arrow] Implement ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/eb880d5002a91335cd83ca1bc97a5e22be568c59)
-- [[Flatbuffer] Implement ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/030418a04220156e1e57dbea3ad4c58f9c9002cb)
+- [Merged] [Segregate predicates as aggregated and non-aggregated](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/28e3a3e28af624d82833bc32b8024da3759d7e2b)
+- [Merged] [Return projection of processed rows](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/5155059b8017759db99b47793d65bd6f785f5638)
+- [Merged] [Implement GROUP BY for Flatbuffer](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/09599fe091ad4b721fd4afa7a13ddda661f88487)
+- [Merged] [[Arrow] Segregate predicates as aggregated and non-aggregated](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/ea51eb58ac9d034cbcb8faeb7ef44748f07a1289)
+- [Merged] [[Arrow] Modify projection of processed rows](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/014774f8f50d025cc27ed32fd0953496d9bf4d33)
+- [Merged] [[Arrow] Implement GROUP BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/b436025f8b575075e792b78c3df78b33e87d921c)
+- [Merged] [[Arrow] Implement ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/eb880d5002a91335cd83ca1bc97a5e22be568c59)
+- [Merged] [[Flatbuffer] Implement ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/030418a04220156e1e57dbea3ad4c58f9c9002cb)
 
 #### Future Work
 1. Current test data does not have NULL values, a good exercise will be to add support to handle NULL value cases. While GROUP BY without any aggregate treats NULL as a separate group, it behaves differently depending on the aggregate functions, since some of them allow NULL values while some do not. Reference: https://www.postgresql.org/docs/9.6/functions-aggregate.html 
@@ -154,19 +154,19 @@ An example of histogram is as follows:
 ```
 
 ### Pull Requests/Merged Code
-Pull Request: [Implement statistics collection](https://github.com/uccross/skyhookdm-ceph-cls/pull/68)
+Pull Request: [Merged] [Implement statistics collection](https://github.com/uccross/skyhookdm-ceph-cls/pull/68)
 
 Commits:
-1. [Modify --runstats flag from bool to string](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/f49ec0752f4b3bb52c5ced16f85fc59c1286509d)
-2. [Change stats_op struct to accommodate parameters](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/4b212a8a8b9364228c6b02658a4fa2faa67c46e2)
-3. [Validate number of arguments for --runstats flag](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/cd3ce0d2127f5c1c3f62e535a236f1c80ffcd465)
-4. [Validate column in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/56108a3da0aae9e8e740dc4d380d6f7a0df6d94c)
-5. [Validate sampling parameter in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/734e363faf0b2c9d83798d5252e5b6c613e6b409)
-6. [Check data type of number of buckets in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/43d09d6e75b5656ed4d2307f206a052142058ff4)
-7. [Pack --runstats arguments together](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/ac829087e7e54f058668e8bcdfee95d3bb62dbb2)
-8. [Read data from disk and add access class](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/fe5c50402d9c299bac081c7eb2ec57ce285ca9e9)
-9. [Implement histogram](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/a2176103c746e5a212e506f52294445206a3ef10)
-10. [Push histogram into omap](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/456f9252634218673e24a35bc1caa10c63572091)
+1. [Merged] [Modify --runstats flag from bool to string](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/f49ec0752f4b3bb52c5ced16f85fc59c1286509d)
+2. [Merged] [Change stats_op struct to accommodate parameters](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/4b212a8a8b9364228c6b02658a4fa2faa67c46e2)
+3. [Merged] [Validate number of arguments for --runstats flag](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/cd3ce0d2127f5c1c3f62e535a236f1c80ffcd465)
+4. [Merged] [Validate column in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/56108a3da0aae9e8e740dc4d380d6f7a0df6d94c)
+5. [Merged] [Validate sampling parameter in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/734e363faf0b2c9d83798d5252e5b6c613e6b409)
+6. [Merged] [Check data type of number of buckets in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/43d09d6e75b5656ed4d2307f206a052142058ff4)
+7. [Merged] [Pack --runstats arguments together](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/ac829087e7e54f058668e8bcdfee95d3bb62dbb2)
+8. [Merged] [Read data from disk and add access class](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/fe5c50402d9c299bac081c7eb2ec57ce285ca9e9)
+9. [Merged] [Implement histogram](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/a2176103c746e5a212e506f52294445206a3ef10)
+10. [Merged] [Push histogram into omap](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/456f9252634218673e24a35bc1caa10c63572091)
 
 ### Future Work
 1. Currently we store the histogram in an `omap` and print it to the user. However, it’s utility will be enhanced if it is stored in a PostgreSQL manner to assist in query optimisation.
@@ -197,12 +197,12 @@ A compaction request (`--compact-table`) invokes this method which iterates over
 `compact_arrow_tables_op` focuses on reading a sequence of tables within the object and converting to a single table, then using `cls_cxx_replace()` to write back to the disk. It also handles dead rows by removing them.
 
 ### Pull Requests/Merged Code
-Pull Request: [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/70)
+Pull Request: [Merged] [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/70)
 
 Commits:
-1. [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/2923780a70c16e39c5bb7065697fce98b15c320b) 
-2. [Move compaction inside transform_db_op](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/c49201c488fd712c73d2ed8aa3aefba6f5bb72a8)
-3. [Implement Arrow table compaction](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/0424a68431953aa7d8f7ab618ba4212dc43e6bd2)
+1. [Merged] [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/2923780a70c16e39c5bb7065697fce98b15c320b) 
+2. [Merged] [Move compaction inside transform_db_op](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/c49201c488fd712c73d2ed8aa3aefba6f5bb72a8)
+3. [Merged] [Implement Arrow table compaction](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/0424a68431953aa7d8f7ab618ba4212dc43e6bd2)
 
 ## Benefits to the community
 1. **[Phase-1]** One of the important features of SkyhookDM is allowing common data processing tasks (like SELECT, PROJECT, AGGREGATE) to be performed directly at the object storage layer. Following the suit, incorporating support for GROUP BY and ORDER BY has further extended Skyhook’s capabilities to push down more and more queries to be tackled at object level. 
