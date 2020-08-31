@@ -142,19 +142,19 @@ An example of histogram is as follows:
 ```
 
 ### Pull Requests/Merged Code
-Pull Request: [Implement statistics collection](https://github.com/uccross/skyhookdm-ceph-cls/pull/63)
+Pull Request: [Implement statistics collection](https://github.com/uccross/skyhookdm-ceph-cls/pull/68)
 
 Commits:
-1. [Modify --runstats flag from bool to string](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/f49ec0752f4b3bb52c5ced16f85fc59c1286509d)
-2. [Change stats_op struct to accommodate parameters](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/4b212a8a8b9364228c6b02658a4fa2faa67c46e2)
-3. [Validate number of arguments for --runstats flag](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/cd3ce0d2127f5c1c3f62e535a236f1c80ffcd465)
-4. [Validate column in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/56108a3da0aae9e8e740dc4d380d6f7a0df6d94c)
-5. [Validate sampling parameter in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/734e363faf0b2c9d83798d5252e5b6c613e6b409)
-6. [Check data type of number of buckets in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/43d09d6e75b5656ed4d2307f206a052142058ff4)
-7. [Pack --runstats arguments together](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/ac829087e7e54f058668e8bcdfee95d3bb62dbb2)
-8. [Read data from disk and add access class](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/fe5c50402d9c299bac081c7eb2ec57ce285ca9e9)
-9. [Implement histogram](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/a2176103c746e5a212e506f52294445206a3ef10)
-10. [Push histogram into omap](https://github.com/uccross/skyhookdm-ceph-cls/pull/63/commits/456f9252634218673e24a35bc1caa10c63572091)
+1. [Modify --runstats flag from bool to string](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/f49ec0752f4b3bb52c5ced16f85fc59c1286509d)
+2. [Change stats_op struct to accommodate parameters](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/4b212a8a8b9364228c6b02658a4fa2faa67c46e2)
+3. [Validate number of arguments for --runstats flag](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/cd3ce0d2127f5c1c3f62e535a236f1c80ffcd465)
+4. [Validate column in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/56108a3da0aae9e8e740dc4d380d6f7a0df6d94c)
+5. [Validate sampling parameter in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/734e363faf0b2c9d83798d5252e5b6c613e6b409)
+6. [Check data type of number of buckets in --runstats argument](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/43d09d6e75b5656ed4d2307f206a052142058ff4)
+7. [Pack --runstats arguments together](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/ac829087e7e54f058668e8bcdfee95d3bb62dbb2)
+8. [Read data from disk and add access class](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/fe5c50402d9c299bac081c7eb2ec57ce285ca9e9)
+9. [Implement histogram](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/a2176103c746e5a212e506f52294445206a3ef10)
+10. [Push histogram into omap](https://github.com/uccross/skyhookdm-ceph-cls/pull/68/commits/456f9252634218673e24a35bc1caa10c63572091)
 
 ### Future Work
 1. Currently we store the histogram in an `omap` and print it to the user. However, it’s utility will be enhanced if it is stored in a PostgreSQL manner to assist in query optimisation.
@@ -185,12 +185,12 @@ A compaction request (`--compact-table`) invokes this method which iterates over
 `compact_arrow_tables_op` focuses on reading a sequence of tables within the object and converting to a single table, then using `cls_cxx_replace()` to write back to the disk. It also handles dead rows by removing them.
 
 ### Pull Requests/Merged Code
-Pull Request: [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/64)
+Pull Request: [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/70)
 
 Commits:
-1. [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/64/commits/2923780a70c16e39c5bb7065697fce98b15c320b) 
-2. [Move compaction inside transform_db_op](https://github.com/uccross/skyhookdm-ceph-cls/pull/64/commits/c49201c488fd712c73d2ed8aa3aefba6f5bb72a8)
-3. [Implement Arrow table compaction](https://github.com/uccross/skyhookdm-ceph-cls/pull/64/commits/0424a68431953aa7d8f7ab618ba4212dc43e6bd2)
+1. [Implement compaction for Arrow tables](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/2923780a70c16e39c5bb7065697fce98b15c320b) 
+2. [Move compaction inside transform_db_op](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/c49201c488fd712c73d2ed8aa3aefba6f5bb72a8)
+3. [Implement Arrow table compaction](https://github.com/uccross/skyhookdm-ceph-cls/pull/70/commits/0424a68431953aa7d8f7ab618ba4212dc43e6bd2)
 
 ## Benefits to the community
 1. **[Phase-1]** One of the important features of SkyhookDM is allowing common data processing tasks (like SELECT, PROJECT, AGGREGATE) to be performed directly at the object storage layer. Following the suit, incorporating support for GROUP BY and ORDER BY has further extended Skyhook’s capabilities to push down more and more queries to be tackled at object level. 
