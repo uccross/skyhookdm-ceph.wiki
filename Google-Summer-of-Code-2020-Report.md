@@ -73,6 +73,18 @@ This step essentially *groups* the data based on some criteria.
 
 ![Query Execution Flow](https://github.com/aditigupta17/skyhookdm-notes/blob/master/Query-Execution-Flow/exec_query_flowchart.png "Query Execution Flow")
 
+Object data:
+![Object data](https://github.com/aditigupta17/skyhookdm-notes/blob/master/data.png "Object data")
+
+Example of GROUP BY validation:
+![Validating GROUP BY](https://github.com/aditigupta17/skyhookdm-notes/blob/master/groupby-1.png "Validating GROUP BY")
+
+Example of GROUP BY query:
+![GROUP BY example](https://github.com/aditigupta17/skyhookdm-notes/blob/master/groupby2.png "GROUP BY example")
+
+Example of ORDER BY query:
+![ORDER BY example](https://github.com/aditigupta17/skyhookdm-notes/blob/master/orderby1.png "ORDER BY example")
+
 #### Pull Requests/Merged Code
 1. [Merged] [Add query validation for projection and aggregation](https://github.com/uccross/skyhookdm-ceph-cls/pull/56)
 2. [Merged] [Implement GROUP BY and ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66)
