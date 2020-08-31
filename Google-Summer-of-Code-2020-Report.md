@@ -74,8 +74,18 @@ This step essentially *groups* the data based on some criteria.
 ![Query Execution Flow](https://github.com/aditigupta17/skyhookdm-notes/blob/master/Query-Execution-Flow/exec_query_flowchart.png "Query Execution Flow")
 
 #### Pull Requests/Merged Code
-1. [Merged] https://github.com/uccross/skyhookdm-ceph-cls/pull/56 ( Add query validation for projection and aggregation)
-2. https://github.com/uccross/skyhookdm-ceph-cls/pull/59 (Implement GROUP BY and ORDER BY)
+1. [Merged] [Add query validation for projection and aggregation](https://github.com/uccross/skyhookdm-ceph-cls/pull/56)
+2. [Merged] [Implement GROUP BY and ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66)
+
+Commits:
+- [Segregate predicates as aggregated and non-aggregated](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/28e3a3e28af624d82833bc32b8024da3759d7e2b)
+- [Return projection of processed rows](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/5155059b8017759db99b47793d65bd6f785f5638)
+- [Implement GROUP BY for Flatbuffer](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/09599fe091ad4b721fd4afa7a13ddda661f88487)
+- [[Arrow] Segregate predicates as aggregated and non-aggregated](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/ea51eb58ac9d034cbcb8faeb7ef44748f07a1289)
+- [[Arrow] Modify projection of processed rows](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/014774f8f50d025cc27ed32fd0953496d9bf4d33)
+- [[Arrow] Implement GROUP BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/b436025f8b575075e792b78c3df78b33e87d921c)
+- [[Arrow] Implement ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/eb880d5002a91335cd83ca1bc97a5e22be568c59)
+- [[Flatbuffer] Implement ORDER BY](https://github.com/uccross/skyhookdm-ceph-cls/pull/66/commits/030418a04220156e1e57dbea3ad4c58f9c9002cb)
 
 #### Future Work
 1. Current test data does not have NULL values, a good exercise will be to add support to handle NULL value cases. While GROUP BY without any aggregate treats NULL as a separate group, it behaves differently depending on the aggregate functions, since some of them allow NULL values while some do not. Reference: https://www.postgresql.org/docs/9.6/functions-aggregate.html 
@@ -168,6 +178,6 @@ In addition to this, if collected statistics show that most of the rows are sele
 ## Conclusion
 It has been a great journey and a wonderful experience. I learnt to do things independently and explain the rationale behind them. My favourite part was the independence and responsibility which I had, in converting the problem statement to design and ultimately into code.  
 
-There were times where figuring out some things got comparatively challenging than earlier. I was often presented with open-ended problems for which I analysed different possible solutions and discussed the pros and cons with my mentor, Jeff. Jeff did an excellent job in guiding me throughout the program. I have had many fruitful discussions regarding the project and analysing its scope. I thank Jeff for his constant guidance and support which enabled and helped me to steer the project in the right direction. 
+There were times where figuring out some things got comparatively challenging than earlier. I was often presented with open-ended problems for which I analysed different possible solutions and discussed the pros and cons with my mentor, [Jeff LeFevre](https://users.soe.ucsc.edu/~jlefevre/). Jeff did an excellent job in guiding me throughout the program. I have had many fruitful discussions regarding the project and analysing its scope. I thank Jeff for his constant guidance and support which enabled and helped me to steer the project in the right direction. 
 
 I am very happy with the work I did, probably the one I am most proud of. :)
