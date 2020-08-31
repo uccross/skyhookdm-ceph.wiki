@@ -114,6 +114,33 @@ Commits:
      * `sampling` should be a `float` or `double` value in the range `(0,1]`.
 3. After validating arguments, histogram is constructed by iterating through the rows in the table and pushing them into the appropriate bucket.
 
+An example of histogram is as follows:
+```
+ bucket |   range   | freq |       bar       
+--------+-----------+------+-----------------
+      1 | [0,9]     | 2744 | ******
+      2 | [10,19]   | 5630 | *************
+      3 | [20,29]   | 6383 | ***************
+      4 | [30,39]   | 1290 | ***
+      5 | [40,49]   |  369 | *
+      6 | [50,59]   | 3541 | ********
+      7 | [60,69]   |  174 | 
+      8 | [70,79]   |  313 | *
+      9 | [80,89]   |  171 | 
+     10 | [90,99]   |   65 | 
+     11 | [100,109] | 2363 | ******
+     12 | [110,119] |   51 | 	
+     13 | [120,129] |  115 | 
+     14 | [130,139] |   32 | 
+     15 | [140,146] |   11 | 
+     16 | [150,159] |  187 | 
+     17 | [160,169] |   24 | 
+     18 | [170,177] |   33 | 
+     19 | [180,189] |   19 | 
+     20 | [191,199] |   24 | 
+     21 | [200,200] |  795 | **
+```
+
 ### Pull Requests/Merged Code
 Pull Request: [Implement statistics collection](https://github.com/uccross/skyhookdm-ceph-cls/pull/63)
 
